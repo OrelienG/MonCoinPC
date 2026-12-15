@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 header('Content-Type: application/json; charset=utf-8');
-header('Cache-Control: public, max-age=3600, stale-while-revalidate=86400');
+header('Cache-Control: no-store');
 
 if ($_SERVER['REQUEST_METHOD'] !== 'GET') {
     http_response_code(405);
@@ -14,13 +14,10 @@ if ($_SERVER['REQUEST_METHOD'] !== 'GET') {
 $rootDirectory = dirname(__DIR__);
 $secretPath = $rootDirectory . DIRECTORY_SEPARATOR . 'moncoinpc-google.php';
 $cachePath = $rootDirectory . DIRECTORY_SEPARATOR . 'moncoinpc-google-reviews-cache.json';
+$lockPath = $rootDirectory . DIRECTORY_SEPARATOR . 'moncoinpc-google-reviews-refresh.lock';
 function respondFromCache(string $cachePath, bool $allowStale = false): bool
 {
     if (!is_file($cachePath)) {
-        return false;
-    }
-
-    if (!$allowStale && (time() - filemtime($cachePath)) >= 86400) {
         return false;
     }
 
@@ -29,6 +26,23 @@ function respondFromCache(string $cachePath, bool $allowStale = false): bool
         return false;
     }
 
+    $cached = json_decode($content, true);
+    if (!is_array($cached)) {
+        return false;
+    }
+    $updatedAt = isset($cached['updatedAt']) && is_string($cached['updatedAt'])
+        ? strtotime($cached['updatedAt']) : false;
+    $age = $updatedAt === false ? -1 : time() - $updatedAt;
+    // FTP can change filemtime without refreshing the data itself.
+    if ($age < 0 || $age >= ($allowStale ? 172800 : 86400) ||
+        !is_int($cached['reviewCount'] ?? null) || $cached['reviewCount'] < 0 ||
+        !is_numeric($cached['rating'] ?? null) || $cached['rating'] < 0 || $cached['rating'] > 5) {
+        return false;
+    }
+    header('X-Reviews-Cache: ' . ($allowStale ? 'stale' : 'fresh'));
+    if (!$allowStale) {
+        header('Cache-Control: public, max-age=300');
+    }
     echo $content;
     return true;
 }
@@ -66,7 +80,7 @@ function googleRequest(
     curl_close($curl);
 
     if (!is_string($response) || $status < 200 || $status >= 300) {
-        throw new RuntimeException('Google Places request failed');
+        throw new RuntimeException('Google Places HTTP ' . $status);
     }
 
     $decoded = json_decode($response, true, 512, JSON_THROW_ON_ERROR);
@@ -92,48 +106,38 @@ if (!is_string($apiKey) || $apiKey === '') {
     exit;
 }
 
+// Limit retries and concurrent refreshes if Google is unavailable.
+$refreshLock = @fopen($lockPath, 'c');
+if ($refreshLock === false || !flock($refreshLock, LOCK_EX | LOCK_NB) ||
+    (time() - filemtime($lockPath)) < 300 && filesize($lockPath) > 0) {
+    if (respondFromCache($cachePath, true)) {
+        exit;
+    }
+    http_response_code(503);
+    header('Retry-After: 300');
+    echo json_encode(['error' => 'Reviews are temporarily unavailable']);
+    exit;
+}
+ftruncate($refreshLock, 0);
+fwrite($refreshLock, (string) time());
+fflush($refreshLock);
+
 try {
-    $search = googleRequest(
-        'https://places.googleapis.com/v1/places:searchText',
+    // Public, verified ID of Mon Coin PC; no paid Text Search is needed.
+    $placeId = $configuration['placeId'] ?? 'ChIJNff71LGl6UcR82dWI-Wmhd4';
+    if (!is_string($placeId) || !preg_match('/^[A-Za-z0-9_-]+$/', $placeId)) {
+        throw new RuntimeException('Invalid Google place ID configuration');
+    }
+    $place = googleRequest(
+        'https://places.googleapis.com/v1/places/' . rawurlencode($placeId) . '?languageCode=fr&regionCode=FR',
         $apiKey,
-        [
-            'textQuery' => 'Mon Coin PC, 44 Route de Craonne, 02160 La Ville-aux-Bois-lès-Pontavert',
-            'languageCode' => 'fr',
-            'regionCode' => 'FR',
-        ],
-        'places.id'
+        null,
+        'rating,userRatingCount,reviews,googleMapsUri'
     );
-
-    $placeId = $search['places'][0]['id'] ?? null;
-    if (!is_string($placeId) || $placeId === '') {
-        throw new RuntimeException('Google place was not found');
+    if (!is_int($place['userRatingCount'] ?? null) || $place['userRatingCount'] < 0 ||
+        !is_numeric($place['rating'] ?? null) || $place['rating'] < 0 || $place['rating'] > 5) {
+        throw new RuntimeException('Google returned incomplete review data');
     }
-
-    $detailsUrl = sprintf(
-        'https://places.googleapis.com/v1/places/%s?languageCode=fr&regionCode=FR',
-        rawurlencode($placeId)
-    );
-
-    $curl = curl_init($detailsUrl);
-    curl_setopt_array($curl, [
-        CURLOPT_RETURNTRANSFER => true,
-        CURLOPT_TIMEOUT => 12,
-        CURLOPT_HTTPHEADER => [
-            'Content-Type: application/json',
-            'X-Goog-Api-Key: ' . $apiKey,
-            'X-Goog-FieldMask: displayName,rating,userRatingCount,reviews,googleMapsUri',
-        ],
-    ]);
-
-    $response = curl_exec($curl);
-    $status = curl_getinfo($curl, CURLINFO_HTTP_CODE);
-    curl_close($curl);
-
-    if (!is_string($response) || $status < 200 || $status >= 300) {
-        throw new RuntimeException('Google Place Details request failed');
-    }
-
-    $place = json_decode($response, true, 512, JSON_THROW_ON_ERROR);
     $result = [
         'rating' => $place['rating'] ?? null,
         'reviewCount' => $place['userRatingCount'] ?? null,
@@ -147,9 +151,14 @@ try {
         throw new RuntimeException('Reviews could not be encoded');
     }
 
-    file_put_contents($cachePath, $encoded, LOCK_EX);
+    if (@file_put_contents($cachePath, $encoded, LOCK_EX) === false) {
+        error_log('Mon Coin PC reviews: cache is not writable');
+    }
+    header('Cache-Control: public, max-age=300');
+    header('X-Reviews-Cache: refreshed');
     echo $encoded;
 } catch (Throwable $error) {
+    error_log('Mon Coin PC reviews: ' . $error->getMessage());
     if (respondFromCache($cachePath, true)) {
         exit;
     }

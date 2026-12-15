@@ -13,6 +13,7 @@ dist-ssr
 *.local
 moncoinpc-google.php
 moncoinpc-google-reviews-cache.json
+moncoinpc-google-reviews-refresh.lock
 moncoinpc-analytics.php
 moncoinpc-conversions.json
 

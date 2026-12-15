@@ -79,6 +79,28 @@ Comparer la canonique déclarée et celle choisie par Google après réexplorati
 Ne pas utiliser l’outil « Changement d’adresse » pour un simple passage `www`
 vers sans `www`, ni supprimer les anciennes URL avec l’outil de suppression.
 
+## Actualisation des avis Google
+
+L’API utilise directement l’identifiant public de Mon Coin PC pour Place Details,
+sans recherche préalable. La configuration privée peut fournir un `placeId` si
+l’établissement change. Le cache est frais pendant 24 h à partir de `updatedAt`,
+indépendamment des dates de transfert FTP ; en cas d’erreur Google, le repli est
+limité à 48 h. Les tentatives sont espacées de cinq minutes et protégées par un
+verrou pour éviter les appels simultanés. Le cache HTTP est limité à cinq minutes
+sur une réponse fraîche ; les réponses de repli ou d’erreur ne sont pas mises
+en cache. L’en-tête `X-Reviews-Cache` distingue les données fraîches et de repli.
+
+Le dossier racine doit être inscriptible par PHP pour le cache et le verrou
+`moncoinpc-google-reviews-refresh.lock`. Les erreurs Google sont consignées dans
+les logs PHP avec le statut HTTP, sans clé API. En cas d’échec persistant après
+publication, vérifier dans Google Cloud l’activation de Places API (New), les
+restrictions de la clé, les quotas et la facturation existante. Ne pas publier
+la clé ni les logs bruts. Un résultat récent de l’API Google peut différer
+temporairement de la fiche publique ; ne jamais corriger le nombre manuellement.
+
+Test isolé avec PHP installé : `node scripts/check-google-reviews.mjs /chemin/vers/php`.
+Il utilise des réponses simulées, sans appel Google ni configuration privée.
+
 ## Compteurs de conversion
 
 `public/api/conversions.php` compte uniquement des événements agrégés : clics

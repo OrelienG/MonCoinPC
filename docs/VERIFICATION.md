@@ -1,5 +1,33 @@
 # Vérification complète — 18 octobre 2026
 
+## Actualisation du compteur d’avis — 15 décembre 2026
+
+La fiche publique affichait 12 avis, alors que l’API du site renvoyait 10 avis
+avec `updatedAt` au 30 novembre, même en contournant le cache HTTP. Le code
+acceptait un repli ancien sans limite en cas d’erreur Google et évaluait la
+fraîcheur par `filemtime`, qui peut changer lors d’un transfert FTP. L’erreur
+Google précise n’a pas pu être déterminée depuis la réponse publique.
+
+Correction : accès direct à Place Details avec l’identifiant public vérifié de
+Mon Coin PC, cache évalué par la date des données, fraîcheur 24 h et repli limité
+à 48 h. Un verrou espace les tentatives de cinq minutes. Les réponses périmées
+ou en erreur ne sont plus conservées en cache HTTP ; le statut des réponses
+fraîches et de repli est explicité par `X-Reviews-Cache`. Les erreurs Google
+sont consignées côté serveur sans clé. Aucun compteur fixe n’a été introduit.
+
+La syntaxe a été contrôlée avec PHP 8.4.28 officiel (archive vérifiée par SHA-256,
+outil temporaire hors Git). Huit scénarios PHP isolés vérifient cache frais,
+cache expiré malgré un fichier récent, cache trop ancien avec erreur Google,
+repli limité, JSON invalide, cache absent, date future, réponse Google incomplète
+et temporisation des tentatives. Aucune clé réelle ni requête Google utilisée.
+Le script reproductible est `scripts/check-google-reviews.mjs`.
+`npm run validate` (types, lint, build et prérendu), TypeScript de la configuration
+Node et contrôle du diff réussis ; `dist/` contient le correctif PHP.
+
+Le correctif doit être transféré sur OVH avant de confirmer l’actualisation du
+nombre réel. Si le rafraîchissement échoue, consulter les logs PHP et vérifier
+la configuration Google Cloud existante ; ne pas supprimer le cache à l’aveugle.
+
 ## Origine canonique sans www — 15 décembre 2026
 
 Adresse retenue : `https://moncoinpc.fr/`. Les canoniques des sept pages,
