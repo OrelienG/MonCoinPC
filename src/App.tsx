@@ -54,8 +54,8 @@ export const App = () => {
             element={
               <>
                 <PageMeta
-                  title="Dépannage informatique dans l’Aisne | Mon Coin PC"
-                  description="Dépannage informatique, réparation et montage de PC dans l’Aisne. Intervention locale et assistance à distance avec Mon Coin PC."
+                  title="Dépannage et cours informatiques dans l’Aisne | Mon Coin PC"
+                  description="Dépannage, montage de PC et cours informatiques dans l’Aisne. Montage accompagné chez vous, cours à domicile ou à distance avec Mon Coin PC."
                   canonical="https://www.moncoinpc.fr/"
                 />
                 <Home />
@@ -68,7 +68,7 @@ export const App = () => {
               <>
                 <PageMeta
                   title="Services et tarifs informatiques dans l’Aisne | Mon Coin PC"
-                  description="Découvrez les services et tarifs de Mon Coin PC : réparation, montage et entretien informatique dans l’Aisne. Montant confirmé avant intervention."
+                  description="Réparation, entretien, cours informatiques et montage de PC accompagné dans l’Aisne. Cours à domicile ou à distance. Tarifs confirmés avant la prestation."
                   canonical="https://www.moncoinpc.fr/services"
                 />
                 <Services />
@@ -81,7 +81,7 @@ export const App = () => {
               <>
                 <PageMeta
                   title="Devis dépannage informatique | Mon Coin PC"
-                  description="Contactez Mon Coin PC pour un dépannage, une réparation ou un montage de PC dans l’Aisne. Réponse claire et sans engagement."
+                  description="Demandez un devis pour une réparation, un montage de PC ou des cours informatiques avec Mon Coin PC. À domicile ou à distance selon la prestation."
                   canonical="https://www.moncoinpc.fr/contact"
                 />
                 <Contact />

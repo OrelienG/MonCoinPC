@@ -30,7 +30,7 @@ npm run preview
 
 `npm run validate` regroupe les quatre premières vérifications sans reformater ni
 corriger les sources. `npm run format` et `npm run lint:fix` modifient les fichiers.
-Les tests structurels vérifient les titres, canoniques, contenu, 12 services,
+Les tests structurels vérifient les titres, canoniques, contenu, 14 services,
 formulaire et page 404 générés. Le bilan fonctionnel est dans [docs/VERIFICATION.md](docs/VERIFICATION.md).
 
 Le build produit `dist/`, dont `services/index.html`, `contact/index.html`,

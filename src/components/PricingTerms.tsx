@@ -5,9 +5,9 @@ export const PricingTerms = () => (
       précisées sur le devis.
     </p>
     <p>
-      Le diagnostic est offert si vous faites réaliser la prestation. Sinon, il coûte 30 € pour la
-      première heure. Si des recherches supplémentaires sont nécessaires, je vous préviens avant de
-      poursuivre : elles sont facturées 45 €/h, uniquement avec votre accord.
+      Pour une panne, le diagnostic est offert si vous faites réaliser la prestation. Sinon, il
+      coûte 30 € pour la première heure. Si des recherches supplémentaires sont nécessaires, je vous
+      préviens avant de poursuivre : elles sont facturées 45 €/h, uniquement avec votre accord.
     </p>
   </div>
 );

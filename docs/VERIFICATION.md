@@ -1,5 +1,50 @@
 # Vérification complète — 18 octobre 2026
 
+## Ajout des cours et du montage accompagné — 14 décembre 2026
+
+Deux prestations ont été ajoutées aux 12 existantes, dans une quatrième catégorie
+« Apprendre et monter son PC ensemble », en conservant les cartes et la palette :
+cours individuels chez le client ou à distance, montage de PC avec le client chez
+lui, du choix des composants au premier démarrage. L’assemblage réalisé pour le
+client reste une prestation distincte. Les deux nouveautés sont sur devis, sans
+tarif ni durée inventés ; les pièces sont en supplément pour le montage accompagné.
+Le tarif horaire du diagnostic ne s’applique pas aux cours.
+
+Une navigation compacte en haut des services donne accès aux quatre familles,
+dont les cours et le montage accompagné. Elle fait défiler vers les sections
+sans masquer de prestation. Les deux nouvelles cartes contiennent un volet
+natif « Préparer la séance » : niveau, sujet et format pour les cours ; usages,
+budget, pièces déjà possédées et espace de montage pour l’assemblage accompagné.
+Le contenu, le déroulement et le devis sont convenus avant la séance. Aucune
+prestation existante n’a été reclassée comme occasionnelle sans confirmation.
+
+L’accueil présente les cours et propose un lien direct vers ces offres. Les
+descriptions SEO ont été actualisées. Le formulaire comprend les deux catégories,
+leurs exemples et une explication adaptée du déroulement. La possibilité de dépôt
+sur rendez-vous est explicitement rattachée aux réparations, pas aux cours.
+
+Vérifications :
+
+- `npm run validate` réussi : types, lint, build et prérendu de 14 prestations.
+- Contrôle structurel des deux offres, des liens et des catégories du formulaire.
+- Détecteur Impeccable exécuté une fois sur les fichiers UI modifiés : aucun résultat.
+- Accueil, offres et deux formulaires contrôlés dans des cadres locaux de 320, 768
+  et 1024 px : 12 vues sans débordement horizontal ni image cassée.
+- Liens de devis testés, catégories et exemples corrects. Changer de catégorie
+  conserve le message saisi. Aucun message réel envoyé.
+- Mesures temporaires hors Git dans `.performance.local/training-checks.json`.
+- Navigation rapide et deux volets ouverts contrôlés aux trois largeurs :
+  liens de 44 px de haut, cibles présentes, ouverture/fermeture au clavier et
+  aucun débordement. Mesures dans `.performance.local/service-shortcuts-checks.json`.
+- Correction après retour utilisateur : les deux cartes d’apprentissage sont alignées
+  en haut de leur grille et ne s’étirent plus ensemble. Contrôle séparé de chaque
+  volet : carte fermée à 341 px, carte ouverte à 498 px, hauteur de la voisine
+  inchangée dans les deux sens. Capture : `.performance.local/cartes-independantes.jpg`.
+
+Ces changements sont locaux et le dossier `dist/` est reconstruit. Aucun commit,
+push ou transfert FTP n’a été réalisé. Les contrôles dans des cadres de navigateur
+ne remplacent pas un essai sur téléphone physique.
+
 ## Contrôle après mise en ligne
 
 La version transférée par le propriétaire a été contrôlée sur

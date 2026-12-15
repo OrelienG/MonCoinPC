@@ -17,6 +17,8 @@ const categories = [
   { value: 'Autre', label: 'Je ne sais pas — conseillez-moi' },
   { value: 'Reparation', label: 'Réparation PC' },
   { value: 'Assemblage', label: 'Assemblage sur mesure' },
+  { value: 'MontageAccompagne', label: 'Montage de PC accompagné' },
+  { value: 'Formation', label: 'Cours et accompagnement informatique' },
   { value: 'Upgrade', label: 'Amélioration du PC' },
   { value: 'Maintenance', label: 'Maintenance et nettoyage' },
   { value: 'Installation', label: 'Réinstallation de Windows ou Linux' },
@@ -33,6 +35,10 @@ const messageExamples: Record<string, string> = {
   Autre: 'Ex. : indiquez votre appareil et ce que vous souhaitez réparer, installer ou améliorer.',
   Reparation: 'Ex. : mon PC s’allume mais l’écran reste noir depuis ce matin.',
   Assemblage: 'Ex. : je souhaite un PC pour jouer et travailler. Mon budget est de…',
+  MontageAccompagne:
+    'Ex. : je souhaite monter mon premier PC avec vous, chez moi. J’ai déjà les composants / j’ai besoin de conseils pour les choisir.',
+  Formation:
+    'Ex. : je voudrais apprendre à utiliser mes e-mails ou mieux comprendre mon PC. Je préfère un cours à domicile / à distance.',
   Upgrade: 'Ex. : mon PC est lent au démarrage. Je voudrais le rendre plus rapide.',
   Maintenance: 'Ex. : mon ordinateur chauffe et le ventilateur est devenu bruyant.',
   Installation: 'Ex. : je souhaite réinstaller Windows sur mon PC. J’ai des fichiers à conserver.',
@@ -43,6 +49,13 @@ const messageExamples: Record<string, string> = {
   Mobiles: 'Ex. : indiquez le modèle du téléphone ou de la tablette et le problème rencontré.',
   Electronique: 'Ex. : indiquez le type d’appareil, son modèle et la panne constatée.',
   Cameras: 'Ex. : je souhaite installer des caméras à l’extérieur de mon logement.',
+};
+
+const learningDetails: Record<string, string> = {
+  Formation:
+    'Cours individuels chez vous ou à distance. Indiquez ce que vous souhaitez apprendre et votre niveau ; nous définissons le contenu et le tarif ensemble.',
+  MontageAccompagne:
+    'Montage ensemble chez vous. Précisez votre projet et si vous avez déjà les composants ; nous convenons du déroulement et du tarif avant la séance. Pièces en supplément.',
 };
 
 const getInitialCategory = (category: string | null) =>
@@ -192,6 +205,11 @@ export const Contact = () => {
                   <p className="mt-5 rounded-xl bg-primary-soft px-4 py-3 text-sm text-dark">
                     Votre choix : <strong>{selectedCategory}</strong>. Vous pouvez le modifier
                     ci-dessous.
+                    {learningDetails[formData.category] && (
+                      <span className="mt-2 block leading-relaxed">
+                        {learningDetails[formData.category]}
+                      </span>
+                    )}
                   </p>
                 )}
 
@@ -346,9 +364,11 @@ export const Contact = () => {
             )}
           </div>
           <div className="max-w-lg rounded-2xl bg-primary-soft px-5 py-4 text-base leading-relaxed text-dark lg:col-start-1 lg:row-start-2">
-            <strong className="font-semibold text-dark">Accueil sur rendez-vous uniquement.</strong>{' '}
-            Dépôt à La Ville-aux-Bois-lès-Pontavert ou intervention à domicile selon le besoin.
-            Au-delà de 15 km, les éventuels frais de déplacement sont annoncés à l’avance.
+            <strong className="font-semibold text-dark">Prestations sur rendez-vous.</strong> Pour
+            les réparations, dépôt à La Ville-aux-Bois-lès-Pontavert ou intervention à domicile
+            selon le besoin. Les cours ont lieu chez vous ou à distance ; le montage accompagné se
+            déroule chez vous. Au-delà de 15 km, les éventuels frais de déplacement sont annoncés à
+            l’avance.
             <div className="mt-4 border-t border-dark/10 pt-4">
               <h2 className="mb-2 text-lg font-semibold text-dark">Tarifs et diagnostic</h2>
               <PricingTerms />

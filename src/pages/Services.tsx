@@ -11,6 +11,8 @@ import {
   DevicePhoneMobileIcon,
   BoltIcon,
   VideoCameraIcon,
+  AcademicCapIcon,
+  UserGroupIcon,
 } from '@heroicons/react/24/outline';
 import { Link } from 'react-router-dom';
 
@@ -19,7 +21,8 @@ type Service = {
   description: string;
   price: string;
   category: string;
-  intent: 'repair' | 'improve' | 'install';
+  intent: 'repair' | 'improve' | 'install' | 'learn';
+  preparation?: string[];
 };
 
 const services: Service[] = [
@@ -34,7 +37,7 @@ const services: Service[] = [
   {
     title: 'Assemblage sur mesure',
     description:
-      'Je monte votre PC selon vos besoins (jeux, bureautique, pro). Performance, silence et qualité au rendez-vous.',
+      'Vous me confiez l’assemblage de votre PC selon vos besoins : jeux, bureautique ou travail. Je monte et vérifie la machine pour vous.',
     price: 'À partir de 90 €',
     category: 'Assemblage',
     intent: 'improve',
@@ -120,6 +123,32 @@ const services: Service[] = [
     category: 'Cameras',
     intent: 'install',
   },
+  {
+    title: 'Cours et accompagnement informatique',
+    description:
+      'Une formation individuelle adaptée à votre niveau, chez vous ou à distance : e-mails, fichiers, photos, imprimante, sécurité et compréhension de votre matériel. Vous pratiquez, je vous guide pas à pas.',
+    price: 'Sur devis',
+    category: 'Formation',
+    intent: 'learn',
+    preparation: [
+      'Indiquez ce que vous souhaitez apprendre et votre aisance actuelle avec l’informatique.',
+      'Choisissez un cours chez vous ou à distance. Pour une séance à distance, prévoyez un ordinateur connecté à Internet.',
+      'Nous définissons ensemble le contenu, le déroulement et le tarif avant de fixer le rendez-vous.',
+    ],
+  },
+  {
+    title: 'Montage de PC accompagné',
+    description:
+      'Vous souhaitez monter votre PC et comprendre chaque étape ? Du choix des composants au premier démarrage, je vous guide pour assembler votre machine ensemble, chez vous. Les pièces sont en supplément.',
+    price: 'Sur devis',
+    category: 'MontageAccompagne',
+    intent: 'learn',
+    preparation: [
+      'Décrivez les usages prévus et votre budget pour le PC.',
+      'Précisez si vous possédez déjà des composants : nous vérifions leur compatibilité avant le montage.',
+      'La séance se déroule chez vous. Prévoyez un espace dégagé pour assembler la machine ensemble. Le tarif et les pièces nécessaires sont convenus à l’avance.',
+    ],
+  },
 ];
 
 const serviceIcons = {
@@ -135,12 +164,19 @@ const serviceIcons = {
   Mobiles: DevicePhoneMobileIcon,
   Electronique: BoltIcon,
   Cameras: VideoCameraIcon,
+  Formation: AcademicCapIcon,
+  MontageAccompagne: UserGroupIcon,
 };
 
-const serviceGroups: { id: Service['intent']; title: string }[] = [
-  { id: 'repair', title: 'Réparer et entretenir' },
-  { id: 'improve', title: 'Créer et améliorer son PC' },
-  { id: 'install', title: 'Installer et sauvegarder' },
+const serviceGroups: { id: Service['intent']; title: string; shortcut: string }[] = [
+  { id: 'repair', title: 'Réparer et entretenir', shortcut: 'Dépannage' },
+  { id: 'improve', title: 'Créer et améliorer son PC', shortcut: 'Montage et améliorations' },
+  { id: 'install', title: 'Installer et sauvegarder', shortcut: 'Installation' },
+  {
+    id: 'learn',
+    title: 'Apprendre et monter son PC ensemble',
+    shortcut: 'Cours et montage accompagné',
+  },
 ];
 
 export const Services = () => (
@@ -149,19 +185,35 @@ export const Services = () => (
       <div className="mx-auto mb-8 max-w-3xl text-center">
         <h1 className="text-4xl font-bold text-dark sm:text-5xl">Mes services</h1>
         <p className="mx-auto mt-3 max-w-2xl text-base leading-relaxed text-subtle sm:text-lg">
-          Réparation, entretien et montage sur mesure. Un tarif validé avant l’intervention.
+          Dépannage, montage de PC et cours informatiques. Un tarif validé avant chaque prestation.
         </p>
         <p className="mt-2 text-base leading-relaxed text-subtle">
-          Diagnostic gratuit si vous faites réaliser la prestation ensuite.
+          Pour une réparation, diagnostic gratuit si vous faites réaliser la prestation ensuite.
         </p>
       </div>
+      <nav
+        aria-label="Accès rapide aux services"
+        className="mb-8 flex flex-wrap justify-center gap-x-5 gap-y-1 border-y border-dark/10 py-2 text-sm sm:gap-x-7 sm:text-base"
+      >
+        {serviceGroups.map((group) => (
+          <Link
+            key={group.id}
+            to={`#services-${group.id}`}
+            className="inline-flex min-h-11 items-center rounded-md py-2 font-semibold text-dark underline decoration-primary decoration-2 underline-offset-4 transition-colors hover:text-subtle"
+          >
+            {group.shortcut}
+          </Link>
+        ))}
+      </nav>
       <div className="space-y-10 sm:space-y-12">
         {serviceGroups.map((group) => (
           <section key={group.id} aria-labelledby={`services-${group.id}`}>
             <h2 id={`services-${group.id}`} className="mb-5 text-2xl font-semibold text-dark">
               {group.title}
             </h2>
-            <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,22rem),1fr))] gap-5">
+            <div
+              className={`grid grid-cols-[repeat(auto-fit,minmax(min(100%,22rem),1fr))] gap-5 ${group.id === 'learn' ? 'items-start' : ''}`}
+            >
               {services
                 .filter((service) => service.intent === group.id)
                 .map((service) => {
@@ -182,6 +234,18 @@ export const Services = () => (
                       <p className="mt-4 flex-1 text-base leading-relaxed text-subtle">
                         {service.description}
                       </p>
+                      {service.preparation && (
+                        <details className="mt-3 text-sm text-subtle">
+                          <summary className="min-h-11 cursor-pointer rounded-md py-3 font-semibold text-dark underline decoration-dark/25 underline-offset-4 hover:decoration-primary">
+                            Préparer la séance
+                          </summary>
+                          <ul className="mt-1 list-disc space-y-2 pl-5 leading-relaxed">
+                            {service.preparation.map((step) => (
+                              <li key={step}>{step}</li>
+                            ))}
+                          </ul>
+                        </details>
+                      )}
                       <div className="mt-4 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 border-t border-dark/8 pt-3">
                         <p className="text-lg font-semibold text-dark">{service.price}</p>
                         <Link

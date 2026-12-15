@@ -1,5 +1,6 @@
 import { ShieldCheckIcon, UserGroupIcon, WrenchIcon } from '@heroicons/react/24/outline';
 import { ComponentType } from 'react';
+import { Link } from 'react-router-dom';
 
 type Feature = {
   icon: ComponentType<{ className?: string; 'aria-hidden': boolean }>;
@@ -40,6 +41,12 @@ export const TrustSection = () => {
             Vous gardez un interlocuteur disponible, qui explique clairement le problème et adapte
             chaque intervention à votre usage.
           </p>
+          <Link
+            to="/services#services-learn"
+            className="mt-3 inline-flex min-h-11 items-center rounded-md py-2 font-medium text-white underline decoration-primary decoration-2 underline-offset-4 hover:text-primary"
+          >
+            Découvrir les cours et le montage accompagné
+          </Link>
         </div>
 
         <div className="divide-y divide-white/15 border-y border-white/15">

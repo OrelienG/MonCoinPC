@@ -6,7 +6,7 @@ import hero480 from '../assets/optimized/hero-workshop-480.webp';
 import hero960 from '../assets/optimized/hero-workshop-960.webp';
 import hero1440 from '../assets/optimized/hero-workshop-1440.webp';
 
-const services = ['Dépannage', 'Montage sur mesure', 'Optimisation'];
+const services = ['Dépannage', 'Montage sur mesure', 'Cours informatiques'];
 
 export const Hero = ({ reviewsData }: { reviewsData: ReviewsResponse | null }) => {
   const rating = reviewsData?.rating;
@@ -29,8 +29,8 @@ export const Hero = ({ reviewsData }: { reviewsData: ReviewsResponse | null }) =
           </h1>
 
           <p className="mx-auto mt-4 max-w-xl text-base leading-7 sm:text-lg sm:leading-8 text-subtle sm:mt-6 lg:mx-0 lg:text-xl">
-            Dépannage, amélioration et montage sur mesure. Un diagnostic clair et un tarif annoncé
-            avant toute intervention.
+            Dépannage, montage de PC et cours informatiques. Des explications claires et un tarif
+            annoncé à l’avance.
           </p>
 
           <ul className="mt-4 flex flex-wrap justify-center gap-x-4 gap-y-2 text-sm font-medium text-dark sm:mt-6 sm:gap-x-5 lg:justify-start">

@@ -30,6 +30,15 @@ Mon Coin PC stands out first through a personal, direct, and educational relatio
 - Contact begins by phone, email, or quote request form.
 - The diagnostic is free when the customer subsequently proceeds with the service. Otherwise, the first hour costs €30. Further investigation costs €45/hour and requires notifying the customer and obtaining their agreement before continuing (approved 18 October 2026). Do not use a fixed €60 diagnostic.
 - Displayed service prices exclude any parts and paid licences, which are added to the quote.
+- Individual computer lessons cover everyday use, safety and understanding PC hardware,
+  adapted to the customer's level. Lessons take place at the customer's home or remotely,
+  never at the proprietor's premises (confirmed 14 December 2026).
+- Accompanied PC assembly is distinct from the existing assembly service: the customer
+  participates and learns, with support from component selection to first startup.
+  Sessions take place at the customer's home; remote assembly is not advertised.
+- Lessons and accompanied assembly are quoted individually. No hourly rate, session duration,
+  accreditation or funding eligibility has been approved for these offers. Do not reuse the
+  diagnostic hourly rate for lessons. Parts are extra for accompanied assembly.
 
 ## Capabilities and Constraints
 
