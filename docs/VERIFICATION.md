@@ -1,5 +1,28 @@
 # Vérification complète — 18 octobre 2026
 
+## Correctifs des dépendances — 15 décembre 2026
+
+L’audit npm effectué après les cinq alertes signalées par GitHub identifiait
+10 paquets affectés, dépendances indirectes comprises. Les versions corrigées
+compatibles ont été installées sans changement de version majeure des dépendances
+directes ni modification du code du site : Vite 6.4.6, React Router/DOM 7.18.7,
+cross-spawn 7.1.2, typescript-eslint 8.76.0 et leurs dépendances indirectes.
+Le fichier `package-lock.json` enregistre les versions et leurs empreintes.
+
+- `npm audit fix --ignore-scripts` : zéro vulnérabilité connue signalée.
+- Installation propre par `npm ci --ignore-scripts` : réussie, audit à zéro.
+- `npm run validate` : types, lint, build et contrôles du prérendu réussis.
+- Contrôle TypeScript de la configuration Node : réussi.
+- `dist/` régénéré avec les nouvelles dépendances, à transférer par FTP.
+
+Les avis consultés comprennent ceux de [React Router](https://github.com/advisories/GHSA-2rq8-3rm6-2w8f),
+de [Vite](https://github.com/advisories/GHSA-587h-7wmj-h5pm) et de
+[cross-spawn](https://github.com/advisories/GHSA-w3gc-668g-rf8f).
+Le résultat de l’audit concerne les vulnérabilités connues du registre au moment
+du contrôle ; il ne constitue pas un audit complet de sécurité du site ou du PHP.
+La revue visuelle précédente reste distincte : aucun nouveau contrôle visuel
+n’a été réalisé pour cette mise à jour des dépendances.
+
 ## Extension des contenus SEO — 15 décembre 2026
 
 Trois pages détaillées complètent les services : `/depannage-informatique`,
