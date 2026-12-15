@@ -33,8 +33,9 @@ corriger les sources. `npm run format` et `npm run lint:fix` modifient les fichi
 Les tests structurels vérifient les titres, canoniques, contenu, 14 services,
 formulaire et page 404 générés. Le bilan fonctionnel est dans [docs/VERIFICATION.md](docs/VERIFICATION.md).
 
-Le build produit `dist/`, dont `services/index.html`, `contact/index.html`,
-`legal-notice/index.html`, `404.html`, les assets, le sitemap, les fichiers PHP
+Le build produit `dist/` avec sept pages publiques prérendues : accueil, services,
+contact, mentions légales, dépannage informatique, cours informatiques et montage de PC.
+Chaque route a son `index.html`. Il inclut aussi `404.html`, les assets, le sitemap, les fichiers PHP
 et `.htaccess`. `.prerender/` est un intermédiaire généré et ignoré par Git.
 L’aperçu local reproduit les URL publiques et les statuts 404, mais répond 503
 sur `/api/` : les intégrations PHP nécessitent l’hébergement.
@@ -50,7 +51,7 @@ sur `/api/` : les intégrations PHP nécessitent l’hébergement.
    d’`index.html`. Ce fichier privé, ignoré par Git, ne fait pas partie de `dist/`.
    Ne pas l’écraser lors du déploiement. L’API l’utilise pour la configuration
    Google et écrit son cache au même niveau.
-4. Vérifier HTTPS, les quatre pages publiques en HTTP 200, une URL inconnue en 404,
+4. Vérifier HTTPS, les sept pages publiques en HTTP 200, une URL inconnue en 404,
    les redirections des URL `index.html`, les métadonnées initiales, les avis et
    le formulaire sur le domaine réel. Le contrôle local ne valide pas Apache.
 
@@ -94,6 +95,8 @@ des demandes traitées en prestations, pas celle des visiteurs du site.
 ## Contenu et identité
 
 - Prestations et prix : `src/pages/Services.tsx`.
+- Contenu des trois pages détaillées : `src/content/servicePages.ts` ; présentation partagée : `src/pages/ServiceDetail.tsx`.
+- Zone d’intervention : `src/components/ServiceArea.tsx` ; conditions de déplacement dans `PRODUCT.md`.
 - Catégories et exemples du formulaire : `src/pages/Contact.tsx`.
 - Couleurs et styles partagés : `src/index.css` ; orange de marque `#f56b2a`.
 - Conditions tarifaires partagées entre services et contact : `src/components/PricingTerms.tsx`.

@@ -1,4 +1,5 @@
 import { PricingTerms } from '../components/PricingTerms';
+import { ServiceArea } from '../components/ServiceArea';
 import {
   WrenchScrewdriverIcon,
   ComputerDesktopIcon,
@@ -151,6 +152,13 @@ const services: Service[] = [
   },
 ];
 
+const detailPaths: Record<string, string> = {
+  Reparation: '/depannage-informatique',
+  Assemblage: '/montage-pc',
+  Formation: '/cours-informatique',
+  MontageAccompagne: '/montage-pc#montage-accompagne',
+};
+
 const serviceIcons = {
   Reparation: WrenchScrewdriverIcon,
   Assemblage: ComputerDesktopIcon,
@@ -234,6 +242,15 @@ export const Services = () => (
                       <p className="mt-4 flex-1 text-base leading-relaxed text-subtle">
                         {service.description}
                       </p>
+                      {detailPaths[service.category] && (
+                        <Link
+                          to={detailPaths[service.category]}
+                          aria-label={`En savoir plus : ${service.title}`}
+                          className="mt-2 inline-flex min-h-11 items-center self-start rounded-md text-sm font-medium text-dark underline underline-offset-4 hover:decoration-primary"
+                        >
+                          En savoir plus
+                        </Link>
+                      )}
                       {service.preparation && (
                         <details className="mt-3 text-sm text-subtle">
                           <summary className="min-h-11 cursor-pointer rounded-md py-3 font-semibold text-dark underline decoration-dark/25 underline-offset-4 hover:decoration-primary">
@@ -271,9 +288,14 @@ export const Services = () => (
         <PricingTerms />
         <p className="mt-2 text-base leading-relaxed text-subtle">
           Les prix affichés sont des tarifs de départ. Le montant total est confirmé sur devis avant
-          l’intervention. Au-delà de 15 km, les éventuels frais de déplacement sont annoncés à
-          l’avance.
+          l’intervention.
         </p>
+      </section>
+      <section className="mt-8 max-w-3xl" aria-labelledby="service-area-title">
+        <h2 id="service-area-title" className="mb-3 text-xl font-semibold text-dark">
+          À domicile ou à distance
+        </h2>
+        <ServiceArea />
       </section>
       <div className="mt-10 flex flex-col items-start justify-between gap-6 rounded-2xl bg-dark p-7 text-white sm:p-8 md:flex-row md:items-center">
         <div>

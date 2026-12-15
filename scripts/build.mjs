@@ -5,14 +5,16 @@ import { pathToFileURL } from 'node:url';
 
 await build();
 await build({ build: { ssr: 'src/entry-server.tsx', outDir: '.prerender', emptyOutDir: true } });
-const { render } = await import(pathToFileURL(resolve('.prerender/entry-server.js')));
+const { render, prerenderRoutes } = await import(
+  pathToFileURL(resolve('.prerender/entry-server.js'))
+);
 const template = await readFile('dist/index.html', 'utf8');
 const escape = (value = '') =>
   value.replace(
     /[&<>"']/g,
     (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char],
   );
-for (const route of ['/', '/services', '/contact', '/legal-notice', '/404']) {
+for (const route of prerenderRoutes) {
   const { html, metadata } = render(route);
   let page = template.replace('<div id="root"></div>', () => `<div id="root">${html}</div>`);
   page = page.replace(/<title>[\s\S]*?<\/title>/, `<title>${escape(metadata.title)}</title>`);

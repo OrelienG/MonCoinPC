@@ -3,6 +3,7 @@ import { TrustSection } from '../components/TrustSection';
 import { Link } from 'react-router-dom';
 import { GoogleReviews } from '../components/GoogleReviews';
 import { useGoogleReviews } from '../hooks/useGoogleReviews';
+import { ServiceArea } from '../components/ServiceArea';
 
 const steps = [
   {
@@ -75,12 +76,12 @@ export const Home = () => {
             >
               Dépannage informatique près de chez vous et à distance
             </h2>
-            <p className="mt-4 max-w-2xl leading-relaxed text-subtle">
-              Basé à La Ville-aux-Bois-lès-Pontavert, je me déplace à domicile dans les alentours.
+            <div className="mt-4 max-w-2xl">
+              <ServiceArea />
+            </div>
+            <p className="mt-3 leading-relaxed text-subtle">
               Pour les réparations, le dépôt et le retrait de matériel sont possibles sur
-              rendez-vous. Pour les déplacements au-delà de 15 km, les éventuels frais sont annoncés
-              à l’avance. Pour les problèmes logiciels, une prise en main à distance est possible
-              partout en France.
+              rendez-vous.
             </p>
           </div>
           <div className="rounded-2xl bg-surface p-7 text-dark shadow-[0_8px_24px_rgba(23,36,44,0.06)] sm:p-8">

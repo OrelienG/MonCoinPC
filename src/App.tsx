@@ -10,6 +10,8 @@ import { MobileContactBar } from './components/MobileContactBar';
 import { PageMeta } from './components/PageMeta';
 import { ScrollToTop } from './components/ScrollToTop';
 import { ConversionTracker } from './components/ConversionTracker';
+import { ServiceDetail } from './pages/ServiceDetail';
+import { servicePages } from './content/servicePages';
 
 export const App = () => {
   const localBusinessSchema = {
@@ -26,7 +28,8 @@ export const App = () => {
       postalCode: '02160',
       addressCountry: 'FR',
     },
-    areaServed: 'La Ville-aux-Bois-lès-Pontavert et alentours',
+    areaServed:
+      'À domicile autour de La Ville-aux-Bois-lès-Pontavert, environ 40 minutes de trajet aller ; plus loin sur demande. Cours et assistance logicielle à distance en France.',
     openingHours: ['Mo-Sa 10:00-20:00', 'Su 10:00-18:00'],
     priceRange: '€€',
     sameAs: ['https://share.google/ekxJGDWxQfVtYpFdM'],
@@ -49,6 +52,9 @@ export const App = () => {
       <Header />
       <main id="main-content" tabIndex={-1} className="flex-grow">
         <Routes>
+          {servicePages.map((page) => (
+            <Route key={page.path} path={page.path} element={<ServiceDetail page={page} />} />
+          ))}
           <Route
             path="/"
             element={

@@ -1,0 +1,160 @@
+import { ChevronRightIcon } from '@heroicons/react/20/solid';
+import { Link } from 'react-router-dom';
+import { PageMeta } from '../components/PageMeta';
+import { ServiceArea } from '../components/ServiceArea';
+import { servicePages, type ServicePageContent } from '../content/servicePages';
+
+export const ServiceDetail = ({ page }: { page: ServicePageContent }) => (
+  <>
+    <PageMeta
+      title={page.metaTitle}
+      description={page.metaDescription}
+      canonical={`https://www.moncoinpc.fr${page.path}`}
+    />
+    <section className="page-surface px-4 pb-12 pt-5 sm:px-6 md:pb-16">
+      <div className="mx-auto max-w-6xl">
+        <nav
+          aria-label="Fil d’Ariane"
+          className="mb-6 flex flex-wrap items-center gap-x-2 text-sm text-subtle"
+        >
+          <Link
+            to="/"
+            className="inline-flex min-h-11 items-center rounded-md underline underline-offset-4"
+          >
+            Accueil
+          </Link>
+          <ChevronRightIcon className="h-4 w-4" aria-hidden="true" />
+          <Link
+            to="/services"
+            className="inline-flex min-h-11 items-center rounded-md underline underline-offset-4"
+          >
+            Services
+          </Link>
+          <ChevronRightIcon className="h-4 w-4" aria-hidden="true" />
+          <span aria-current="page">{page.navLabel}</span>
+        </nav>
+        <header className="mb-8 max-w-3xl">
+          <h1 className="text-3xl font-bold leading-tight tracking-tight text-dark sm:text-5xl">
+            {page.title}
+          </h1>
+          <p className="mt-5 text-lg leading-8 text-subtle">{page.intro}</p>
+          <p className="mt-4 font-semibold leading-relaxed text-dark">
+            {page.path === '/montage-pc'
+              ? 'Assemblage à partir de 90 €, hors pièces et licences. Montage accompagné sur devis.'
+              : page.path === '/depannage-informatique'
+                ? 'Réparation à partir de 30 €, hors pièces et licences.'
+                : 'Cours individuels sur devis, tarif convenu avant la séance.'}
+          </p>
+          <Link
+            to={`/contact?category=${page.category}#devis`}
+            data-conversion="service_quote_click"
+            className="mt-6 inline-flex min-h-12 items-center justify-center rounded-full bg-brand px-6 py-3 text-center font-semibold text-dark transition-colors hover:bg-primary-hover"
+          >
+            {page.action}
+          </Link>
+        </header>
+        <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,1.4fr)_minmax(16rem,0.6fr)] lg:gap-12">
+          <div className="min-w-0 space-y-9">
+            {page.sections.map((section) => (
+              <section key={section.title}>
+                <h2 className="text-2xl font-semibold leading-snug text-dark">{section.title}</h2>
+                <p className="mt-3 leading-7 text-subtle">{section.text}</p>
+                {section.bullets && (
+                  <ul className="mt-4 list-disc space-y-3 pl-5 leading-7 text-subtle">
+                    {section.bullets.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                )}
+              </section>
+            ))}
+            {page.path === '/montage-pc' && (
+              <section
+                id="montage-accompagne"
+                tabIndex={-1}
+                className="rounded-2xl bg-primary-soft p-6 sm:p-7"
+              >
+                <h2 className="text-2xl font-semibold text-dark">
+                  Vous préférez apprendre en montant votre PC ?
+                </h2>
+                <p className="mt-3 leading-7 text-subtle">
+                  Choisissez le montage accompagné pour participer avec mon aide, à votre domicile.
+                  Le prix de la séance est défini sur devis ; les pièces sont en supplément.
+                </p>
+                <Link
+                  to="/contact?category=MontageAccompagne#devis"
+                  data-conversion="service_quote_click"
+                  className="mt-3 inline-flex min-h-11 items-center rounded-md py-2 font-semibold text-dark underline decoration-primary decoration-2 underline-offset-4"
+                >
+                  Préparer mon montage accompagné
+                </Link>
+              </section>
+            )}
+            <section aria-labelledby="service-steps-title">
+              <h2 id="service-steps-title" className="text-2xl font-semibold text-dark">
+                Comment se déroule la prestation ?
+              </h2>
+              <ol className="mt-4 list-decimal space-y-5 pl-5 marker:font-semibold marker:text-dark">
+                {page.steps.map((step) => (
+                  <li key={step.title} className="pl-1">
+                    <h3 className="font-semibold text-dark">{step.title}</h3>
+                    <p className="mt-1 leading-7 text-subtle">{step.text}</p>
+                  </li>
+                ))}
+              </ol>
+            </section>
+            <section aria-labelledby="service-questions-title">
+              <h2 id="service-questions-title" className="mb-3 text-2xl font-semibold text-dark">
+                Vos questions
+              </h2>
+              <div className="divide-y divide-dark/10 border-y border-dark/10">
+                {page.questions.map((item) => (
+                  <details key={item.question} className="py-2">
+                    <summary className="min-h-11 cursor-pointer rounded-md py-3 font-semibold leading-relaxed text-dark">
+                      {item.question}
+                    </summary>
+                    <p className="pb-4 leading-7 text-subtle">{item.answer}</p>
+                  </details>
+                ))}
+              </div>
+            </section>
+          </div>
+          <aside
+            aria-label="Tarifs et secteur d’intervention"
+            className="min-w-0 rounded-2xl bg-surface p-6 shadow-[0_8px_24px_rgba(23,36,44,0.08)] sm:p-7"
+          >
+            <h2 className="text-xl font-semibold text-dark">Votre devis avant de commencer</h2>
+            <p className="mt-4 text-2xl font-bold text-dark">{page.price}</p>
+            <p className="mt-3 leading-7 text-subtle">{page.priceNote}</p>
+            <h2 className="mb-3 mt-6 border-t border-dark/10 pt-6 text-xl font-semibold text-dark">
+              Mon secteur d’intervention
+            </h2>
+            <ServiceArea remote={page.remote} />
+          </aside>
+        </div>
+        <nav aria-label="Autres prestations" className="mt-12 border-t border-dark/10 pt-6">
+          <p className="font-semibold text-dark">D’autres besoins ?</p>
+          <div className="mt-2 flex flex-wrap gap-x-6 gap-y-1">
+            {servicePages
+              .filter((related) => related.path !== page.path)
+              .map((related) => (
+                <Link
+                  key={related.path}
+                  to={related.path}
+                  className="inline-flex min-h-11 items-center rounded-md py-2 font-medium text-dark underline decoration-primary underline-offset-4"
+                >
+                  {related.navLabel}
+                </Link>
+              ))}
+            <Link
+              to="/services"
+              className="inline-flex min-h-11 items-center rounded-md py-2 font-medium text-dark underline underline-offset-4"
+            >
+              Tous les services et tarifs
+            </Link>
+          </div>
+        </nav>
+      </div>
+    </section>
+  </>
+);

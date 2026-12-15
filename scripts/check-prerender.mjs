@@ -2,7 +2,11 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 
 const titles = new Set();
-for (const route of ['', 'services', 'contact', 'legal-notice']) {
+const detailRoutes = ['depannage-informatique', 'cours-informatique', 'montage-pc'];
+const routes = ['', 'services', 'contact', 'legal-notice', ...detailRoutes];
+const sitemap = await readFile('dist/sitemap.xml', 'utf8');
+assert.equal((sitemap.match(/<loc>/g) ?? []).length, routes.length);
+for (const route of routes) {
   const html = await readFile(`dist/${route ? `${route}/` : ''}index.html`, 'utf8');
   assert.equal((html.match(/<h1\b/g) ?? []).length, 1, `H1: ${route}`);
   assert.equal((html.match(/rel="canonical"/g) ?? []).length, 1);
@@ -11,6 +15,21 @@ for (const route of ['', 'services', 'contact', 'legal-notice']) {
   const title = html.match(/<title>(.*?)<\/title>/)?.[1];
   assert.ok(title);
   titles.add(title);
+  assert.ok(sitemap.includes(`https://www.moncoinpc.fr/${route}`), `Sitemap: ${route}`);
+  for (const related of detailRoutes) {
+    assert.ok(html.includes(`href="/${related}"`), `Internal link: ${route} -> ${related}`);
+  }
+  if (detailRoutes.includes(route)) {
+    assert.equal((html.match(/<details\b/g) ?? []).length, 3, `FAQ: ${route}`);
+    assert.ok(html.includes('40 minutes de trajet aller'));
+    const category = {
+      'depannage-informatique': 'Reparation',
+      'cours-informatique': 'Formation',
+      'montage-pc': 'Assemblage',
+    }[route];
+    assert.ok(html.includes(`/contact?category=${category}#devis`));
+    assert.ok(html.includes('aria-label="Fil d’Ariane"'));
+  }
   if (route === 'services') {
     assert.equal((html.match(/<article\b/g) ?? []).length, 14);
     assert.ok(html.includes('diagnostic gratuit si vous faites réaliser'));
@@ -35,10 +54,10 @@ for (const route of ['', 'services', 'contact', 'legal-notice']) {
     assert.match(html, /<form\b[^>]*method="post"/);
   }
 }
-assert.equal(titles.size, 4);
+assert.equal(titles.size, routes.length);
 const notFound = await readFile('dist/404.html', 'utf8');
 assert.ok(notFound.includes('name="robots" content="noindex"'));
 assert.ok(!notFound.includes('rel="canonical"'));
 console.log(
-  'Prérendu : contenu, 14 services, cours, montage accompagné, formulaire, métadonnées et 404 validés.',
+  'Prérendu : 7 pages, maillage interne, sitemap, 14 services, FAQ, formulaire, métadonnées et 404 validés.',
 );

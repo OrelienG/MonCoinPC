@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { servicePages } from '../content/servicePages';
 
 export const Footer = () => {
   return (
@@ -51,6 +52,20 @@ export const Footer = () => {
           <p className="mt-1 text-white/60">© {new Date().getFullYear()} Mon Coin PC</p>
         </div>
       </div>
+      <nav
+        aria-label="Prestations en détail"
+        className="mx-auto mt-4 flex max-w-7xl flex-wrap justify-center gap-x-6 gap-y-1 border-t border-white/10 px-4 pt-3"
+      >
+        {servicePages.map((page) => (
+          <Link
+            key={page.path}
+            to={page.path}
+            className="inline-flex min-h-11 items-center underline underline-offset-4 transition hover:text-brand"
+          >
+            {page.navLabel}
+          </Link>
+        ))}
+      </nav>
     </footer>
   );
 };

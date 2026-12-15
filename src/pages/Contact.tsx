@@ -4,6 +4,7 @@ import { CheckCircleIcon, EnvelopeIcon, PhoneIcon } from '@heroicons/react/24/ou
 import { Link, useSearchParams } from 'react-router-dom';
 import { trackConversion } from '../lib/conversions';
 import { PricingTerms } from '../components/PricingTerms';
+import { ServiceArea } from '../components/ServiceArea';
 
 type FormData = {
   name: string;
@@ -367,8 +368,10 @@ export const Contact = () => {
             <strong className="font-semibold text-dark">Prestations sur rendez-vous.</strong> Pour
             les réparations, dépôt à La Ville-aux-Bois-lès-Pontavert ou intervention à domicile
             selon le besoin. Les cours ont lieu chez vous ou à distance ; le montage accompagné se
-            déroule chez vous. Au-delà de 15 km, les éventuels frais de déplacement sont annoncés à
-            l’avance.
+            déroule chez vous.
+            <div className="mt-4 border-t border-dark/10 pt-4">
+              <ServiceArea />
+            </div>
             <div className="mt-4 border-t border-dark/10 pt-4">
               <h2 className="mb-2 text-lg font-semibold text-dark">Tarifs et diagnostic</h2>
               <PricingTerms />

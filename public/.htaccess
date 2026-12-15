@@ -13,10 +13,10 @@ RewriteBase /
 # Redirect only public requests for index files, never internal rewrites.
 RewriteCond %{THE_REQUEST} \s/+index\.html[?\s] [NC]
 RewriteRule ^index\.html$ / [R=301,L]
-RewriteCond %{THE_REQUEST} \s/+(services|contact|legal-notice)/index\.html[?\s] [NC]
-RewriteRule ^(services|contact|legal-notice)/index\.html$ /$1 [R=301,L]
-RewriteRule ^(services|contact|legal-notice)/$ /$1 [R=301,L]
-RewriteRule ^(services|contact|legal-notice)/?$ /$1/index.html [L]
+RewriteCond %{THE_REQUEST} \s/+(services|contact|legal-notice|depannage-informatique|cours-informatique|montage-pc)/index\.html[?\s] [NC]
+RewriteRule ^(services|contact|legal-notice|depannage-informatique|cours-informatique|montage-pc)/index\.html$ /$1 [R=301,L]
+RewriteRule ^(services|contact|legal-notice|depannage-informatique|cours-informatique|montage-pc)/$ /$1 [R=301,L]
+RewriteRule ^(services|contact|legal-notice|depannage-informatique|cours-informatique|montage-pc)/?$ /$1/index.html [L]
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
 RewriteRule . - [R=404,L]

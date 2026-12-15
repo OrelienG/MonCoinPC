@@ -1,5 +1,55 @@
 # Vérification complète — 18 octobre 2026
 
+## Extension des contenus SEO — 15 décembre 2026
+
+Trois pages détaillées complètent les services : `/depannage-informatique`,
+`/cours-informatique` et `/montage-pc`. Elles présentent les besoins couverts,
+le déroulement, les conditions tarifaires et trois questions fréquentes chacune.
+Les cartes, couleurs et composants existants sont conservés. Les services et le
+pied de page donnent accès à ces pages ; chacune propose aussi les prestations
+associées et un lien de devis avec la catégorie adaptée.
+
+Le secteur habituel à domicile est précisé : environ 40 minutes de trajet aller
+depuis La Ville-aux-Bois-lès-Pontavert, plus loin sur demande. Au-delà de 15 km,
+les éventuels frais sont annoncés avant accord. Les cours et l’assistance logicielle
+compatibles restent possibles à distance. Le diagnostic est offert si la prestation
+est réalisée ; sinon, 30 € pour la première heure, puis 45 €/h pour des recherches
+supplémentaires avec accord préalable. Pièces et licences sont en supplément ;
+cours et montage accompagné restent sur devis.
+
+Les pages ont chacune leur titre, description et URL canonique. Le prérendu et
+le sitemap couvrent désormais sept pages publiques, avec une page 404 distincte.
+Les règles Apache incluent les nouvelles routes et leurs redirections canoniques.
+
+Vérifications locales finales :
+
+- `npm run validate` réussi après la dernière retouche de texte : types, lint,
+  build, prérendu des sept pages et de la 404, puis contrôle du HTML généré.
+  Contrôle TypeScript de la configuration Node et `git diff --check` réussis.
+- Sept pages contrôlées à 320, 768 et 1024 px : 21 combinaisons sans débordement
+  horizontal, image cassée ni erreur JavaScript. Après raccourcissement des
+  introductions, les trois nouvelles pages ont été revérifiées aux trois largeurs.
+- Première question de la FAQ des cours ouverte avec Entrée, les deux autres
+  restant fermées.
+  Liens vers le formulaire vérifiés, notamment les catégories `Reparation`,
+  `Formation` et `MontageAccompagne`. Aucun message réel envoyé.
+- Sur la prévisualisation du build (port 4191), les sept routes répondent en 200,
+  les douze variantes avec barre finale ou `index.html` testées redirigent en 301
+  en conservant les paramètres, et une route inconnue répond en 404 avec `noindex`.
+- Détecteur Impeccable exécuté une fois avant le dernier raccourcissement des
+  introductions : aucun résultat. La revue indépendante finale des sources et
+  des neuf captures complètes des nouvelles pages n’a relevé aucun défaut matériel
+  dans le périmètre examiné. Captures temporaires hors Git dans
+  `.performance.local/seo-review/full-{slug}-{320,768,1024}.jpg`.
+
+Le dossier `dist/` est reconstruit, prêt pour le transfert FTP. Le déploiement
+sur l’hébergement reste à effectuer après ces contrôles. Vite ne permet pas de vérifier
+l’exécution Apache/PHP de l’hébergement : les réponses HTTP ci-dessus concernent
+la prévisualisation locale. Les cadres de navigateur ne remplacent pas un essai
+sur appareil physique. Aucun effet sur le trafic, l’indexation ou le classement
+Google n’a été mesuré ni garanti. Les sections suivantes conservent l’historique
+des contrôles précédents.
+
 ## Ajout des cours et du montage accompagné — 14 décembre 2026
 
 Deux prestations ont été ajoutées aux 12 existantes, dans une quatrième catégorie

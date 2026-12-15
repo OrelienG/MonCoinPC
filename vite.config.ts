@@ -3,6 +3,14 @@ import react from '@vitejs/plugin-react';
 import Sitemap from 'vite-plugin-sitemap';
 import { readFile, stat } from 'node:fs/promises';
 import { resolve, sep } from 'node:path';
+import { servicePages } from './src/content/servicePages';
+
+const publicRoutes = [
+  '/services',
+  '/contact',
+  '/legal-notice',
+  ...servicePages.map((page) => page.path),
+];
 
 export default defineConfig(({ isSsrBuild }) => ({
   plugins: [
@@ -14,13 +22,13 @@ export default defineConfig(({ isSsrBuild }) => ({
         server.middlewares.use((request, response, next) => {
           const url = new URL(request.url ?? '/', 'http://localhost');
           const route = url.pathname.replace(/\/$/, '');
-          const alias = url.pathname.match(/^\/(services|contact|legal-notice)\/index\.html$/);
+          const alias = publicRoutes.find((path) => url.pathname === `${path}/index.html`);
           const canonicalPath =
             url.pathname === '/index.html'
               ? '/'
               : alias
-                ? `/${alias[1]}`
-                : ['/services/', '/contact/', '/legal-notice/'].includes(url.pathname)
+                ? alias
+                : publicRoutes.some((path) => url.pathname === `${path}/`)
                   ? route
                   : null;
           if (canonicalPath) {
@@ -42,7 +50,7 @@ export default defineConfig(({ isSsrBuild }) => ({
               })
               .catch(next);
           };
-          if (['/services', '/contact', '/legal-notice'].includes(route)) {
+          if (publicRoutes.includes(route)) {
             request.url = `${route}/index.html${url.search}`;
             next();
             return;
@@ -71,7 +79,7 @@ export default defineConfig(({ isSsrBuild }) => ({
     !isSsrBuild &&
       Sitemap({
         hostname: 'https://www.moncoinpc.fr',
-        dynamicRoutes: ['/services', '/contact', '/legal-notice'],
+        dynamicRoutes: publicRoutes,
       }),
   ],
 }));

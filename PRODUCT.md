@@ -20,7 +20,9 @@ Mon Coin PC stands out first through a personal, direct, and educational relatio
 
 ## Operating Context
 
-- On-site services around La Ville-aux-Bois-lès-Pontavert.
+- On-site services around La Ville-aux-Bois-lès-Pontavert, usually within about 40 minutes one-way.
+  Farther travel is considered on request according to the service, with no advertised hard kilometre limit
+  (confirmed 15 December 2026). Do not advertise all of the Aisne as a standard home-visit area.
 - Travel beyond 15 km may incur an additional fee, which is disclosed before the intervention.
 - Equipment drop-off and collection at the business address are available by prior appointment
   only; the premises are not open for unannounced walk-in visits.
