@@ -1,5 +1,37 @@
 # Vérification complète — 18 octobre 2026
 
+## Comparaison de l’ancien code des avis — 15 décembre 2026
+
+Comparaison effectuée avec le parent de `cb2dd76`. L’ancien code conservait un
+cache frais 24 h d’après son `filemtime`, puis tentait Text Search et Place Details.
+En cas d’erreur, il renvoyait le cache sans limite d’âge. Le correctif `cb2dd76`
+avait limité ce repli à 48 h : c’est la cause identifiée de la disparition des
+anciens avis après son déploiement. Cela ne démontre ni la date d’apparition ni
+la cause du refus Google, qui est confirmé par le log HTTP 403 fourni par le
+propriétaire. Le fichier cache est lu localement et n’est pas transmis à Google.
+
+Correction de cette régression : le cache valide est de nouveau conservé en
+secours, sans modifier son compteur ni sa date d’origine. La réponse le marque
+`cacheStatus: stale`. Le rafraîchissement est limité à une tentative par 24 h,
+réussie ou non, commune à tous les visiteurs. Le verrou doit être enregistré
+avant tout appel ; son contenu, plutôt que son mtime, fixe la temporisation.
+Un mode `refreshEnabled: false` permet de ne faire aucun nouvel appel Google.
+
+La requête Place Details retrouve exactement les champs historiques, dont
+`displayName`. Les tests capturent l’URL, les en-têtes et le masque de champs
+attendus, avec une clé fictive. L’identifiant vérifié de l’établissement reste
+utilisé directement, évitant la recherche préalable. Les logs exposent désormais
+les seuls codes techniques de refus Google, jamais la clé ni le message brut.
+
+Onze scénarios PHP isolés vérifient le cache de secours, les requêtes simulées,
+le plafond à 24 h, les diagnostics 403 sans secrets et le mode zéro appel. Aucun
+appel réel Google Places ni consultation de la configuration privée n’a été fait
+pendant cette comparaison. La raison exacte du 403 reste à établir depuis les
+codes Google ou la configuration Cloud ; aucun changement Cloud n’a été effectué.
+La limite d’une tentative par jour vise un faible usage ; elle ne garantit pas
+la gratuité d’autres usages du compte Google. Le mode cache seul interdit les
+nouveaux appels de cet endpoint, au prix d’un compteur non actualisé.
+
 ## Actualisation du compteur d’avis — 15 décembre 2026
 
 La fiche publique affichait 12 avis, alors que l’API du site renvoyait 10 avis

@@ -34,16 +34,17 @@ function respondFromCache(string $cachePath, bool $allowStale = false): bool
         ? strtotime($cached['updatedAt']) : false;
     $age = $updatedAt === false ? -1 : time() - $updatedAt;
     // FTP can change filemtime without refreshing the data itself.
-    if ($age < 0 || $age >= ($allowStale ? 172800 : 86400) ||
+    if ($age < 0 || (!$allowStale && $age >= 86400) ||
         !is_int($cached['reviewCount'] ?? null) || $cached['reviewCount'] < 0 ||
         !is_numeric($cached['rating'] ?? null) || $cached['rating'] < 0 || $cached['rating'] > 5) {
         return false;
     }
     header('X-Reviews-Cache: ' . ($allowStale ? 'stale' : 'fresh'));
+    $cached['cacheStatus'] = $allowStale ? 'stale' : 'fresh';
     if (!$allowStale) {
         header('Cache-Control: public, max-age=300');
     }
-    echo $content;
+    echo json_encode($cached, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
     return true;
 }
 
@@ -80,7 +81,20 @@ function googleRequest(
     curl_close($curl);
 
     if (!is_string($response) || $status < 200 || $status >= 300) {
-        throw new RuntimeException('Google Places HTTP ' . $status);
+        // Log only machine-readable status/reason, never the message or key.
+        $failure = is_string($response) ? json_decode($response, true) : null;
+        $codes = [];
+        $googleStatus = $failure['error']['status'] ?? null;
+        if (is_string($googleStatus) && preg_match('/^[A-Z_]{1,80}$/', $googleStatus)) {
+            $codes[] = $googleStatus;
+        }
+        foreach (($failure['error']['details'] ?? []) as $detail) {
+            $reason = is_array($detail) ? ($detail['reason'] ?? null) : null;
+            if (is_string($reason) && preg_match('/^[A-Z0-9_]{1,100}$/', $reason)) {
+                $codes[] = $reason;
+            }
+        }
+        throw new RuntimeException('Google Places HTTP ' . $status . ' ' . implode(' ', $codes));
     }
 
     $decoded = json_decode($response, true, 512, JSON_THROW_ON_ERROR);
@@ -98,6 +112,15 @@ if (!is_file($secretPath)) {
 }
 
 $configuration = require $secretPath;
+// Optional strict zero-request mode; the saved cache remains available.
+if (is_array($configuration) && ($configuration['refreshEnabled'] ?? true) === false) {
+    if (respondFromCache($cachePath, true)) {
+        exit;
+    }
+    http_response_code(503);
+    echo json_encode(['error' => 'No cached reviews available']);
+    exit;
+}
 $apiKey = is_array($configuration) ? ($configuration['apiKey'] ?? '') : '';
 
 if (!is_string($apiKey) || $apiKey === '') {
@@ -106,21 +129,27 @@ if (!is_string($apiKey) || $apiKey === '') {
     exit;
 }
 
-// Limit retries and concurrent refreshes if Google is unavailable.
-$refreshLock = @fopen($lockPath, 'c');
-if ($refreshLock === false || !flock($refreshLock, LOCK_EX | LOCK_NB) ||
-    (time() - filemtime($lockPath)) < 300 && filesize($lockPath) > 0) {
+// One attempted Google request per 24 hours, including failures, for all visitors.
+$refreshLock = @fopen($lockPath, 'c+');
+$canRefresh = $refreshLock !== false && flock($refreshLock, LOCK_EX | LOCK_NB);
+if ($canRefresh) {
+    $previousAttempt = trim((string) stream_get_contents($refreshLock));
+    $canRefresh = !ctype_digit($previousAttempt) || (time() - (int) $previousAttempt) >= 86400;
+}
+if ($canRefresh) {
+    $attempt = (string) time();
+    $canRefresh = rewind($refreshLock) && ftruncate($refreshLock, 0) &&
+        fwrite($refreshLock, $attempt) === strlen($attempt) && fflush($refreshLock);
+}
+if (!$canRefresh) {
     if (respondFromCache($cachePath, true)) {
         exit;
     }
     http_response_code(503);
-    header('Retry-After: 300');
+    header('Retry-After: 86400');
     echo json_encode(['error' => 'Reviews are temporarily unavailable']);
     exit;
 }
-ftruncate($refreshLock, 0);
-fwrite($refreshLock, (string) time());
-fflush($refreshLock);
 
 try {
     // Public, verified ID of Mon Coin PC; no paid Text Search is needed.
@@ -132,7 +161,7 @@ try {
         'https://places.googleapis.com/v1/places/' . rawurlencode($placeId) . '?languageCode=fr&regionCode=FR',
         $apiKey,
         null,
-        'rating,userRatingCount,reviews,googleMapsUri'
+        'displayName,rating,userRatingCount,reviews,googleMapsUri'
     );
     if (!is_int($place['userRatingCount'] ?? null) || $place['userRatingCount'] < 0 ||
         !is_numeric($place['rating'] ?? null) || $place['rating'] < 0 || $place['rating'] > 5) {

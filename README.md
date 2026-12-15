@@ -84,9 +84,11 @@ vers sans `www`, ni supprimer les anciennes URL avec l’outil de suppression.
 L’API utilise directement l’identifiant public de Mon Coin PC pour Place Details,
 sans recherche préalable. La configuration privée peut fournir un `placeId` si
 l’établissement change. Le cache est frais pendant 24 h à partir de `updatedAt`,
-indépendamment des dates de transfert FTP ; en cas d’erreur Google, le repli est
-limité à 48 h. Les tentatives sont espacées de cinq minutes et protégées par un
-verrou pour éviter les appels simultanés. Le cache HTTP est limité à cinq minutes
+indépendamment des dates de transfert FTP. En cas d’erreur Google, le cache valide
+est conservé comme secours, avec sa date d’origine et `cacheStatus: stale`.
+Une tentative au maximum par 24 h, même en cas d’échec, est permise pour tous les
+visiteurs réunis. Le verrou conserve le timestamp de la tentative ; son contenu
+doit être inscriptible avant tout appel. Le cache HTTP est limité à cinq minutes
 sur une réponse fraîche ; les réponses de repli ou d’erreur ne sont pas mises
 en cache. L’en-tête `X-Reviews-Cache` distingue les données fraîches et de repli.
 
@@ -95,8 +97,17 @@ Le dossier racine doit être inscriptible par PHP pour le cache et le verrou
 les logs PHP avec le statut HTTP, sans clé API. En cas d’échec persistant après
 publication, vérifier dans Google Cloud l’activation de Places API (New), les
 restrictions de la clé, les quotas et la facturation existante. Ne pas publier
-la clé ni les logs bruts. Un résultat récent de l’API Google peut différer
+la clé ni les logs bruts. Les diagnostics incluent uniquement le statut et les
+raisons techniques Google (pas le message brut). Un résultat récent de l’API Google peut différer
 temporairement de la fiche publique ; ne jamais corriger le nombre manuellement.
+
+Objectif de coût : environ 31 requêtes au maximum par mois pour cet hébergement,
+sans requête supplémentaire par visiteur. La gratuité dépend néanmoins du quota
+mensuel disponible sur le compte Google. Pour interdire strictement tout nouvel
+appel, ajouter `'refreshEnabled' => false` à la configuration privée existante :
+le cache reste affiché, mais ne s’actualise plus. Ne pas supprimer ce cache ni le
+verrou pour forcer un rafraîchissement. Ne pas activer de facturation ou lever des
+restrictions de clé à l’aveugle pour contourner un 403.
 
 Test isolé avec PHP installé : `node scripts/check-google-reviews.mjs /chemin/vers/php`.
 Il utilise des réponses simulées, sans appel Google ni configuration privée.
