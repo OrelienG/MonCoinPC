@@ -5,17 +5,30 @@ const titles = new Set();
 const detailRoutes = ['depannage-informatique', 'cours-informatique', 'montage-pc'];
 const routes = ['', 'services', 'contact', 'legal-notice', ...detailRoutes];
 const sitemap = await readFile('dist/sitemap.xml', 'utf8');
+const robots = await readFile('dist/robots.txt', 'utf8');
+assert.ok(robots.includes('Sitemap: https://moncoinpc.fr/sitemap.xml'));
+assert.ok(!sitemap.includes('www.moncoinpc.fr'));
 assert.equal((sitemap.match(/<loc>/g) ?? []).length, routes.length);
 for (const route of routes) {
   const html = await readFile(`dist/${route ? `${route}/` : ''}index.html`, 'utf8');
   assert.equal((html.match(/<h1\b/g) ?? []).length, 1, `H1: ${route}`);
   assert.equal((html.match(/rel="canonical"/g) ?? []).length, 1);
-  assert.ok(html.includes(`href="https://www.moncoinpc.fr/${route}"`));
+  assert.ok(html.includes(`href="https://moncoinpc.fr/${route}"`));
   assert.ok(!html.includes('name="robots" content="noindex"'));
+  assert.ok(!html.includes('https://www.moncoinpc.fr'), `Old origin: ${route}`);
+  assert.ok(html.includes(`property="og:url" content="https://moncoinpc.fr/${route}"`));
+  for (const tag of ['property="og:image"', 'name="twitter:image"']) {
+    assert.ok(html.includes(`${tag} content="https://moncoinpc.fr/og.png"`));
+  }
+  const schema = JSON.parse(
+    html.match(/<script type="application\/ld\+json">(.*?)<\/script>/)?.[1] ?? '{}',
+  );
+  assert.equal(schema.url, 'https://moncoinpc.fr');
+  assert.equal(schema.email, 'contact@moncoinpc.fr');
   const title = html.match(/<title>(.*?)<\/title>/)?.[1];
   assert.ok(title);
   titles.add(title);
-  assert.ok(sitemap.includes(`https://www.moncoinpc.fr/${route}`), `Sitemap: ${route}`);
+  assert.ok(sitemap.includes(`https://moncoinpc.fr/${route}`), `Sitemap: ${route}`);
   for (const related of detailRoutes) {
     assert.ok(html.includes(`href="/${related}"`), `Internal link: ${route} -> ${related}`);
   }

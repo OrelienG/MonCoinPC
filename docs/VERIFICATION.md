@@ -1,5 +1,56 @@
 # Vérification complète — 18 octobre 2026
 
+## Origine canonique sans www — 15 décembre 2026
+
+Adresse retenue : `https://moncoinpc.fr/`. Les canoniques des sept pages,
+`og:url`, images Open Graph et Twitter, URL du LocalBusiness JSON-LD, `homepage`
+du package, hostname du générateur de sitemap et déclaration Sitemap de robots
+utilisent cette origine. Les titres/descriptions Twitter restent propres à chaque
+page. Aucun `twitter:url` n’est nécessaire pour la carte existante.
+Les liens internes sont relatifs ; e-mails, téléphone, liens Google, Formspree
+et services externes restent inchangés. Aucun fichier `.env` n’a été trouvé ;
+les configurations suivies ont été recherchées, sans consulter les secrets PHP.
+L’ancien domaine cité dans les rapports historiques ci-dessous est conservé.
+
+Le `.htaccess` conserve `Options -MultiViews`, `DirectorySlash Off`, la 404,
+les réécritures vers les pages prérendues et le refus des routes inconnues.
+Les redirections des variantes `index.html` et barres finales pointent directement
+vers le HTTPS sans www, avant la normalisation du protocole et de l’hôte.
+Cette dernière utilise une destination fixe (sans port `:443`) et conserve
+le chemin encodé et les paramètres. Les réécritures internes restent protégées
+par `THE_REQUEST` pour éviter de rediriger leurs propres fichiers index.
+
+Contrôles effectués :
+
+- `npm run validate` réussi : types, lint, build et tests du prérendu étendus
+  aux URL canoniques, `og:url`, images sociales, JSON-LD et robots.
+- TypeScript de la configuration Node et contrôle du diff réussis.
+- Sept pages servies en HTTP 200 dans l’aperçu local, y compris avec paramètres ;
+  canonique sans paramètres propre à chaque page. URL inconnue en 404/noindex.
+- Modélisation des règles externes lues dans le `.htaccess` : 128 cas HTTP/HTTPS,
+  www/sans www, alias, chemins encodés et paramètres, sans seconde redirection.
+  Cette modélisation ne remplace pas l’exécution réelle de `mod_rewrite`.
+- Aucun Apache/Docker disponible pour exécuter ces règles localement.
+  Le contrôle public `node scripts/check-canonical-live.mjs` est fourni pour
+  l’après-déploiement : redirections 301 directes, sept pages, sitemap, robots, 404.
+
+État public observé avant transfert : les deux variantes HTTPS répondent en 200
+et déclarent encore le www comme canonique ; HTTP redirige vers HTTPS sur le même
+hôte. Ce fonctionnement confirme l’écart à corriger, pas le succès de la migration.
+Les nouveaux fichiers sont dans `dist/` ; aucune modification d’OVH ou de Search
+Console n’a été réalisée. Après FTP, vérifier le multisite, le SSL des deux noms,
+les redirections et le formulaire autorisé pour le domaine sans www. Soumettre
+le sitemap sans www dans Search Console, inspecter les sept nouvelles canoniques
+et surveiller leur adoption par Google. Conserver les redirections durablement.
+
+Ne pas utiliser l’outil Changement d’adresse pour ce passage www/sans www :
+[consigne Google](https://support.google.com/webmasters/answer/9370220?hl=fr).
+Le README détaille les actions OVH et Search Console ; références OVH :
+[redirections](https://docs.ovhcloud.com/fr/guides/web-cloud/domains/redirect-domain-name),
+[multisite](https://docs.ovhcloud.com/fr/guides/web-cloud/web-hosting/multisites-configure-multisite).
+Aucune autre anomalie SEO bloquante n’a été identifiée dans les fichiers examinés ;
+ce contrôle technique ne mesure pas les positions ni le trafic organique.
+
 ## Correctifs des dépendances — 15 décembre 2026
 
 L’audit npm effectué après les cinq alertes signalées par GitHub identifiait

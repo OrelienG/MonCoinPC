@@ -18,7 +18,7 @@ export const App = () => {
     '@context': 'https://schema.org',
     '@type': 'LocalBusiness',
     name: 'Mon Coin PC',
-    url: 'https://www.moncoinpc.fr',
+    url: 'https://moncoinpc.fr',
     telephone: '+33666397517',
     email: 'contact@moncoinpc.fr',
     address: {
@@ -62,7 +62,7 @@ export const App = () => {
                 <PageMeta
                   title="Dépannage et cours informatiques dans l’Aisne | Mon Coin PC"
                   description="Dépannage, montage de PC et cours informatiques dans l’Aisne. Montage accompagné chez vous, cours à domicile ou à distance avec Mon Coin PC."
-                  canonical="https://www.moncoinpc.fr/"
+                  canonical="https://moncoinpc.fr/"
                 />
                 <Home />
               </>
@@ -75,7 +75,7 @@ export const App = () => {
                 <PageMeta
                   title="Services et tarifs informatiques dans l’Aisne | Mon Coin PC"
                   description="Réparation, entretien, cours informatiques et montage de PC accompagné dans l’Aisne. Cours à domicile ou à distance. Tarifs confirmés avant la prestation."
-                  canonical="https://www.moncoinpc.fr/services"
+                  canonical="https://moncoinpc.fr/services"
                 />
                 <Services />
               </>
@@ -88,7 +88,7 @@ export const App = () => {
                 <PageMeta
                   title="Devis dépannage informatique | Mon Coin PC"
                   description="Demandez un devis pour une réparation, un montage de PC ou des cours informatiques avec Mon Coin PC. À domicile ou à distance selon la prestation."
-                  canonical="https://www.moncoinpc.fr/contact"
+                  canonical="https://moncoinpc.fr/contact"
                 />
                 <Contact />
               </>
@@ -101,7 +101,7 @@ export const App = () => {
                 <PageMeta
                   title="Mentions Légales - Mon Coin PC"
                   description="Consultez les mentions légales et les informations légales de Mon Coin PC."
-                  canonical="https://www.moncoinpc.fr/legal-notice"
+                  canonical="https://moncoinpc.fr/legal-notice"
                 />
                 <LegalNotice />
               </>

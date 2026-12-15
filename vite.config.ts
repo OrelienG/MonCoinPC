@@ -78,7 +78,7 @@ export default defineConfig(({ isSsrBuild }) => ({
     },
     !isSsrBuild &&
       Sitemap({
-        hostname: 'https://www.moncoinpc.fr',
+        hostname: 'https://moncoinpc.fr',
         dynamicRoutes: publicRoutes,
       }),
   ],

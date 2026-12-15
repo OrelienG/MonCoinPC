@@ -42,6 +42,11 @@ sur `/api/` : les intégrations PHP nécessitent l’hébergement.
 
 ## Déploiement sur Apache/PHP
 
+L’adresse publique canonique est **https://moncoinpc.fr/**. Le `.htaccess`
+redirige HTTP et `www` vers cette origine en conservant chemins et paramètres.
+Les variantes `index.html` et les barres finales des routes connues sont normalisées
+directement vers la même destination, avant les réécritures internes.
+
 1. Construire avec `npm run build` et déployer **tout le contenu de `dist/`** à la
    racine du site, y compris le fichier caché `.htaccess` et les sous-dossiers.
 2. Le serveur doit exécuter PHP avec cURL, autoriser `mod_rewrite`,
@@ -59,6 +64,20 @@ Le formulaire doit être autorisé pour le domaine de production dans Formspree.
 Le dernier message technique a été accepté par Formspree et sa réception a été
 confirmée par le propriétaire ; aucun envoi réel n’est nécessaire pour les
 simulations de formulaire locales.
+
+Pour la migration du `www`, vérifier dans OVH que les deux noms sont déclarés dans
+le multisite avec le même dossier racine et un certificat SSL valide pour chacun.
+Conserver le DNS et le SSL du `www` pour que les anciennes URL restent redirigées.
+Éviter toute redirection OVH/CDN contraire vers `www`. Après transfert du `dist`,
+exécuter `node scripts/check-canonical-live.mjs` : ce contrôle public vérifie les
+sept pages, les redirections directes, les paramètres, le sitemap, robots et la 404.
+Il est séparé de `validate`, car les fichiers locaux ne modifient pas l’hébergement.
+
+Dans Search Console, conserver la propriété de domaine existante, soumettre
+`https://moncoinpc.fr/sitemap.xml`, puis inspecter les sept URL sans `www`.
+Comparer la canonique déclarée et celle choisie par Google après réexploration.
+Ne pas utiliser l’outil « Changement d’adresse » pour un simple passage `www`
+vers sans `www`, ni supprimer les anciennes URL avec l’outil de suppression.
 
 ## Compteurs de conversion
 

@@ -9,7 +9,7 @@ export const ServiceDetail = ({ page }: { page: ServicePageContent }) => (
     <PageMeta
       title={page.metaTitle}
       description={page.metaDescription}
-      canonical={`https://www.moncoinpc.fr${page.path}`}
+      canonical={`https://moncoinpc.fr${page.path}`}
     />
     <section className="page-surface px-4 pb-12 pt-5 sm:px-6 md:pb-16">
       <div className="mx-auto max-w-6xl">
