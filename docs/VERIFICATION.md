@@ -1,5 +1,16 @@
 # Vérification complète — 18 octobre 2026
 
+## Cinq avis dans le carrousel
+
+L’API conserve désormais jusqu’à cinq avis renvoyés par Google au lieu de trois.
+Le carrousel existant en affiche toujours un à la fois et adapte ses commandes
+au nombre disponible. Le nombre total d’avis et la note restent issus des champs
+Google distincts. Aucun champ supplémentaire ni appel Google ajouté : cache 24 h,
+verrou et repli inchangés. Le cache existant reste utilisable ; il accueillera
+jusqu’à cinq avis au prochain rafraîchissement normal. Les scénarios PHP existants
+vérifient également la conservation des cinq avis simulés dans la réponse et le
+fichier cache, sans requête réelle Google.
+
 ## Comparaison de l’ancien code des avis — 15 décembre 2026
 
 Comparaison effectuée avec le parent de `cb2dd76`. L’ancien code conservait un

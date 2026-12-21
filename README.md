@@ -82,7 +82,10 @@ vers sans `www`, ni supprimer les anciennes URL avec l’outil de suppression.
 ## Actualisation des avis Google
 
 L’API utilise directement l’identifiant public de Mon Coin PC pour Place Details,
-sans recherche préalable. La configuration privée peut fournir un `placeId` si
+sans recherche préalable. Elle conserve jusqu’à cinq avis renvoyés par Google,
+présentés un par un dans le carrousel. Un cache contenant encore trois avis sera
+complété au prochain rafraîchissement normal, sans forcer de nouvel appel.
+La configuration privée peut fournir un `placeId` si
 l’établissement change. Le cache est frais pendant 24 h à partir de `updatedAt`,
 indépendamment des dates de transfert FTP. En cas d’erreur Google, le cache valide
 est conservé comme secours, avec sa date d’origine et `cacheStatus: stale`.

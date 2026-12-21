@@ -43,7 +43,11 @@ const cache = (age, count = 10) => ({
 const valid = {
   rating: 5,
   userRatingCount: 12,
-  reviews: [],
+  reviews: Array.from({ length: 5 }, (_, index) => ({
+    rating: 5,
+    text: { text: `Avis de test ${index + 1}` },
+    authorAttribution: { displayName: `Auteur de test ${index + 1}` },
+  })),
   googleMapsUri: 'https://maps.google.com/',
 };
 const cases = [
@@ -142,6 +146,8 @@ try {
         await readFile(join(directory, 'moncoinpc-google-reviews-cache.json'), 'utf8'),
       );
       assert.equal(saved.reviewCount, 12);
+      assert.deepEqual(result.body.reviews, valid.reviews);
+      assert.deepEqual(saved.reviews, valid.reviews);
       assert.ok(Date.now() - Date.parse(saved.updatedAt) < 60000);
     }
     if (test.fail) {

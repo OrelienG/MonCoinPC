@@ -171,7 +171,7 @@ try {
         'rating' => $place['rating'] ?? null,
         'reviewCount' => $place['userRatingCount'] ?? null,
         'googleMapsUri' => $place['googleMapsUri'] ?? null,
-        'reviews' => array_slice($place['reviews'] ?? [], 0, 3),
+        'reviews' => array_slice($place['reviews'] ?? [], 0, 5),
         'updatedAt' => gmdate(DATE_ATOM),
     ];
 
