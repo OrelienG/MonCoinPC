@@ -1,3 +1,4 @@
+import { servicePages } from '../content/servicePages';
 import { businessId } from '../content/business';
 import { PricingTerms } from '../components/PricingTerms';
 import { ServiceArea } from '../components/ServiceArea';
@@ -22,7 +23,7 @@ type Service = {
   title: string;
   description: string;
   price: string;
-  category: string;
+  category: keyof typeof serviceIcons;
   intent: 'repair' | 'improve' | 'install' | 'learn';
   preparation?: string[];
 };
@@ -162,13 +163,7 @@ const services: Service[] = [
 ];
 
 const detailPaths: Record<string, string> = {
-  Ordinateurs: '/vente-ordinateurs',
-  Cameras: '/installation-cameras',
-  Donnees: '/recuperation-donnees',
-  Maintenance: '/entretien-optimisation',
-  Reparation: '/depannage-informatique',
-  Assemblage: '/montage-pc',
-  Formation: '/cours-informatique',
+  ...Object.fromEntries(servicePages.map(({ category, path }) => [category, path])),
   MontageAccompagne: '/montage-pc#montage-accompagne',
 };
 
@@ -274,7 +269,7 @@ export const Services = () => (
               {services
                 .filter((service) => service.intent === group.id)
                 .map((service) => {
-                  const Icon = serviceIcons[service.category as keyof typeof serviceIcons];
+                  const Icon = serviceIcons[service.category];
                   return (
                     <article
                       key={service.category}

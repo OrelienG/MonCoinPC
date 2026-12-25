@@ -4,14 +4,22 @@ import tsPlugin from '@typescript-eslint/eslint-plugin';
 import parser from '@typescript-eslint/parser';
 import reactPlugin from 'eslint-plugin-react';
 import reactHooks from 'eslint-plugin-react-hooks';
-import prettier from 'eslint-plugin-prettier';
 
 export default [
   {
-    ignores: ['dist', 'node_modules'],
+    ignores: ['dist/**', '.prerender/**', '**/*.local/**', '.agents/**'],
   },
   {
-    files: ['**/*.{ts,tsx}'],
+    ...js.configs.recommended,
+    files: ['scripts/*.mjs', '*.config.mjs'],
+    languageOptions: { globals: globals.node },
+  },
+  {
+    files: ['scripts/check-browser.mjs'],
+    languageOptions: { globals: { document: 'readonly', innerWidth: 'readonly' } },
+  },
+  {
+    files: ['src/**/*.{ts,tsx}', 'vite.config.ts'],
     languageOptions: {
       parser,
       parserOptions: {
@@ -30,15 +38,14 @@ export default [
       '@typescript-eslint': tsPlugin,
       react: reactPlugin,
       'react-hooks': reactHooks,
-      prettier,
     },
     rules: {
       ...js.configs.recommended.rules,
       ...tsPlugin.configs.recommended.rules,
       ...reactPlugin.configs.recommended.rules,
       ...reactHooks.configs.recommended.rules,
-      'prettier/prettier': 'error',
-      'no-unused-vars': ['warn', { argsIgnorePattern: '^_', varsIgnorePattern: '^_' }],
+
+      'no-unused-vars': 'off',
       'react/react-in-jsx-scope': 'off',
     },
     settings: {

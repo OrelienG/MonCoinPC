@@ -14,7 +14,7 @@ export const MobileContactBar = () => {
   return (
     <nav
       aria-label="Contact rapide"
-      className="fixed inset-x-0 bottom-0 z-50 grid grid-cols-3 bg-dark px-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] pt-2 text-white md:hidden"
+      className="mobile-contact fixed inset-x-0 bottom-0 z-50 grid grid-cols-3 bg-dark px-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] pt-2 text-white md:hidden"
     >
       <a
         href="tel:+33666397517"

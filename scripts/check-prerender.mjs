@@ -1,6 +1,20 @@
 import assert from 'node:assert/strict';
-import { readFile } from 'node:fs/promises';
+import { readFile, readdir } from 'node:fs/promises';
 
+const output = await readdir('dist', { recursive: true });
+for (const file of output) {
+  assert.doesNotMatch(
+    file,
+    /(^|[\\/])(?:moncoinpc-.*|\.env.*|\.bash_profile|maquette|.*\.lock)$/i,
+    'Unexpected deployment file: ' + file,
+  );
+}
+for (const endpoint of ['google-reviews.php', 'conversions.php']) {
+  assert.equal(
+    await readFile('dist/api/' + endpoint, 'utf8'),
+    await readFile('public/api/' + endpoint, 'utf8'),
+  );
+}
 const titles = new Set();
 for (const [file, width, height] of [
   ['og.png', 1200, 630],
@@ -23,7 +37,31 @@ const detailRoutes = [
 const routes = ['', 'services', 'contact', 'legal-notice', ...detailRoutes];
 const descriptions = new Set();
 const htaccess = await readFile('dist/.htaccess', 'utf8');
-const routePatterns = [...htaccess.matchAll(/\(([^()\n]*\|[^()\n]*)\)/g)];
+const privateRule = htaccess.match(/^RewriteRule (\S+) - \[F,L,NC\]$/m);
+assert.ok(privateRule);
+const blocked = new RegExp(privateRule[1], 'i');
+for (const file of [
+  'moncoinpc-google.php',
+  'moncoinpc-analytics.php',
+  'moncoinpc-conversions.json',
+  'moncoinpc-google-reviews-cache.json',
+  'moncoinpc-google-reviews-refresh.lock',
+  '.bash_profile',
+])
+  assert.match(file, blocked);
+for (const path of [
+  ...routes,
+  'api/google-reviews.php',
+  'api/conversions.php',
+  'sitemap.xml',
+  'robots.txt',
+])
+  assert.doesNotMatch(path, blocked);
+const routePatterns = [
+  ...htaccess
+    .replace(privateRule[0], '')
+    .matchAll(/^Rewrite(?:Rule|Cond) .+?\(([^()\n]*\|[^()\n]*)\)/gm),
+];
 assert.equal(routePatterns.length, 4);
 for (const [, pattern] of routePatterns)
   assert.deepEqual(pattern.split('|').sort(), routes.slice(1).sort());
@@ -57,6 +95,12 @@ for (const route of routes) {
     [...html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/g)][1]?.[1] ?? '{}',
   );
   if (!route) {
+    for (const id of ['avis', 'choix', 'diagnostic', 'secteur'])
+      assert.ok(html.includes('id="' + id + '"'), id);
+    assert.ok(html.includes('Lire les avis sur Google'));
+    assert.doesNotMatch(html, /\d+ avis Google|Aperçu local|Maquette locale/);
+    assert.ok(html.includes('fetchPriority="high"') || html.includes('fetchpriority="high"'));
+
     assert.equal(secondary['@type'], 'WebSite');
     assert.equal(secondary.publisher['@id'], schema['@id']);
     assert.equal(secondary.url, 'https://moncoinpc.fr/');

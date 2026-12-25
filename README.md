@@ -20,16 +20,14 @@ aperçu local et ne sont pas utilisés dans le build de production.
 
 ## Vérification et build
 
-```sh
-npm run type-check
-npm run lint
-npm run build
-node scripts/check-prerender.mjs
-npm run preview
-```
+- `npm run validate` vérifie les types de l’application et de Vite, ESLint, le formatage, le build et le HTML généré. Il suffit pour préparer le dossier FTP avec Node.js.
+- `npm run preview` permet de consulter ce build.
+- `npm run format` et `npm run lint:fix` modifient les sources. Le formatage est limité au code et à la configuration.
+- `npm run ci` lance aussi les tests PHP et navigateur. Il faut PHP CLI 8.3 ou ultérieur et Chrome. Pour utiliser un autre exécutable, définir `PHP_BIN` et/ou `CHROME_BIN` avec leurs chemins complets.
+- Après le build, `npm run test:browser` vérifie les pages, les 15 choix de devis, les avis et le formulaire sur quatre formats. Les services externes sont simulés ou bloqués. `npm run test:php` teste le cache avec des réponses Google simulées.
 
-`npm run validate` regroupe les quatre premières vérifications sans reformater ni
-corriger les sources. `npm run format` et `npm run lint:fix` modifient les fichiers.
+Le workflow GitHub Actions `.github/workflows/ci.yml` se lance sur les pull requests, les push sur `main` et à la demande. Il installe les versions verrouillées, contrôle les alertes npm (échec à partir du niveau élevé), vérifie la syntaxe des deux fichiers PHP et lance `npm run ci`. Il ne publie rien sur OVH et ne nécessite aucune clé du site.
+
 Les tests structurels vérifient les titres, canoniques, contenu, 15 services,
 formulaire et page 404 générés. Le [bilan SEO 2027](docs/SEO_AUDIT_2027.md) complète les contrôles historiques. Le bilan fonctionnel est dans [docs/VERIFICATION.md](docs/VERIFICATION.md).
 
@@ -38,6 +36,12 @@ contact, mentions légales, dépannage informatique, cours informatiques, montag
 vente de PC, caméras, récupération de données et entretien.
 Chaque route a son `index.html`. Il inclut aussi `404.html`, les assets, le sitemap, les fichiers PHP
 et `.htaccess`. `.prerender/` est un intermédiaire généré et ignoré par Git.
+
+Le build sépare les bibliothèques JavaScript dans un fichier `vendor`.
+Avec `mod_headers`, Apache autorise un an de cache pour les fichiers JS, CSS
+et WebP dont le nom contient l’empreinte du contenu. Lors du transfert FTP,
+envoyer `assets/` avant les pages HTML et conserver les anciens fichiers
+encore utilisés par les visiteurs.
 L’aperçu local reproduit les URL publiques et les statuts 404, mais répond 503
 sur `/api/` : les intégrations PHP nécessitent l’hébergement.
 
@@ -48,7 +52,7 @@ redirige HTTP et `www` vers cette origine en conservant chemins et paramètres.
 Les variantes `index.html` et les barres finales des routes connues sont normalisées
 directement vers la même destination, avant les réécritures internes.
 
-1. Construire avec `npm run build` et déployer **tout le contenu de `dist/`** à la
+1. Construire avec `npm run validate` et déployer **tout le contenu de `dist/`** à la
    racine du site, y compris le fichier caché `.htaccess` et les sous-dossiers.
 2. Le serveur doit exécuter PHP avec cURL, autoriser `mod_rewrite`,
    `Options -MultiViews`, `DirectorySlash` et `ErrorDocument` dans `.htaccess`.
@@ -56,7 +60,7 @@ directement vers la même destination, avant les réécritures internes.
 3. Conserver `moncoinpc-google.php` dans la racine publique déployée, à côté
    d’`index.html`. Ce fichier privé, ignoré par Git, ne fait pas partie de `dist/`.
    Ne pas l’écraser lors du déploiement. L’API l’utilise pour la configuration
-   Google et écrit son cache au même niveau.
+   Google et écrit son cache au même niveau. Le fichier `.htaccess` bloque les requêtes HTTP directes vers les configurations, le cache brut, le verrou et les compteurs. PHP conserve son accès local.
 4. Vérifier HTTPS, les onze pages publiques en HTTP 200, une URL inconnue en 404,
    les redirections des URL `index.html`, les métadonnées initiales, les avis et
    le formulaire sur le domaine réel. Le contrôle local ne valide pas Apache.
@@ -154,7 +158,7 @@ des demandes traitées en prestations, pas celle des visiteurs du site.
 - Contenu des sept pages détaillées : `src/content/servicePages.ts` ; présentation partagée : `src/pages/ServiceDetail.tsx`.
 - Zone d’intervention : `src/components/ServiceArea.tsx` ; conditions de déplacement dans `PRODUCT.md`.
 - Catégories et exemples du formulaire : `src/pages/Contact.tsx`.
-- Couleurs et styles partagés : `src/index.css` ; orange de marque `#f56b2a`.
+- Couleurs et styles partagés : `src/index.css` et `src/home.css` ; orange de marque `#f56b2a`.
 - Conditions tarifaires partagées entre services et contact : `src/components/PricingTerms.tsx`.
 - Images livrées : variantes WebP dans `src/assets/optimized/`, sélectionnées selon
   la taille et la densité de l’écran ; favicon dédiée dans `public/favicon.png`.

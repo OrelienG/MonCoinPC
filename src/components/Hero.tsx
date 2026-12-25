@@ -7,7 +7,8 @@ import {
   MapPinIcon,
 } from '@heroicons/react/24/outline';
 import { Link } from 'react-router-dom';
-import { StarIcon } from '@heroicons/react/20/solid';
+import { StarRating } from './StarRating';
+import { formatRating, reviewSummary } from '../lib/reviews';
 import type { ReviewsResponse } from '../hooks/useGoogleReviews';
 import hero480 from '../assets/optimized/hero-workshop-480.webp';
 import hero960 from '../assets/optimized/hero-workshop-960.webp';
@@ -35,16 +36,7 @@ function Circuit() {
   );
 }
 export const Hero = ({ reviewsData }: { reviewsData: ReviewsResponse | null }) => {
-  const rating = reviewsData?.rating;
-  const reviewCount = reviewsData?.reviewCount;
-  const hasRating =
-    typeof rating === 'number' &&
-    Number.isFinite(rating) &&
-    rating > 0 &&
-    rating <= 5 &&
-    typeof reviewCount === 'number' &&
-    Number.isInteger(reviewCount) &&
-    reviewCount > 0;
+  const { rating, reviewCount } = reviewSummary(reviewsData);
   return (
     <section className="intro wrap">
       <div className="pitch">
@@ -65,24 +57,10 @@ export const Hero = ({ reviewsData }: { reviewsData: ReviewsResponse | null }) =
           </Link>
           <Link to="/#choix">Voir les tarifs</Link>
         </div>
-        {hasRating ? (
+        {rating !== undefined && reviewCount !== undefined ? (
           <Link className="rating" to="/#avis">
-            <span aria-hidden="true">
-              {Array.from({ length: 5 }, (_, i) => (
-                <StarIcon
-                  key={i}
-                  className={i < Math.round(rating) ? 'text-amber-500' : 'text-dark/20'}
-                />
-              ))}
-            </span>
-            <strong>
-              {rating.toLocaleString('fr-FR', {
-                minimumFractionDigits: 1,
-                maximumFractionDigits: 1,
-              })}
-              /5
-            </strong>{' '}
-            <u>{reviewCount} avis Google</u>
+            <StarRating rating={rating} hideLabel />
+            <strong>{formatRating(rating)}/5</strong> <u>{reviewCount} avis Google</u>
             <ArrowDownIcon />
           </Link>
         ) : (

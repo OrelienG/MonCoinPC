@@ -1,0 +1,137 @@
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import { chromium } from 'playwright-core';
+import { preview } from 'vite';
+
+const sitemap = await readFile('dist/sitemap.xml', 'utf8');
+const paths = Array.from(
+  sitemap.matchAll(/<loc>(.*?)<\/loc>/g),
+  (match) => new URL(match[1]).pathname,
+);
+assert.equal(paths.length, 11);
+const viewports = [
+  [320, 568],
+  [390, 844],
+  [768, 1024],
+  [1440, 900],
+];
+const fixture = {
+  rating: 5,
+  reviewCount: 13,
+  reviews: Array.from({ length: 5 }, (_, i) => ({ rating: 5, text: { text: 'Test ' + i } })),
+};
+
+async function check(browser, origin, width, height) {
+  const mobile = width < 768;
+  const page = await browser.newPage({
+    viewport: { width, height },
+    hasTouch: mobile,
+    reducedMotion: 'reduce',
+    serviceWorkers: 'block',
+  });
+  page.setDefaultTimeout(7000);
+  const errors = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  let reviewsAvailable = true;
+  let submissions = 0;
+  // Only serve the local build. Never call Google, analytics or a real recipient.
+  await page.route('**/*', (route) => {
+    const request = route.request();
+    const url = new URL(request.url());
+    if (url.origin === 'https://formspree.io') {
+      if (request.method() === 'POST') submissions++;
+      return route.fulfill({
+        status: 200,
+        headers: {
+          'access-control-allow-origin': '*',
+          'access-control-allow-methods': 'POST, OPTIONS',
+          'access-control-allow-headers': '*',
+        },
+        json: { ok: true, next: '/' },
+      });
+    }
+    if (url.origin !== origin) return route.abort();
+    if (url.pathname === '/api/google-reviews.php')
+      return reviewsAvailable
+        ? route.fulfill({ json: fixture })
+        : route.fulfill({ status: 503, json: {} });
+    if (url.pathname === '/api/conversions.php') return route.fulfill({ status: 204 });
+    return request.method() === 'GET' ? route.continue() : route.abort();
+  });
+  const click = (selector) =>
+    mobile ? page.locator(selector).tap() : page.locator(selector).click();
+  for (const path of [...paths, '/missing-test-page']) {
+    const response = await page.goto(origin + path);
+    const label = width + 'px ' + path;
+    assert.equal(response.status(), path === '/missing-test-page' ? 404 : 200, label);
+    assert.equal(await page.locator('h1').count(), 1, label);
+    assert.ok(
+      await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
+      label + ' overflow',
+    );
+    assert.ok(
+      await page.evaluate(() =>
+        [...document.images].every((img) => img.naturalWidth && img.hasAttribute('alt')),
+      ),
+      label + ' image',
+    );
+  }
+  await page.goto(origin + '/');
+  await page.locator('.rating[href="/#avis"]').waitFor();
+  assert.match(await page.locator('.rating').innerText(), /13 avis Google/);
+  await click('.rating');
+  await click('button[aria-label="Afficher l’avis suivant"]');
+  assert.equal(await page.locator('blockquote').textContent(), 'Test 1');
+  await click('#diagnostic summary');
+  await click('.process a');
+  assert.ok(await page.locator('#diagnostic').evaluate((el) => el.open));
+  reviewsAvailable = false;
+  await page.reload();
+  await page.locator('.rating[href^="https://"]').waitFor();
+  assert.equal(await page.locator('blockquote').count(), 0);
+  if (mobile) {
+    await click('button[aria-label="Ouvrir le menu"]');
+    await page.keyboard.press('Escape');
+    await page.locator('#mobile-navigation').waitFor({ state: 'hidden' });
+  }
+  await page.goto(origin + '/services');
+  const services = await page
+    .locator('article[id]')
+    .evaluateAll((cards) => cards.map((card) => card.id));
+  assert.equal(services.length, 15);
+  for (const id of services) {
+    await click('article#' + id + ' a[data-conversion="service_quote_click"]');
+    await page.waitForFunction((value) => document.querySelector('#category')?.value === value, id);
+    await page.goBack();
+    await page.locator('#Reparation').waitFor();
+  }
+  await page.goto(origin + '/contact?category=Assemblage#devis');
+  await page.waitForFunction(() => document.querySelector('#category')?.value === 'Assemblage');
+  await page.fill('#name', 'Test local');
+  await page.fill('#message', 'Demande simulée pour le montage de mon PC.');
+  await click('form button[type=submit]');
+  await page.locator('#email:focus').waitFor();
+  assert.equal(submissions, 0);
+  await page.fill('#email', 'test@example.invalid');
+  await click('form button[type=submit]');
+  await page.locator('#devis [role=status]').waitFor();
+  assert.equal(submissions, 1);
+  assert.deepEqual(errors, []);
+  await page.close();
+  console.log(width + 'px: pages, reviews, navigation, 15 services and simulated quote OK');
+}
+
+const server = await preview({ preview: { host: '127.0.0.1', port: 0, open: false } });
+try {
+  const { origin } = new URL(server.resolvedUrls.local[0]);
+  const browser = await chromium.launch(
+    process.env.CHROME_BIN ? { executablePath: process.env.CHROME_BIN } : { channel: 'chrome' },
+  );
+  try {
+    for (const [width, height] of viewports) await check(browser, origin, width, height);
+  } finally {
+    await browser.close();
+  }
+} finally {
+  await server.close();
+}

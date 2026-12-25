@@ -29,3 +29,8 @@ moncoinpc-conversions.json
 *.sw?
 
 .prerender/
+
+# Local environment overrides
+.env
+.env.*
+!.env.example

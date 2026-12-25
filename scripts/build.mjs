@@ -3,8 +3,26 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
-await build();
-await build({ build: { ssr: 'src/entry-server.tsx', outDir: '.prerender', emptyOutDir: true } });
+// Keep third-party code cacheable across content-only releases.
+await build({
+  build: {
+    rollupOptions: {
+      output: {
+        manualChunks(id) {
+          if (id.includes('/node_modules/')) return 'vendor';
+        },
+      },
+    },
+  },
+});
+await build({
+  build: {
+    ssr: 'src/entry-server.tsx',
+    copyPublicDir: false,
+    outDir: '.prerender',
+    emptyOutDir: true,
+  },
+});
 const { render, prerenderRoutes } = await import(
   pathToFileURL(resolve('.prerender/entry-server.js'))
 );

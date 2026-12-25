@@ -6,7 +6,10 @@ import { mkdtemp, mkdir, writeFile, readFile, copyFile, rm } from 'node:fs/promi
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
-const php = process.argv[2] ?? 'php';
+const php = process.argv[2] ?? process.env.PHP_BIN ?? 'php';
+// Linux can package ctype separately. Keep cURL unloaded so only the test double runs.
+const modules = execFileSync(php, ['-n', '-m'], { encoding: 'utf8' }).split(/\s+/);
+const phpArgs = modules.includes('ctype') ? ['-n'] : ['-n', '-d', 'extension=ctype'];
 const root = await mkdtemp(join(tmpdir(), 'moncoinpc-reviews-test-'));
 const runner = `<?php
 $_SERVER['REQUEST_METHOD'] = 'GET';
@@ -121,7 +124,7 @@ try {
       );
     const execute = () =>
       JSON.parse(
-        execFileSync(php, ['-n', join(directory, 'run.php')], {
+        execFileSync(php, [...phpArgs, join(directory, 'run.php')], {
           encoding: 'utf8',
           stdio: ['ignore', 'pipe', 'pipe'],
         }),

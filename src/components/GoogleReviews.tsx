@@ -3,7 +3,8 @@ import {
   ChevronLeftIcon,
   ChevronRightIcon,
 } from '@heroicons/react/24/outline';
-import { StarIcon } from '@heroicons/react/20/solid';
+import { StarRating } from './StarRating';
+import { validRating, formatRating, reviewSummary } from '../lib/reviews';
 import { useState } from 'react';
 import type { Review, ReviewsResponse } from '../hooks/useGoogleReviews';
 
@@ -47,29 +48,10 @@ const formatVisitDate = (visitDate?: Review['visitDate']) => {
   }).format(new Date(visitDate.year, visitDate.month - 1));
 };
 
-const validRating = (value: unknown): value is number =>
-  typeof value === 'number' && value >= 1 && value <= 5;
-const StarRating = ({ rating, className = '' }: { rating: number; className?: string }) => (
-  <span
-    role="img"
-    className={`inline-flex gap-0.5 text-amber-500 ${className}`}
-    aria-label={`${rating} sur 5`}
-  >
-    {Array.from({ length: 5 }).map((_, index) => (
-      <StarIcon
-        key={index}
-        className={`h-4 w-4 ${index < Math.round(rating) ? 'text-amber-500' : 'text-dark/15'}`}
-        aria-hidden="true"
-      />
-    ))}
-  </span>
-);
-
 export const GoogleReviews = ({ reviewsData }: { reviewsData: ReviewsResponse | null }) => {
   const [activeReview, setActiveReview] = useState(0);
 
-  const rating = validRating(reviewsData?.rating) ? reviewsData.rating : undefined;
-  const reviewCount = reviewsData?.reviewCount;
+  const { rating, reviewCount } = reviewSummary(reviewsData);
   const reviews = Array.isArray(reviewsData?.reviews)
     ? reviewsData.reviews.filter(
         (review) =>
@@ -121,7 +103,7 @@ export const GoogleReviews = ({ reviewsData }: { reviewsData: ReviewsResponse | 
           >
             {rating !== undefined && (
               <span className="shrink-0 text-3xl font-bold tabular-nums text-dark">
-                {rating?.toLocaleString('fr-FR', { minimumFractionDigits: 1 })}
+                {formatRating(rating)}
               </span>
             )}
             <span className="grid min-w-0 gap-1 text-left">

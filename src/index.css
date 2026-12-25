@@ -1,9 +1,10 @@
-@import 'tailwindcss';
+@import 'tailwindcss' source('./');
 @import './home.css';
+@source '../index.html';
 
 @theme {
   --color-primary: #f56b2a;
-  --color-brand: #f56b2a;
+  --color-brand: var(--color-primary);
   --color-primary-hover: #ff8247;
   --color-primary-soft: #fff2eb;
   --color-dark: #17242c;
@@ -163,9 +164,7 @@
 .page-surface :is(label, summary, .text-sm) {
   font-size: 1rem;
 }
-[aria-label='Contact rapide'] a {
-  line-height: 1.2;
-}
+
 .page-surface article > div:first-child {
   flex-wrap: wrap;
 }
@@ -228,15 +227,16 @@
 .site-header nav {
   gap: 5px;
 }
-nav[aria-label='Contact rapide'] {
+.mobile-contact {
   padding: 8px 8px max(8px, env(safe-area-inset-bottom));
 }
-nav[aria-label='Contact rapide'] a {
+.mobile-contact a {
+  line-height: 1.2;
   min-height: 48px;
   gap: 4px;
   font-size: min(0.875rem, 5.5vw, 22px);
 }
-nav[aria-label='Contact rapide'] svg {
+.mobile-contact svg {
   width: 20px;
   height: 20px;
 }
