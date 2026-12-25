@@ -95,17 +95,6 @@
   }
 }
 @layer components {
-  .slogan-accent {
-    /* Keep the brand fill and place the contrasting edge behind the glyph. */
-    -webkit-text-stroke: clamp(1px, 0.028em, 1.5px) #c95019;
-    paint-order: stroke fill;
-    letter-spacing: -0.015em;
-  }
-  @media (prefers-contrast: more), (forced-colors: active) {
-    .slogan-accent {
-      -webkit-text-stroke: 0;
-    }
-  }
   .hero-surface {
     background:
       radial-gradient(ellipse at 12% 18%, rgba(245, 107, 42, 0.045), transparent 58%),

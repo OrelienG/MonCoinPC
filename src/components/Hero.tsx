@@ -26,14 +26,15 @@ export const Hero = ({ reviewsData }: { reviewsData: ReviewsResponse | null }) =
         <div className="mx-auto min-w-0 max-w-2xl text-center lg:mx-0 lg:text-left">
           <h1 className="max-w-full text-balance text-[clamp(2.15rem,10.5vw,2.65rem)] font-bold leading-[1.04] tracking-[-0.03em] text-dark sm:text-6xl lg:text-[3.25rem] xl:text-[3.75rem]">
             Votre PC, réparé.{' '}
-            <span className="slogan-accent mt-1 block text-brand contrast-more:text-dark">
+            <span className="mt-1 block tracking-[-0.015em] text-brand contrast-more:text-dark">
               Votre besoin, compris.
             </span>
           </h1>
 
-          <p className="mx-auto mt-4 max-w-xl text-base leading-7 sm:text-lg sm:leading-8 text-subtle sm:mt-6 lg:mx-0 lg:text-xl">
-            Dépannage, montage et vente de PC sur commande près de Corbeny et Guignicourt. Je
-            propose aussi des cours et une assistance logicielle à distance.
+          <p className="mx-auto mt-4 max-w-xl text-pretty text-base leading-7 sm:text-lg sm:leading-8 text-subtle sm:mt-6 lg:mx-0 lg:text-xl">
+            Dépannage, montage et vente de PC sur commande près de Corbeny et Guignicourt. Je donne
+            aussi des cours chez vous ou à distance et vous aide à résoudre vos problèmes de
+            logiciel.
           </p>
 
           <ul className="mt-4 flex flex-wrap justify-center gap-x-4 gap-y-2 text-sm font-medium text-dark sm:mt-6 sm:gap-x-5 lg:justify-start">
