@@ -1,3 +1,4 @@
+import { businessId, localArea, remoteArea } from '../content/business';
 import { ChevronRightIcon } from '@heroicons/react/20/solid';
 import { Link } from 'react-router-dom';
 import { PageMeta } from '../components/PageMeta';
@@ -6,6 +7,45 @@ import { servicePages, type ServicePageContent } from '../content/servicePages';
 
 export const ServiceDetail = ({ page }: { page: ServicePageContent }) => (
   <>
+    <script type="application/ld+json">
+      {JSON.stringify({
+        '@context': 'https://schema.org',
+        '@graph': [
+          {
+            '@type': 'Service',
+            name: page.title,
+            url: 'https://moncoinpc.fr' + page.path,
+            description: page.intro,
+            provider: { '@id': businessId },
+            areaServed: localArea,
+            ...(page.remote && {
+              availableChannel: {
+                '@type': 'ServiceChannel',
+                serviceUrl: 'https://moncoinpc.fr/contact',
+                servicePhone: {
+                  '@type': 'ContactPoint',
+                  telephone: '+33666397517',
+                  contactType:
+                    page.category === 'Formation'
+                      ? 'Cours à distance'
+                      : 'Assistance logicielle à distance',
+                  areaServed: remoteArea,
+                },
+              },
+            }),
+          },
+          {
+            '@type': 'BreadcrumbList',
+            itemListElement: ['Accueil', 'Services', page.navLabel].map((name, index) => ({
+              '@type': 'ListItem',
+              position: index + 1,
+              name,
+              item: 'https://moncoinpc.fr' + ['/', '/services', page.path][index],
+            })),
+          },
+        ],
+      })}
+    </script>
     <PageMeta
       title={page.metaTitle}
       description={page.metaDescription}
@@ -38,25 +78,26 @@ export const ServiceDetail = ({ page }: { page: ServicePageContent }) => (
             {page.title}
           </h1>
           <p className="mt-5 text-lg leading-8 text-subtle">{page.intro}</p>
-          <p className="mt-4 font-semibold leading-relaxed text-dark">
-            {page.path === '/montage-pc'
-              ? 'Assemblage à partir de 90 €, hors pièces et licences. Montage accompagné sur devis.'
-              : page.path === '/depannage-informatique'
-                ? 'Réparation à partir de 30 €, hors pièces et licences.'
-                : 'Cours individuels sur devis, tarif convenu avant la séance.'}
-          </p>
+          <p className="mt-4 font-semibold leading-relaxed text-dark">{page.summary}</p>
           <Link
             to={`/contact?category=${page.category}#devis`}
             data-conversion="service_quote_click"
             className="mt-6 inline-flex min-h-12 items-center justify-center rounded-full bg-brand px-6 py-3 text-center font-semibold text-dark transition-colors hover:bg-primary-hover"
           >
             {page.action}
-          </Link>
+          </Link>{' '}
+          <a
+            href="tel:+33666397517"
+            data-conversion="phone_click"
+            className="inline-flex min-h-12 items-center px-3 font-semibold text-dark underline underline-offset-4"
+          >
+            Appeler le 06 66 39 75 17
+          </a>
         </header>
         <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,1.4fr)_minmax(16rem,0.6fr)] lg:gap-12">
           <div className="min-w-0 space-y-9">
             {page.sections.map((section) => (
-              <section key={section.title}>
+              <section key={section.title} id={section.id} tabIndex={section.id ? -1 : undefined}>
                 <h2 className="text-2xl font-semibold leading-snug text-dark">{section.title}</h2>
                 <p className="mt-3 leading-7 text-subtle">{section.text}</p>
                 {section.bullets && (
@@ -65,6 +106,17 @@ export const ServiceDetail = ({ page }: { page: ServicePageContent }) => (
                       <li key={item}>{item}</li>
                     ))}
                   </ul>
+                )}
+                {section.link && (
+                  <Link
+                    to={section.link.to}
+                    data-conversion={
+                      section.link.to.startsWith('/contact?') ? 'service_quote_click' : undefined
+                    }
+                    className="mt-2 inline-flex min-h-11 items-center py-2 font-medium text-dark underline decoration-primary underline-offset-4"
+                  >
+                    {section.link.label}
+                  </Link>
                 )}
               </section>
             ))}
@@ -123,7 +175,7 @@ export const ServiceDetail = ({ page }: { page: ServicePageContent }) => (
             aria-label="Tarifs et secteur d’intervention"
             className="min-w-0 rounded-2xl bg-surface p-6 shadow-[0_8px_24px_rgba(23,36,44,0.08)] sm:p-7"
           >
-            <h2 className="text-xl font-semibold text-dark">Votre devis avant de commencer</h2>
+            <h2 className="text-xl font-semibold text-dark">Tarif et conditions</h2>
             <p className="mt-4 text-2xl font-bold text-dark">{page.price}</p>
             <p className="mt-3 leading-7 text-subtle">{page.priceNote}</p>
             <h2 className="mb-3 mt-6 border-t border-dark/10 pt-6 text-xl font-semibold text-dark">
@@ -136,7 +188,7 @@ export const ServiceDetail = ({ page }: { page: ServicePageContent }) => (
           <p className="font-semibold text-dark">D’autres besoins ?</p>
           <div className="mt-2 flex flex-wrap gap-x-6 gap-y-1">
             {servicePages
-              .filter((related) => related.path !== page.path)
+              .filter((related) => page.related.includes(related.category))
               .map((related) => (
                 <Link
                   key={related.path}

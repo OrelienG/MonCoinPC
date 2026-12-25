@@ -1,6 +1,5 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
-import Sitemap from 'vite-plugin-sitemap';
 import { readFile, stat } from 'node:fs/promises';
 import { resolve, sep } from 'node:path';
 import { servicePages } from './src/content/servicePages';
@@ -12,7 +11,7 @@ const publicRoutes = [
   ...servicePages.map((page) => page.path),
 ];
 
-export default defineConfig(({ isSsrBuild }) => ({
+export default defineConfig({
   plugins: [
     react(),
     {
@@ -76,10 +75,5 @@ export default defineConfig(({ isSsrBuild }) => ({
         });
       },
     },
-    !isSsrBuild &&
-      Sitemap({
-        hostname: 'https://moncoinpc.fr',
-        dynamicRoutes: publicRoutes,
-      }),
   ],
-}));
+});

@@ -1,3 +1,11 @@
+import {
+  businessId,
+  facebookUrl,
+  googleBusinessUrl,
+  localArea,
+  remoteArea,
+} from './content/business';
+import logo from './assets/optimized/logo-192.webp';
 import { Routes, Route } from 'react-router-dom';
 import { Header } from './components/Header';
 import { Footer } from './components/Footer';
@@ -17,7 +25,12 @@ export const App = () => {
   const localBusinessSchema = {
     '@context': 'https://schema.org',
     '@type': 'LocalBusiness',
+    '@id': businessId,
+    logo: new URL(logo, 'https://moncoinpc.fr/').href,
+    foundingDate: '2025-04',
     name: 'Mon Coin PC',
+    description:
+      'Dépannage, montage, vente de PC sur commande et cours pour particuliers et professionnels. Sur rendez-vous, sans boutique physique.',
     url: 'https://moncoinpc.fr',
     telephone: '+33666397517',
     email: 'contact@moncoinpc.fr',
@@ -28,15 +41,15 @@ export const App = () => {
       postalCode: '02160',
       addressCountry: 'FR',
     },
-    areaServed:
-      'À domicile autour de La Ville-aux-Bois-lès-Pontavert, environ 40 minutes de trajet aller ; plus loin sur demande. Cours et assistance logicielle à distance en France.',
+    areaServed: localArea,
     openingHours: ['Mo-Sa 10:00-20:00', 'Su 10:00-18:00'],
     priceRange: '€€',
-    sameAs: ['https://share.google/ekxJGDWxQfVtYpFdM'],
+    sameAs: [googleBusinessUrl, facebookUrl],
     contactPoint: {
       '@type': 'ContactPoint',
       telephone: '+33666397517',
-      contactType: 'customer service',
+      contactType: 'Assistance logicielle et cours à distance',
+      areaServed: remoteArea,
       availableLanguage: 'French',
     },
   };
@@ -60,8 +73,8 @@ export const App = () => {
             element={
               <>
                 <PageMeta
-                  title="Dépannage et cours informatiques dans l’Aisne | Mon Coin PC"
-                  description="Dépannage, montage de PC et cours informatiques dans l’Aisne. Montage accompagné chez vous, cours à domicile ou à distance avec Mon Coin PC."
+                  title="Dépannage informatique près de Corbeny et Guignicourt | Mon Coin PC"
+                  description="Basé à La Ville-aux-Bois-lès-Pontavert, je répare et monte vos PC, et propose des ordinateurs sur commande. Cours et assistance à distance en France."
                   canonical="https://moncoinpc.fr/"
                 />
                 <Home />
@@ -74,7 +87,7 @@ export const App = () => {
               <>
                 <PageMeta
                   title="Services et tarifs informatiques dans l’Aisne | Mon Coin PC"
-                  description="Réparation, entretien, cours informatiques et montage de PC accompagné dans l’Aisne. Cours à domicile ou à distance. Tarifs confirmés avant la prestation."
+                  description="Comparez les tarifs de dépannage, entretien et montage de PC. Vente sur commande, installation de caméras et cours sur devis dans l’Aisne."
                   canonical="https://moncoinpc.fr/services"
                 />
                 <Services />
@@ -86,8 +99,8 @@ export const App = () => {
             element={
               <>
                 <PageMeta
-                  title="Devis dépannage informatique | Mon Coin PC"
-                  description="Demandez un devis pour une réparation, un montage de PC ou des cours informatiques avec Mon Coin PC. À domicile ou à distance selon la prestation."
+                  title="Devis et contact informatique dans l’Aisne | Mon Coin PC"
+                  description="Appelez le 06 66 39 75 17 ou décrivez votre besoin à Mon Coin PC. Devis pour particuliers et professionnels, sur rendez-vous ou à distance selon la prestation."
                   canonical="https://moncoinpc.fr/contact"
                 />
                 <Contact />

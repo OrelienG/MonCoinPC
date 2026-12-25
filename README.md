@@ -30,11 +30,12 @@ npm run preview
 
 `npm run validate` regroupe les quatre premières vérifications sans reformater ni
 corriger les sources. `npm run format` et `npm run lint:fix` modifient les fichiers.
-Les tests structurels vérifient les titres, canoniques, contenu, 14 services,
-formulaire et page 404 générés. Le bilan fonctionnel est dans [docs/VERIFICATION.md](docs/VERIFICATION.md).
+Les tests structurels vérifient les titres, canoniques, contenu, 15 services,
+formulaire et page 404 générés. Le [bilan SEO 2027](docs/SEO_AUDIT_2027.md) complète les contrôles historiques. Le bilan fonctionnel est dans [docs/VERIFICATION.md](docs/VERIFICATION.md).
 
-Le build produit `dist/` avec sept pages publiques prérendues : accueil, services,
-contact, mentions légales, dépannage informatique, cours informatiques et montage de PC.
+Le build produit `dist/` avec onze pages publiques prérendues : accueil, services,
+contact, mentions légales, dépannage informatique, cours informatiques, montage de PC,
+vente de PC, caméras, récupération de données et entretien.
 Chaque route a son `index.html`. Il inclut aussi `404.html`, les assets, le sitemap, les fichiers PHP
 et `.htaccess`. `.prerender/` est un intermédiaire généré et ignoré par Git.
 L’aperçu local reproduit les URL publiques et les statuts 404, mais répond 503
@@ -56,7 +57,7 @@ directement vers la même destination, avant les réécritures internes.
    d’`index.html`. Ce fichier privé, ignoré par Git, ne fait pas partie de `dist/`.
    Ne pas l’écraser lors du déploiement. L’API l’utilise pour la configuration
    Google et écrit son cache au même niveau.
-4. Vérifier HTTPS, les sept pages publiques en HTTP 200, une URL inconnue en 404,
+4. Vérifier HTTPS, les onze pages publiques en HTTP 200, une URL inconnue en 404,
    les redirections des URL `index.html`, les métadonnées initiales, les avis et
    le formulaire sur le domaine réel. Le contrôle local ne valide pas Apache.
 
@@ -70,11 +71,11 @@ le multisite avec le même dossier racine et un certificat SSL valide pour chacu
 Conserver le DNS et le SSL du `www` pour que les anciennes URL restent redirigées.
 Éviter toute redirection OVH/CDN contraire vers `www`. Après transfert du `dist`,
 exécuter `node scripts/check-canonical-live.mjs` : ce contrôle public vérifie les
-sept pages, les redirections directes, les paramètres, le sitemap, robots et la 404.
+onze pages, les redirections directes, les paramètres, le sitemap, robots et la 404.
 Il est séparé de `validate`, car les fichiers locaux ne modifient pas l’hébergement.
 
 Dans Search Console, conserver la propriété de domaine existante, soumettre
-`https://moncoinpc.fr/sitemap.xml`, puis inspecter les sept URL sans `www`.
+`https://moncoinpc.fr/sitemap.xml`, puis inspecter les onze URL sans `www`.
 Comparer la canonique déclarée et celle choisie par Google après réexploration.
 Ne pas utiliser l’outil « Changement d’adresse » pour un simple passage `www`
 vers sans `www`, ni supprimer les anciennes URL avec l’outil de suppression.
@@ -150,7 +151,7 @@ des demandes traitées en prestations, pas celle des visiteurs du site.
 ## Contenu et identité
 
 - Prestations et prix : `src/pages/Services.tsx`.
-- Contenu des trois pages détaillées : `src/content/servicePages.ts` ; présentation partagée : `src/pages/ServiceDetail.tsx`.
+- Contenu des sept pages détaillées : `src/content/servicePages.ts` ; présentation partagée : `src/pages/ServiceDetail.tsx`.
 - Zone d’intervention : `src/components/ServiceArea.tsx` ; conditions de déplacement dans `PRODUCT.md`.
 - Catégories et exemples du formulaire : `src/pages/Contact.tsx`.
 - Couleurs et styles partagés : `src/index.css` ; orange de marque `#f56b2a`.

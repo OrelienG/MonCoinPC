@@ -1,3 +1,4 @@
+import { businessId } from '../content/business';
 import { Hero } from '../components/Hero';
 import { TrustSection } from '../components/TrustSection';
 import { Link } from 'react-router-dom';
@@ -18,8 +19,9 @@ const steps = [
   },
   {
     number: '3',
-    title: 'Votre matériel repart prêt',
-    description: 'Je vérifie son fonctionnement et vous explique simplement ce qui a été fait.',
+    title: 'Nous vérifions le résultat',
+    description:
+      'Après la réparation, je teste votre ordinateur et vous explique ce qui a été fait.',
   },
 ];
 
@@ -27,6 +29,16 @@ export const Home = () => {
   const reviewsData = useGoogleReviews();
   return (
     <>
+      <script type="application/ld+json">
+        {JSON.stringify({
+          '@context': 'https://schema.org',
+          '@type': 'WebSite',
+          url: 'https://moncoinpc.fr/',
+          name: 'Mon Coin PC',
+          inLanguage: 'fr-FR',
+          publisher: { '@id': businessId },
+        })}
+      </script>
       <Hero reviewsData={reviewsData} />
       <section
         className="relative overflow-hidden bg-dark px-4 py-14 text-white md:py-20"
@@ -66,6 +78,8 @@ export const Home = () => {
 
       <section
         className="border-y border-dark/8 bg-light px-4 py-12 md:py-16"
+        id="secteur"
+        tabIndex={-1}
         aria-labelledby="area-title"
       >
         <div className="mx-auto grid max-w-6xl grid-cols-[repeat(auto-fit,minmax(min(100%,25rem),1fr))] items-center gap-10 md:gap-16">
@@ -77,25 +91,41 @@ export const Home = () => {
               Dépannage informatique près de chez vous et à distance
             </h2>
             <div className="mt-4 max-w-2xl">
-              <ServiceArea />
+              <ServiceArea expanded />
             </div>
             <p className="mt-3 leading-relaxed text-subtle">
-              Pour les réparations, le dépôt et le retrait de matériel sont possibles sur
-              rendez-vous.
+              Je travaille sur rendez-vous, sans boutique physique. Pour les réparations, nous
+              pouvons aussi convenir d’un dépôt et d’un retrait du matériel.
             </p>
           </div>
           <div className="rounded-2xl bg-surface p-7 text-dark shadow-[0_8px_24px_rgba(23,36,44,0.06)] sm:p-8">
-            <p className="text-xl font-semibold">Un doute sur votre panne ou votre secteur ?</p>
+            <p className="text-xl font-semibold">Vous habitez un peu plus loin ?</p>
             <p className="mt-3 text-sm leading-relaxed text-subtle">
-              Expliquez-moi votre besoin : la première réponse est sans engagement.
+              Les communes citées sont des exemples. Appelez-moi pour me parler de votre besoin.
+              Nous verrons ensemble si je peux me déplacer.
             </p>
-            <Link
-              to="/contact"
-              data-conversion="quote_click"
+            <a
+              href="tel:+33666397517"
+              data-conversion="phone_click"
               className="mt-6 inline-flex min-h-12 items-center justify-center rounded-full bg-brand px-6 py-3 font-semibold text-dark shadow-[0_10px_24px_rgba(245,107,42,0.24)] transition hover:-translate-y-0.5 hover:bg-[#ff8247]"
             >
-              Parler de mon besoin
-            </Link>
+              Appeler le 06 66 39 75 17
+            </a>
+            <div className="mt-5 border-t border-dark/10 pt-4">
+              <h3 className="font-semibold">Préparer votre projet</h3>
+              {[
+                ['/vente-ordinateurs', 'Choisir un PC neuf ou reconditionné'],
+                ['/installation-cameras', 'Installer des caméras de surveillance'],
+              ].map(([to, label]) => (
+                <Link
+                  key={to}
+                  to={to}
+                  className="flex min-h-11 items-center py-2 font-medium underline decoration-primary underline-offset-4"
+                >
+                  {label}
+                </Link>
+              ))}
+            </div>
           </div>
         </div>
       </section>

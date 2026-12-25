@@ -9,9 +9,9 @@ RewriteBase /
 # Redirect only public requests for index files, never internal rewrites.
 RewriteCond %{THE_REQUEST} \s/+index\.html[?\s] [NC]
 RewriteRule ^index\.html$ https://moncoinpc.fr/ [R=301,L]
-RewriteCond %{THE_REQUEST} \s/+(services|contact|legal-notice|depannage-informatique|cours-informatique|montage-pc)/index\.html[?\s] [NC]
-RewriteRule ^(services|contact|legal-notice|depannage-informatique|cours-informatique|montage-pc)/index\.html$ https://moncoinpc.fr/$1 [R=301,L]
-RewriteRule ^(services|contact|legal-notice|depannage-informatique|cours-informatique|montage-pc)/$ https://moncoinpc.fr/$1 [R=301,L]
+RewriteCond %{THE_REQUEST} \s/+(services|contact|legal-notice|depannage-informatique|cours-informatique|montage-pc|vente-ordinateurs|installation-cameras|recuperation-donnees|entretien-optimisation)/index\.html[?\s] [NC]
+RewriteRule ^(services|contact|legal-notice|depannage-informatique|cours-informatique|montage-pc|vente-ordinateurs|installation-cameras|recuperation-donnees|entretien-optimisation)/index\.html$ https://moncoinpc.fr/$1 [R=301,L]
+RewriteRule ^(services|contact|legal-notice|depannage-informatique|cours-informatique|montage-pc|vente-ordinateurs|installation-cameras|recuperation-donnees|entretien-optimisation)/$ https://moncoinpc.fr/$1 [R=301,L]
 
 # Canonical origin: combine HTTP and www normalization in one redirect.
 # REQUEST_URI retains the original encoded path; the query string is preserved.
@@ -20,7 +20,7 @@ RewriteCond %{HTTPS} !=on [OR]
 RewriteCond %{HTTP_HOST} !^moncoinpc\.fr$ [NC]
 RewriteRule ^ https://moncoinpc.fr%{REQUEST_URI} [R=301,L,NE]
 
-RewriteRule ^(services|contact|legal-notice|depannage-informatique|cours-informatique|montage-pc)/?$ /$1/index.html [L]
+RewriteRule ^(services|contact|legal-notice|depannage-informatique|cours-informatique|montage-pc|vente-ordinateurs|installation-cameras|recuperation-donnees|entretien-optimisation)/?$ /$1/index.html [L]
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
 RewriteRule . - [R=404,L]

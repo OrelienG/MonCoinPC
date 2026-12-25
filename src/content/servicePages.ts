@@ -7,10 +7,18 @@ export type ServicePageContent = {
   intro: string;
   category: string;
   action: string;
+  summary: string;
+  related: string[];
   price: string;
   priceNote: string;
   remote: boolean;
-  sections: { title: string; text: string; bullets?: string[] }[];
+  sections: {
+    id?: string;
+    title: string;
+    text: string;
+    bullets?: string[];
+    link?: { to: string; label: string };
+  }[];
   steps: { title: string; text: string }[];
   questions: { question: string; answer: string }[];
 };
@@ -20,12 +28,15 @@ export const servicePages: ServicePageContent[] = [
     path: '/depannage-informatique',
     navLabel: 'Dépannage informatique',
     title: 'Dépannage informatique et réparation de PC',
-    metaTitle: 'Dépannage et réparation de PC dans l’Aisne | Mon Coin PC',
+    metaTitle: 'Réparation de PC fixes et portables dans l’Aisne | Mon Coin PC',
     metaDescription:
       'PC lent, panne ou surchauffe ? Dépannage informatique autour de La Ville-aux-Bois-lès-Pontavert et aide à distance. Diagnostic et tarif expliqués avant réparation.',
     intro:
-      'Votre ordinateur ne démarre plus, devient lent ou chauffe ? Je recherche la cause et vous explique les solutions. À domicile, en dépôt sur rendez-vous ou à distance selon la panne.',
+      'Votre PC fixe ou portable ne démarre plus ou affiche un écran noir ? Je recherche la cause de la panne à domicile ou en dépôt sur rendez-vous. Certains problèmes logiciels peuvent se régler à distance.',
     category: 'Reparation',
+    summary:
+      'Réparation à partir de 30 €, hors pièces et licences. Si vous me confiez la réparation, le diagnostic est offert.',
+    related: ['Maintenance', 'Donnees'],
     action: 'Décrire ma panne',
     price: 'À partir de 30 €',
     priceNote:
@@ -34,6 +45,10 @@ export const servicePages: ServicePageContent[] = [
     sections: [
       {
         title: 'Les problèmes pour lesquels me contacter',
+        link: {
+          to: '/recuperation-donnees',
+          label: 'Votre PC ne démarre plus ? Comment récupérer vos photos et documents',
+        },
         text: 'Vous n’avez pas besoin de connaître le nom de la panne. Décrivez ce que vous voyez, ce qui a changé et le modèle de votre ordinateur, si vous le connaissez.',
         bullets: [
           'Ordinateur fixe ou portable qui ne démarre plus, se bloque ou affiche des erreurs.',
@@ -43,8 +58,17 @@ export const servicePages: ServicePageContent[] = [
         ],
       },
       {
-        title: 'À domicile, en dépôt ou à distance selon la panne',
-        text: 'Une difficulté logicielle peut parfois être traitée à distance, partout en France. Si le matériel doit être examiné, nous convenons d’une intervention à domicile ou d’un dépôt sur rendez-vous. La possibilité de réparer, les éventuelles pièces à remplacer et le coût sont confirmés après diagnostic.',
+        id: 'assistance-distance',
+        title: 'Assistance informatique à distance partout en France',
+        link: {
+          to: '/contact?category=Assistance#devis',
+          label: 'Demander une assistance à distance',
+        },
+        text: 'Votre PC démarre et vous avez accès à Internet ? À la maison ou au travail, je peux vous guider pour configurer une messagerie ou résoudre un problème logiciel. Si la panne bloque votre activité, précisez la tâche concernée et le message affiché.',
+        bullets: [
+          'Nous vérifions ensemble si le problème peut se résoudre à distance et convenons du tarif avant de commencer.',
+          'Un écran noir au démarrage ou un composant à remplacer nécessite généralement un examen du PC. Dans mon secteur, nous organisons alors un rendez-vous à domicile ou un dépôt.',
+        ],
       },
     ],
     steps: [
@@ -89,6 +113,8 @@ export const servicePages: ServicePageContent[] = [
     intro:
       'Apprenez à utiliser votre ordinateur et à comprendre votre matériel, à votre rythme. Des cours individuels chez vous ou à distance, pour débuter ou progresser sur les sujets qui vous intéressent.',
     category: 'Formation',
+    summary: 'Cours individuels sur devis, tarif convenu avant la séance.',
+    related: ['Assemblage', 'Reparation'],
     action: 'Parler de ce que je veux apprendre',
     price: 'Sur devis',
     priceNote:
@@ -108,6 +134,7 @@ export const servicePages: ServicePageContent[] = [
       },
       {
         title: 'À domicile ou à distance : on choisit ensemble',
+        link: { to: '/montage-pc#montage-accompagne', label: 'Apprendre à monter son PC chez soi' },
         text: 'À domicile, nous travaillons avec votre équipement dans votre environnement habituel. À distance, prévoyez un ordinateur connecté à Internet : nous confirmons ensemble que ce format convient au sujet. Si votre objectif est d’assembler un PC avec moi, choisissez plutôt le montage accompagné, réalisé chez vous.',
       },
     ],
@@ -147,12 +174,14 @@ export const servicePages: ServicePageContent[] = [
     path: '/montage-pc',
     navLabel: 'Montage de PC',
     title: 'Montage de PC sur mesure ou accompagné',
-    metaTitle: 'Montage PC sur mesure ou accompagné dans l’Aisne | Mon Coin PC',
+    metaTitle: 'Montage PC sur mesure et gaming dans l’Aisne | Mon Coin PC',
     metaDescription:
       'Un PC adapté à vos usages et à votre budget : assemblage sur mesure ou montage avec vous à domicile. Conseils sur les composants et devis avec Mon Coin PC.',
     intro:
-      'Un PC adapté à vos usages et à votre budget. Je peux l’assembler pour vous ou vous guider pour le monter ensemble, chez vous, du choix des composants au premier démarrage.',
+      'Vous voulez faire monter un PC gamer, équiper votre bureau ou apprendre à assembler votre ordinateur ? Je monte votre PC pour vous ou je vous accompagne chez vous, du choix des composants au premier démarrage.',
     category: 'Assemblage',
+    summary: 'Assemblage à partir de 90 €, hors pièces et licences. Montage accompagné sur devis.',
+    related: ['Ordinateurs', 'Maintenance'],
     action: 'Demander un assemblage sur mesure',
     price: 'À partir de 90 €',
     priceNote:
@@ -161,7 +190,11 @@ export const servicePages: ServicePageContent[] = [
     sections: [
       {
         title: 'Un ordinateur construit autour de vos besoins',
-        text: 'Indiquez vos usages, les logiciels ou les jeux prévus et votre budget. Nous regardons les composants adaptés, leur compatibilité et, si vous possédez déjà des pièces, les possibilités de les réutiliser. Le choix du processeur, de la mémoire, du stockage et de la carte graphique se fait en fonction de votre projet.',
+        link: {
+          to: '/vente-ordinateurs',
+          label: 'Comparer avec un PC neuf ou reconditionné sur commande',
+        },
+        text: 'Quel est votre budget total, montage compris ? Pour un PC gamer, donnez-moi le nom de vos jeux et la référence de votre écran si vous la connaissez. Pour travailler, indiquez vos logiciels. Nous vérifions aussi les pièces que vous pouvez réutiliser.',
       },
       {
         title: 'Deux façons de monter votre PC',
@@ -197,6 +230,276 @@ export const servicePages: ServicePageContent[] = [
         question: 'Les composants sont-ils inclus dans les 90 € ?',
         answer:
           'Non. Les 90 € sont le tarif de départ de la prestation d’assemblage réalisé pour vous. Les composants et licences éventuelles sont en supplément. Le montage accompagné a son propre devis.',
+      },
+    ],
+  },
+  {
+    path: '/vente-ordinateurs',
+    category: 'Ordinateurs',
+    related: ['Assemblage', 'Donnees'],
+    navLabel: 'PC neufs et reconditionnés',
+    title: 'Vente de PC neufs et reconditionnés sur commande',
+    metaTitle: 'PC neufs et reconditionnés près de Corbeny | Mon Coin PC',
+    metaDescription:
+      'Besoin d’un PC fixe ou portable près de Corbeny ? Je recherche un ordinateur neuf ou reconditionné selon vos usages et votre budget, sur commande et sur rendez-vous.',
+    intro:
+      'Vous cherchez un ordinateur portable reconditionné pour les cours ou un PC neuf pour votre activité ? Sur rendez-vous, je recherche le matériel adapté à vos logiciels, à vos habitudes et à votre budget.',
+    action: 'Décrire le PC que je cherche',
+    summary: 'Vente sur commande uniquement, sans boutique physique.',
+    price: 'Sur devis',
+    priceNote:
+      'Précisez si le budget doit aussi couvrir un écran, des logiciels ou le transfert de vos documents. Nous distinguons le prix du matériel et les services souhaités.',
+    remote: false,
+    sections: [
+      {
+        title: 'Neuf ou reconditionné, comment choisir ?',
+        text: 'Pour les démarches en ligne et la bureautique, un modèle reconditionné peut suffire. Pour du montage vidéo ou des jeux, partons du nom des logiciels et des jeux utilisés. Leurs exigences comptent davantage que la seule mention « PC puissant ».',
+      },
+      {
+        title: 'Les détails qui changent le choix',
+        link: {
+          to: '/services#Upgrade',
+          label: 'Voir les améliorations possibles sur votre PC actuel',
+        },
+        text: 'Où allez-vous utiliser votre ordinateur ?',
+        bullets: [
+          'Dans les transports, le poids et l’autonomie comptent. Pour un portable reconditionné, renseignez-vous sur l’état de la batterie.',
+          'Au bureau, la taille du texte, le confort du clavier et la possibilité de brancher votre écran peuvent être prioritaires.',
+          'Si votre ordinateur fonctionne encore, indiquez ce qui vous gêne. Une amélioration peut suffire.',
+        ],
+      },
+    ],
+    steps: [
+      {
+        title: 'Vous indiquez vos priorités',
+        text: 'Fixe ou portable, usages, budget global et matériel à conserver, même si vous hésitez encore.',
+      },
+      {
+        title: 'Je recherche une configuration',
+        text: 'Je vous explique ce que le modèle envisagé permet de faire et les compromis éventuels.',
+      },
+      {
+        title: 'Vous décidez avant la commande',
+        text: 'Nous reprenons ensemble le devis et les modalités de remise du PC sur rendez-vous.',
+      },
+    ],
+    questions: [
+      {
+        question: 'Puis-je venir voir des ordinateurs en magasin ?',
+        answer:
+          'Je travaille sans magasin ni rayon de démonstration. La recherche se fait sur rendez-vous et la vente sur commande.',
+      },
+      {
+        question: 'Puis-je garder mon écran et mon imprimante ?',
+        answer:
+          'Donnez-moi leurs références pour vérifier les branchements et la compatibilité avec le système envisagé.',
+      },
+      {
+        question: 'Mes fichiers seront-ils transférés ?',
+        answer:
+          'Signalez les documents à reprendre dès la demande de devis pour prévoir le transfert depuis votre ancien ordinateur.',
+      },
+    ],
+  },
+  {
+    path: '/installation-cameras',
+    category: 'Cameras',
+    related: ['Formation', 'Reparation'],
+    navLabel: 'Caméras de surveillance',
+    title: 'Installation et configuration de caméras de surveillance',
+    metaTitle: 'Installation de caméras dans l’Aisne | Mon Coin PC',
+    metaDescription:
+      'Vous souhaitez surveiller une entrée ou un local près de Guignicourt ? Installation, connexion et réglage de vos caméras sur rendez-vous.',
+    intro:
+      'Pour une maison ou un local professionnel, commençons par la zone à voir. Je vous aide à choisir l’emplacement et à configurer vos caméras connectées sur place.',
+    action: 'Décrire mon installation',
+    summary:
+      'Nous vérifions les contraintes de votre logement ou de vos locaux avant de choisir le matériel.',
+    price: 'Sur devis',
+    priceNote:
+      'Le nombre de caméras, leur accessibilité, la connexion et le matériel déjà disponible permettent de préciser le devis.',
+    remote: false,
+    sections: [
+      {
+        title: 'Une image utile depuis votre téléphone',
+        text: 'Pour voir une entrée, le premier point à vérifier est le cadrage. Précisez ce que vous souhaitez distinguer, de jour ou de nuit. Nous pouvons ensuite régler les notifications pour limiter les alertes inutiles.',
+      },
+      {
+        title: 'Que vérifier avant le rendez-vous ?',
+        link: {
+          to: '/contact?category=Cameras#devis',
+          label: 'Vérifier la compatibilité de ma caméra',
+        },
+        text: 'Quelques indications suffisent pour étudier la faisabilité.',
+        bullets: [
+          'La caméra sera-t-elle à l’intérieur ou à l’extérieur, près d’une prise ou loin de toute alimentation ?',
+          'Pour une caméra Wi-Fi, votre téléphone capte-t-il le réseau à cet emplacement ?',
+          'Avez-vous déjà une caméra ou une application à conserver ? Précisez la référence, sans envoyer vos codes d’accès.',
+        ],
+      },
+    ],
+    steps: [
+      {
+        title: 'Définir le champ de vision',
+        text: 'Nous identifions la zone utile et les contraintes de fixation.',
+      },
+      {
+        title: 'Installer et connecter',
+        text: 'Après accord sur le devis, je mets en place le matériel retenu et configure la connexion.',
+      },
+      {
+        title: 'Essayer ensemble',
+        text: 'Nous contrôlons l’image et les alertes depuis votre appareil. Je vous montre comment retrouver les réglages.',
+      },
+    ],
+    questions: [
+      {
+        question: 'Une caméra solaire convient-elle partout ?',
+        answer:
+          'Cela dépend de l’exposition et du modèle. Pour une caméra solaire Tapo, par exemple, il faut étudier où le panneau peut recevoir assez de lumière.',
+      },
+      {
+        question: 'Pouvez-vous configurer une caméra déjà achetée ?',
+        answer:
+          'Indiquez sa marque et sa référence pour que je vérifie sa compatibilité avant le déplacement.',
+      },
+      {
+        question: 'Faut-il un abonnement pour enregistrer ?',
+        answer:
+          'Les options varient selon le modèle. Si vous préférez conserver les vidéos sur place, indiquons-le avant le choix du matériel.',
+      },
+    ],
+  },
+  {
+    path: '/recuperation-donnees',
+    category: 'Donnees',
+    related: ['Reparation', 'Ordinateurs'],
+    navLabel: 'Récupération de données',
+    title: 'Récupération de données, transfert et sauvegarde',
+    metaTitle: 'Récupération de données dans l’Aisne | Mon Coin PC',
+    metaDescription:
+      'Fichiers effacés, PC en panne ou changement d’ordinateur ? Je vérifie les possibilités de récupération et de transfert près de Pontavert.',
+    intro:
+      'Vos photos ont disparu ou votre PC ne démarre plus ? Évitez d’installer un logiciel de récupération ou de copier de nouveaux fichiers sur le disque concerné. Contactez-moi pour faire le point.',
+    action: 'Expliquer ce qui est arrivé',
+    summary:
+      'Les possibilités de récupération dépendent de l’état du support. Aucun résultat ne peut être garanti.',
+    price: 'À partir de 40 €',
+    priceNote:
+      'Tarif de départ du service données et sauvegarde. Le coût de la tentative de récupération est à préciser avant votre accord, selon le problème et le support.',
+    remote: false,
+    sections: [
+      {
+        title: 'Vos fichiers sont-ils encore accessibles ?',
+        link: {
+          to: '/depannage-informatique',
+          label: 'Faire diagnostiquer un ordinateur en panne',
+        },
+        text: 'Un ordinateur en panne ne signifie pas forcément que vos documents sont perdus. Précisez si le disque est reconnu et si vous voyez un message particulier.',
+        bullets: [
+          'Si des fichiers ont disparu ou si le disque est illisible, nous étudions les possibilités de récupération.',
+          'Si votre ancien PC est utilisable, nous pouvons organiser le transfert vers le nouveau.',
+          'Si vos documents importants sont conservés à un seul endroit, nous préparons une copie séparée.',
+        ],
+      },
+      {
+        title: 'Que préparer pour le premier échange ?',
+        text: 'Indiquez le type de support, ce qui s’est passé juste avant la perte et les dossiers prioritaires. Si vous avez une ancienne sauvegarde, précisez sa date approximative. Inutile de transmettre vos documents personnels dans le formulaire.',
+      },
+    ],
+    steps: [
+      {
+        title: 'Identifier les priorités',
+        text: 'Photos, factures ou dossiers professionnels, vous précisez ce qui compte le plus.',
+      },
+      {
+        title: 'Évaluer les possibilités',
+        text: 'Je vous expose les limites, la méthode envisagée et le prix avant de poursuivre.',
+      },
+      {
+        title: 'Vérifier les copies',
+        text: 'Si les fichiers sont accessibles, nous vérifions ensemble que vous pouvez ouvrir les documents prioritaires sur le support de destination.',
+      },
+    ],
+    questions: [
+      {
+        question: 'Windows propose de formater le disque. Que faire ?',
+        answer:
+          'Si vous cherchez à récupérer des documents, annulez le formatage et indiquez-moi le message exact.',
+      },
+      {
+        question: 'Mon disque fait un bruit inhabituel. Dois-je réessayer ?',
+        answer:
+          'Éteignez-le et évitez les redémarrages répétés. Un support physiquement endommagé peut nécessiter un spécialiste.',
+      },
+      {
+        question: 'Un transfert suffit-il comme sauvegarde ?',
+        answer:
+          'Si vous effacez ensuite la seule autre copie, vous ne disposez plus de sauvegarde. Pensez à conserver une copie indépendante.',
+      },
+    ],
+  },
+  {
+    path: '/entretien-optimisation',
+    category: 'Maintenance',
+    related: ['Reparation', 'Assemblage'],
+    navLabel: 'Entretien et optimisation',
+    title: 'Nettoyage et optimisation de PC fixes et portables',
+    metaTitle: 'Entretien et optimisation de PC dans l’Aisne | Mon Coin PC',
+    metaDescription:
+      'PC lent ou bruyant, ventilateur qui tourne en continu ? Nettoyage, contrôle du refroidissement et optimisation du démarrage sur rendez-vous dans l’Aisne.',
+    intro:
+      'Votre ordinateur chauffe, souffle fort ou met longtemps à démarrer ? Je vérifie ce qui le ralentit pour distinguer un besoin de nettoyage, un réglage logiciel et une panne.',
+    action: 'Décrire les symptômes',
+    summary: 'Nettoyage et maintenance à partir de 50 €, hors pièces et licences.',
+    price: 'À partir de 50 €',
+    priceNote:
+      'Le devis précise les opérations utiles. Si une mise à niveau est envisagée, nous précisons le coût du matériel et de son installation avant votre accord.',
+    remote: false,
+    sections: [
+      {
+        title: 'Quand le ventilateur devient bruyant',
+        text: 'Un ventilateur qui accélère pendant un jeu peut simplement suivre la charge du PC. S’il reste bruyant au repos, indiquez depuis quand et dans quelles conditions. Je vérifie la ventilation et l’encrassement avant de proposer un dépoussiérage ou un remplacement de pâte thermique.',
+      },
+      {
+        title: 'Quand le PC manque de réactivité',
+        link: { to: '/services#Upgrade', label: 'Voir les options de mémoire et de stockage' },
+        text: 'Repérez le moment où le ralentissement apparaît.',
+        bullets: [
+          'Au démarrage, nous examinons les programmes qui se lancent automatiquement.',
+          'Avec plusieurs applications ouvertes, je vérifie notamment la mémoire disponible.',
+          'Si le disque est presque plein, nous identifions les fichiers à conserver avant de libérer de l’espace.',
+        ],
+      },
+    ],
+    steps: [
+      {
+        title: 'Reproduire le ralentissement',
+        text: 'Indiquez les applications utilisées et les changements récents.',
+      },
+      {
+        title: 'Choisir les opérations utiles',
+        text: 'Nous convenons du nettoyage ou des réglages et du montant avant intervention.',
+      },
+      {
+        title: 'Comparer dans vos conditions',
+        text: 'Nous reprenons la tâche qui posait problème pour vérifier le résultat.',
+      },
+    ],
+    questions: [
+      {
+        question: 'Faut-il systématiquement changer la pâte thermique ?',
+        answer: 'Non, cela dépend du modèle et du refroidissement constaté.',
+      },
+      {
+        question: 'Est-ce possible à distance ?',
+        answer:
+          'Certains réglages logiciels peuvent se faire à distance. Le dépoussiérage exige d’avoir le PC sur place.',
+      },
+      {
+        question: 'Dois-je remplacer mon ordinateur ?',
+        answer:
+          'Pas forcément. Si l’entretien ne suffit pas, nous pouvons comparer le coût d’une amélioration, comme un disque SSD, à celui d’un autre ordinateur.',
       },
     ],
   },

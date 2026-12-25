@@ -10,6 +10,10 @@ const routes = [
   'depannage-informatique',
   'cours-informatique',
   'montage-pc',
+  'vente-ordinateurs',
+  'installation-cameras',
+  'recuperation-donnees',
+  'entretien-optimisation',
 ];
 const request = (url) => fetch(url, { redirect: 'manual', signal: AbortSignal.timeout(15000) });
 for (const route of routes) {
@@ -49,5 +53,5 @@ const missing = await request(`${origin}/page-inconnue-controle-canonique`);
 assert.equal(missing.status, 404);
 assert.ok((await missing.text()).includes('content="noindex"'));
 console.log(
-  'Production : 7 pages canoniques, redirections directes avec paramètres, sitemap, robots et 404 validés.',
+  'Production : 11 pages canoniques, redirections directes avec paramètres, sitemap, robots et 404 validés.',
 );

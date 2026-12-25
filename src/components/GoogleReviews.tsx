@@ -7,7 +7,7 @@ import { StarIcon } from '@heroicons/react/20/solid';
 import { useState } from 'react';
 import type { Review, ReviewsResponse } from '../hooks/useGoogleReviews';
 
-const googleBusinessUrl = 'https://share.google/ekxJGDWxQfVtYpFdM';
+import { googleBusinessUrl } from '../content/business';
 
 const developmentPreviewReviews: Review[] = [
   {
@@ -47,8 +47,11 @@ const formatVisitDate = (visitDate?: Review['visitDate']) => {
   }).format(new Date(visitDate.year, visitDate.month - 1));
 };
 
+const validRating = (value: unknown): value is number =>
+  typeof value === 'number' && value >= 1 && value <= 5;
 const StarRating = ({ rating, className = '' }: { rating: number; className?: string }) => (
   <span
+    role="img"
     className={`inline-flex gap-0.5 text-amber-500 ${className}`}
     aria-label={`${rating} sur 5`}
   >
@@ -65,9 +68,16 @@ const StarRating = ({ rating, className = '' }: { rating: number; className?: st
 export const GoogleReviews = ({ reviewsData }: { reviewsData: ReviewsResponse | null }) => {
   const [activeReview, setActiveReview] = useState(0);
 
-  const rating = reviewsData?.rating;
+  const rating = validRating(reviewsData?.rating) ? reviewsData.rating : undefined;
   const reviewCount = reviewsData?.reviewCount;
-  const reviews = reviewsData?.reviews ?? (import.meta.env.DEV ? developmentPreviewReviews : []);
+  const reviews = Array.isArray(reviewsData?.reviews)
+    ? reviewsData.reviews.filter(
+        (review) =>
+          review && (review.text?.text || review.originalText?.text || validRating(review.rating)),
+      )
+    : import.meta.env.DEV && !reviewsData
+      ? developmentPreviewReviews
+      : [];
   const isDevelopmentPreview = import.meta.env.DEV && reviewsData === null;
   const reviewsUrl = reviewsData?.googleMapsUri ?? googleBusinessUrl;
   const currentReview = reviews[activeReview] ?? reviews[0];
@@ -109,9 +119,11 @@ export const GoogleReviews = ({ reviewsData }: { reviewsData: ReviewsResponse | 
             rel="noopener noreferrer"
             className="flex items-center gap-4 rounded-2xl bg-surface px-5 py-4 shadow-[0_10px_28px_rgba(23,36,44,0.08)] transition hover:-translate-y-0.5 hover:shadow-[0_14px_34px_rgba(23,36,44,0.12)]"
           >
-            <span className="shrink-0 text-3xl font-bold tabular-nums text-dark">
-              {rating?.toLocaleString('fr-FR', { minimumFractionDigits: 1 })}
-            </span>
+            {rating !== undefined && (
+              <span className="shrink-0 text-3xl font-bold tabular-nums text-dark">
+                {rating?.toLocaleString('fr-FR', { minimumFractionDigits: 1 })}
+              </span>
+            )}
             <span className="grid min-w-0 gap-1 text-left">
               {typeof rating === 'number' && <StarRating rating={rating} />}
               <span className="block text-sm leading-snug text-subtle">
@@ -129,98 +141,115 @@ export const GoogleReviews = ({ reviewsData }: { reviewsData: ReviewsResponse | 
 
         {reviews.length > 0 ? (
           <div className="relative mx-auto mt-9 max-w-4xl overflow-hidden rounded-2xl bg-surface px-6 py-6 shadow-[0_18px_48px_rgba(23,36,44,0.09)] sm:px-8 sm:py-7">
-            <article aria-live="polite" aria-atomic="true">
-              <div className="flex items-start justify-between gap-5">
-                <div className="flex min-w-0 items-center gap-4">
-                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-primary-soft text-lg font-bold text-dark ring-1 ring-primary/15">
-                    {currentAuthor.charAt(0).toUpperCase()}
-                  </div>
-                  <div className="min-w-0">
-                    <p className="truncate text-lg font-bold text-dark">{currentAuthor}</p>
-                    <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1">
-                      <StarRating rating={currentReview?.rating ?? 5} />
-                      <span className="text-sm text-subtle">
-                        {currentVisitDate
-                          ? `Visité en ${currentVisitDate}`
-                          : currentReview?.relativePublishTimeDescription}
-                      </span>
+            <article>
+              <div aria-live="polite" aria-atomic="true">
+                <span className="sr-only">
+                  Avis {activeReview + 1} sur {reviews.length}.{' '}
+                </span>
+                <div className="flex items-start justify-between gap-5">
+                  <div className="flex min-w-0 items-center gap-4">
+                    <div
+                      aria-hidden="true"
+                      className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-primary-soft text-lg font-bold text-dark ring-1 ring-primary/15"
+                    >
+                      {currentAuthor.charAt(0).toUpperCase()}
+                    </div>
+                    <div className="min-w-0">
+                      <p className="[overflow-wrap:anywhere] text-lg font-bold text-dark">
+                        {currentAuthor}
+                      </p>
+                      <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1">
+                        {validRating(currentReview?.rating) && (
+                          <StarRating rating={currentReview.rating} />
+                        )}
+                        <span className="text-sm text-subtle">
+                          {currentVisitDate
+                            ? `Visité en ${currentVisitDate}`
+                            : currentReview?.relativePublishTimeDescription}
+                        </span>
+                      </div>
                     </div>
                   </div>
+                  <span
+                    className="hidden text-7xl font-bold leading-none text-primary/15 sm:block"
+                    aria-hidden="true"
+                  >
+                    “
+                  </span>
                 </div>
-                <span
-                  className="hidden text-7xl font-bold leading-none text-primary/15 sm:block"
-                  aria-hidden="true"
-                >
-                  “
-                </span>
+
+                {currentText && (
+                  <blockquote className="mt-5 max-w-3xl [overflow-wrap:anywhere] text-lg font-medium leading-relaxed text-dark sm:text-xl">
+                    {currentText}
+                  </blockquote>
+                )}
               </div>
-
-              <blockquote className="mt-5 max-w-3xl text-lg font-medium leading-relaxed text-dark sm:text-xl">
-                {currentText}
-              </blockquote>
-
               <div className="mt-5 flex flex-col gap-5 border-t border-dark/8 pt-4 sm:flex-row sm:items-center sm:justify-between">
                 <a
                   href={currentReview?.googleMapsUri ?? reviewsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-dark underline decoration-dark/25 hover:decoration-primary"
+                  className="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-dark underline decoration-dark/25 hover:decoration-primary"
                 >
                   Voir cet avis sur Google
                   <ArrowTopRightOnSquareIcon className="h-4 w-4" aria-hidden="true" />
                 </a>
-                <div className="flex items-center gap-3">
-                  <button
-                    type="button"
-                    onClick={showPreviousReview}
-                    className="flex h-11 w-11 items-center justify-center rounded-full border border-dark/15 text-dark transition hover:border-primary hover:text-primary"
-                    aria-label="Afficher l’avis précédent"
-                  >
-                    <ChevronLeftIcon className="h-5 w-5" aria-hidden />
-                  </button>
-                  <span className="min-w-10 text-center text-sm text-subtle">
-                    {activeReview + 1} / {reviews.length}
-                  </span>
-                  <button
-                    type="button"
-                    onClick={showNextReview}
-                    className="flex h-11 w-11 items-center justify-center rounded-full border border-dark/15 text-dark transition hover:border-primary hover:text-primary"
-                    aria-label="Afficher l’avis suivant"
-                  >
-                    <ChevronRightIcon className="h-5 w-5" aria-hidden />
-                  </button>
-                </div>
+                {reviews.length > 1 && (
+                  <div className="flex items-center gap-3">
+                    <button
+                      type="button"
+                      onClick={showPreviousReview}
+                      className="flex h-11 w-11 items-center justify-center rounded-full border border-subtle text-dark transition hover:bg-primary-soft"
+                      aria-label="Afficher l’avis précédent"
+                    >
+                      <ChevronLeftIcon className="h-5 w-5" aria-hidden />
+                    </button>
+                    <span aria-hidden="true" className="min-w-10 text-center text-sm text-subtle">
+                      {activeReview + 1} / {reviews.length}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={showNextReview}
+                      className="flex h-11 w-11 items-center justify-center rounded-full border border-subtle text-dark transition hover:bg-primary-soft"
+                      aria-label="Afficher l’avis suivant"
+                    >
+                      <ChevronRightIcon className="h-5 w-5" aria-hidden />
+                    </button>
+                  </div>
+                )}
               </div>
             </article>
 
-            <div className="mt-4 flex justify-center gap-2">
-              {reviews.map((review, index) => (
-                <button
-                  key={`${review.authorAttribution?.displayName ?? 'review'}-${index}`}
-                  type="button"
-                  onClick={() => setActiveReview(index)}
-                  className="group flex h-11 w-11 items-center justify-center rounded-full transition"
-                  aria-label={`Afficher l’avis ${index + 1}`}
-                  aria-current={index === activeReview ? 'true' : undefined}
-                >
-                  <span
-                    className={`block h-2 rounded-full transition-all ${
-                      index === activeReview
-                        ? 'w-8 bg-primary'
-                        : 'w-2 bg-dark/15 group-hover:bg-dark/30'
-                    }`}
-                    aria-hidden="true"
-                  />
-                </button>
-              ))}
-            </div>
+            {reviews.length > 1 && (
+              <div className="mt-4 flex flex-wrap justify-center gap-1 sm:gap-2">
+                {reviews.map((review, index) => (
+                  <button
+                    key={`${review.authorAttribution?.displayName ?? 'review'}-${index}`}
+                    type="button"
+                    onClick={() => setActiveReview(index)}
+                    className="group flex h-11 w-11 items-center justify-center rounded-full transition"
+                    aria-label={`Afficher l’avis ${index + 1}`}
+                    aria-current={index === activeReview ? 'true' : undefined}
+                  >
+                    <span
+                      className={`block h-2 rounded-full transition-all ${
+                        index === activeReview
+                          ? 'w-8 bg-primary ring-1 ring-dark'
+                          : 'w-2 bg-subtle group-hover:bg-dark'
+                      }`}
+                      aria-hidden="true"
+                    />
+                  </button>
+                ))}
+              </div>
+            )}
           </div>
         ) : (
           <div className="mt-8 flex flex-col items-center justify-between gap-5 rounded-2xl border border-dark/8 bg-light px-6 py-6 text-center md:flex-row md:px-8 md:text-left">
             <div>
-              <p className="font-semibold text-dark">Des clients locaux satisfaits</p>
+              <p className="font-semibold text-dark">Les retours de mes clients</p>
               <p className="mt-1 text-sm text-subtle">
-                Consultez leurs expériences directement sur la fiche Google de Mon Coin PC.
+                Retrouvez les avis directement sur la fiche Google de Mon Coin PC.
               </p>
             </div>
             <a

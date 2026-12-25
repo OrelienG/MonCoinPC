@@ -1,4 +1,4 @@
-import { useEffect, useState, ChangeEvent, FormEvent } from 'react';
+import { useEffect, useRef, useState, ChangeEvent, FormEvent } from 'react';
 import { useForm } from '@formspree/react';
 import { CheckCircleIcon, EnvelopeIcon, PhoneIcon } from '@heroicons/react/24/outline';
 import { Link, useSearchParams } from 'react-router-dom';
@@ -17,15 +17,17 @@ type FormData = {
 const categories = [
   { value: 'Autre', label: 'Je ne sais pas — conseillez-moi' },
   { value: 'Reparation', label: 'Réparation PC' },
+  { value: 'Assistance', label: 'Assistance informatique à distance' },
+  { value: 'Ordinateurs', label: 'Achat de PC neuf ou reconditionné' },
   { value: 'Assemblage', label: 'Assemblage sur mesure' },
   { value: 'MontageAccompagne', label: 'Montage de PC accompagné' },
   { value: 'Formation', label: 'Cours et accompagnement informatique' },
   { value: 'Upgrade', label: 'Amélioration du PC' },
   { value: 'Maintenance', label: 'Maintenance et nettoyage' },
-  { value: 'Installation', label: 'Réinstallation de Windows ou Linux' },
+  { value: 'Installation', label: 'Installation ou migration de Windows ou Linux' },
   { value: 'Composants', label: 'Vente et installation de composants' },
   { value: 'Peripheriques', label: 'Imprimantes et accessoires' },
-  { value: 'Donnees', label: 'Données et sauvegarde' },
+  { value: 'Donnees', label: 'Récupération et sauvegarde de données' },
   { value: 'Consoles', label: 'Entretien de console' },
   { value: 'Mobiles', label: 'Téléphone ou tablette' },
   { value: 'Electronique', label: 'Réparation électronique simple' },
@@ -34,7 +36,11 @@ const categories = [
 
 const messageExamples: Record<string, string> = {
   Autre: 'Ex. : indiquez votre appareil et ce que vous souhaitez réparer, installer ou améliorer.',
+  Assistance:
+    'Ex. : je ne peux plus envoyer d’e-mails depuis mon PC de travail. Internet fonctionne. Le message affiché est…',
   Reparation: 'Ex. : mon PC s’allume mais l’écran reste noir depuis ce matin.',
+  Ordinateurs:
+    'Ex. : je cherche un portable pour travailler et faire des visioconférences. Mon budget est de…',
   Assemblage: 'Ex. : je souhaite un PC pour jouer et travailler. Mon budget est de…',
   MontageAccompagne:
     'Ex. : je souhaite monter mon premier PC avec vous, chez moi. J’ai déjà les composants / j’ai besoin de conseils pour les choisir.',
@@ -45,14 +51,23 @@ const messageExamples: Record<string, string> = {
   Installation: 'Ex. : je souhaite réinstaller Windows sur mon PC. J’ai des fichiers à conserver.',
   Composants: 'Ex. : je cherche un disque plus rapide, compatible avec mon ordinateur.',
   Peripheriques: 'Ex. : je voudrais connecter mon imprimante au Wi-Fi et à mon ordinateur.',
-  Donnees: 'Ex. : je souhaite transférer mes photos et documents vers mon nouveau PC.',
+  Donnees: 'Ex. : mon disque externe ne s’affiche plus. Je voudrais récupérer mes photos.',
   Consoles: 'Ex. : ma console chauffe et fait beaucoup de bruit. Son modèle est…',
   Mobiles: 'Ex. : indiquez le modèle du téléphone ou de la tablette et le problème rencontré.',
   Electronique: 'Ex. : indiquez le type d’appareil, son modèle et la panne constatée.',
-  Cameras: 'Ex. : je souhaite installer des caméras à l’extérieur de mon logement.',
+  Cameras:
+    'Ex. : je souhaite installer deux caméras extérieures. Le Wi-Fi est disponible près de l’entrée.',
 };
 
-const learningDetails: Record<string, string> = {
+const categoryDetails: Record<string, string> = {
+  Assistance:
+    'Précisez le logiciel concerné et ce qui vous bloque. Ne transmettez aucun mot de passe ni document confidentiel.',
+  Assemblage:
+    'Précisez votre budget total, les jeux ou logiciels utilisés et le matériel que vous possédez déjà.',
+  Donnees:
+    'Précisez le support concerné et les fichiers à retrouver ou à transférer. N’envoyez pas vos fichiers personnels.',
+  Ordinateurs:
+    'Sur commande et sur rendez-vous. Indiquez vos usages, votre budget et si vous préférez du neuf ou du reconditionné.',
   Formation:
     'Cours individuels chez vous ou à distance. Indiquez ce que vous souhaitez apprendre et votre niveau ; nous définissons le contenu et le tarif ensemble.',
   MontageAccompagne:
@@ -65,6 +80,7 @@ const getInitialCategory = (category: string | null) =>
 export const Contact = () => {
   const [searchParams] = useSearchParams();
   const [state, handleSubmit] = useForm('mjkylbaq');
+  const successHeading = useRef<HTMLHeadingElement>(null);
   const [validationError, setValidationError] = useState<string | null>(null);
   const [submissionError, setSubmissionError] = useState<string | null>(null);
   const [formData, setFormData] = useState<FormData>({
@@ -95,12 +111,20 @@ export const Contact = () => {
     e.preventDefault();
     setSubmissionError(null);
 
-    if (!formData.email.trim() && !formData.phone.trim()) {
+    const phone = formData.phone.trim();
+    if (!formData.email.trim() && !phone) {
       setValidationError('Indiquez un téléphone ou un e-mail pour que je puisse vous répondre.');
       document.getElementById('email')?.focus();
       return;
     }
 
+    if (phone && !/^\+?[0-9]{7,15}$/.test(phone.replace(/[\s().-]/g, ''))) {
+      setValidationError(
+        'Vérifiez votre numéro de téléphone, par exemple 06 12 34 56 78. Vous pouvez aussi laisser ce champ vide et indiquer votre e-mail.',
+      );
+      document.getElementById('phone')?.focus();
+      return;
+    }
     setValidationError(null);
     try {
       await handleSubmit(e);
@@ -116,6 +140,7 @@ export const Contact = () => {
 
   useEffect(() => {
     if (state.succeeded) {
+      successHeading.current?.focus();
       trackConversion('form_success');
     }
   }, [state.succeeded]);
@@ -126,11 +151,11 @@ export const Contact = () => {
         <div className="relative mx-auto grid max-w-6xl items-start gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:grid-rows-[auto_1fr] lg:gap-x-12">
           <div>
             <h1 className="text-4xl font-bold leading-tight text-dark sm:text-5xl">
-              Parlons de <span className="text-dark">votre besoin</span>
+              Comment puis-je vous aider ?
             </h1>
             <p className="mt-5 max-w-lg text-lg leading-relaxed text-subtle">
-              Un appel ou un e-mail suffit souvent pour commencer. Sinon, décrivez votre demande
-              avec le formulaire.
+              Pas besoin de connaître les termes techniques. Dites-moi simplement ce qui se passe ou
+              ce que vous souhaitez faire.
             </p>
 
             <div className="mt-5 grid gap-3">
@@ -180,7 +205,11 @@ export const Contact = () => {
                 <span className="flex h-16 w-16 items-center justify-center rounded-full bg-primary-soft text-primary">
                   <CheckCircleIcon className="h-9 w-9" aria-hidden="true" />
                 </span>
-                <h2 className="mt-5 text-3xl font-bold text-dark">
+                <h2
+                  ref={successHeading}
+                  tabIndex={-1}
+                  className="mt-5 text-3xl font-bold text-dark"
+                >
                   Votre demande est bien envoyée
                 </h2>
                 <p className="mt-3 max-w-lg text-lg leading-relaxed text-subtle">
@@ -200,21 +229,24 @@ export const Contact = () => {
               <>
                 <h2 className="text-2xl font-semibold text-dark">Décrivez votre besoin</h2>
                 <p className="mt-2 text-sm leading-relaxed text-subtle">
-                  Votre nom et la description de votre besoin sont obligatoires.
+                  Indiquez votre nom, un moyen de vous répondre et votre demande. Pour un
+                  déplacement, pensez à préciser votre commune.
                 </p>
                 {selectedCategory && formData.category !== 'Autre' && (
                   <p className="mt-5 rounded-xl bg-primary-soft px-4 py-3 text-sm text-dark">
                     Votre choix : <strong>{selectedCategory}</strong>. Vous pouvez le modifier
                     ci-dessous.
-                    {learningDetails[formData.category] && (
+                    {categoryDetails[formData.category] && (
                       <span className="mt-2 block leading-relaxed">
-                        {learningDetails[formData.category]}
+                        {categoryDetails[formData.category]}
                       </span>
                     )}
                   </p>
                 )}
 
                 <form
+                  aria-label="Demande de devis"
+                  aria-busy={state.submitting}
                   action="https://formspree.io/f/mjkylbaq"
                   method="post"
                   onSubmit={handleFormSubmit}
@@ -222,7 +254,7 @@ export const Contact = () => {
                 >
                   <div>
                     <label htmlFor="name" className="block text-sm font-medium text-dark">
-                      Nom
+                      Nom <span className="font-normal text-subtle">(obligatoire)</span>
                     </label>
                     <input
                       type="text"
@@ -255,9 +287,11 @@ export const Contact = () => {
                         onChange={handleChange}
                         autoComplete="email"
                         inputMode="email"
-                        aria-invalid={validationError ? 'true' : undefined}
+                        aria-invalid={
+                          validationError && !formData.phone.trim() ? 'true' : undefined
+                        }
                         aria-describedby={
-                          validationError
+                          validationError && !formData.phone.trim()
                             ? 'contact-method-hint contact-method-error'
                             : 'contact-method-hint'
                         }
@@ -287,6 +321,15 @@ export const Contact = () => {
                         className="mt-2 min-h-12 w-full rounded-xl border border-subtle px-4 py-3 transition focus:border-dark focus:outline-2 focus:outline-offset-2 focus:outline-dark"
                       />
                     </div>
+                    {validationError && (
+                      <p
+                        id="contact-method-error"
+                        className="rounded-xl bg-red-50 px-4 py-3 text-sm font-medium text-red-800"
+                        role="alert"
+                      >
+                        {validationError}
+                      </p>
+                    )}
                   </fieldset>
 
                   <div>
@@ -310,9 +353,12 @@ export const Contact = () => {
 
                   <div>
                     <label htmlFor="message" className="block text-sm font-medium text-dark">
-                      Votre demande
+                      Votre demande <span className="font-normal text-subtle">(obligatoire)</span>
                     </label>
                     <textarea
+                      onFocus={({ currentTarget }) =>
+                        currentTarget.scrollIntoView({ block: 'nearest', behavior: 'instant' })
+                      }
                       id="message"
                       name="message"
                       value={formData.message}
@@ -325,16 +371,6 @@ export const Contact = () => {
                     ></textarea>
                   </div>
 
-                  {validationError && (
-                    <p
-                      id="contact-method-error"
-                      className="rounded-xl bg-red-50 px-4 py-3 text-sm font-medium text-red-800"
-                      role="alert"
-                    >
-                      {validationError}
-                    </p>
-                  )}
-
                   {(submissionFailed || submissionError) && (
                     <p className="rounded-xl bg-red-50 px-4 py-3 text-sm text-red-800" role="alert">
                       {submissionError ??
@@ -342,7 +378,7 @@ export const Contact = () => {
                     </p>
                   )}
 
-                  <p className="text-xs leading-relaxed text-subtle">
+                  <p className="text-sm leading-relaxed text-subtle">
                     Les informations envoyées servent uniquement à répondre à votre demande. Elles
                     sont transmises via Formspree. Consultez les{' '}
                     <Link to="/legal-notice" className="text-dark underline underline-offset-2">

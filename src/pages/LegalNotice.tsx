@@ -41,7 +41,7 @@ export const LegalNotice = () => {
                 href="https://www.ovhcloud.com"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-dark hover:underline"
+                className="text-dark underline underline-offset-4"
               >
                 www.ovhcloud.com
               </a>

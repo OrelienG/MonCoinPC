@@ -1,3 +1,4 @@
+import { businessId } from '../content/business';
 import { PricingTerms } from '../components/PricingTerms';
 import { ServiceArea } from '../components/ServiceArea';
 import {
@@ -28,9 +29,17 @@ type Service = {
 
 const services: Service[] = [
   {
+    title: 'PC neufs et reconditionnés',
+    description:
+      'Je recherche un PC fixe ou portable adapté à vos usages et à votre budget. Vente sur commande et sur rendez-vous, sans boutique physique.',
+    price: 'Sur devis',
+    category: 'Ordinateurs',
+    intent: 'improve',
+  },
+  {
     title: 'Réparation PC',
     description:
-      'PC en panne ? Je recherche la cause et vous explique la réparation. Assistance à distance possible pour les problèmes logiciels.',
+      'Votre PC ne démarre plus ou affiche un écran noir ? Je recherche la cause de la panne et vous explique les solutions. Aide à distance possible pour un problème logiciel.',
     price: 'À partir de 30 €',
     category: 'Reparation',
     intent: 'repair',
@@ -38,7 +47,7 @@ const services: Service[] = [
   {
     title: 'Assemblage sur mesure',
     description:
-      'Vous me confiez l’assemblage de votre PC selon vos besoins : jeux, bureautique ou travail. Je monte et vérifie la machine pour vous.',
+      'Pour jouer ou travailler, je monte et teste votre PC. Le prix indiqué couvre le montage. Les composants et les licences éventuelles sont en supplément.',
     price: 'À partir de 90 €',
     category: 'Assemblage',
     intent: 'improve',
@@ -54,15 +63,15 @@ const services: Service[] = [
   {
     title: 'Nettoyage et maintenance',
     description:
-      'Un PC qui chauffe ou ralentit ? Je retire la poussière et les virus, et remplace la pâte thermique pour améliorer le refroidissement si nécessaire.',
+      'Votre PC chauffe ou ralentit ? Je vérifie la ventilation et le démarrage, puis je vous propose le nettoyage ou les réglages utiles.',
     price: 'À partir de 50 €',
     category: 'Maintenance',
     intent: 'repair',
   },
   {
-    title: 'Réinstallation de Windows ou Linux',
+    title: 'Installation de Windows ou Linux',
     description:
-      'Réinstallation de Windows ou Linux et configuration des logiciels essentiels pour retrouver un ordinateur prêt à utiliser.',
+      'Installation, réinstallation ou migration de Windows ou Linux. Nous vérifions les fichiers à conserver et les logiciels à configurer.',
     price: 'À partir de 80 €',
     category: 'Installation',
     intent: 'install',
@@ -85,9 +94,9 @@ const services: Service[] = [
   },
 
   {
-    title: 'Données et sauvegarde',
+    title: 'Récupération et sauvegarde de données',
     description:
-      'Sauvegarde et transfert de vos fichiers vers un autre ordinateur ou disque. La récupération de fichiers perdus dépend de l’état du support.',
+      'Photos ou documents perdus ? Évitez de copier de nouveaux fichiers sur le disque. La récupération dépend de son état. Je propose aussi la sauvegarde et le transfert.',
     price: 'À partir de 40 €',
     category: 'Donnees',
     intent: 'install',
@@ -103,7 +112,7 @@ const services: Service[] = [
   {
     title: 'Téléphones et tablettes',
     description:
-      'Pour certaines pannes simples sur téléphone ou tablette. Je vérifie d’abord si l’intervention est adaptée et réparable dans de bonnes conditions.',
+      'Décrivez la panne et le modèle de votre téléphone ou tablette. Je vous confirme si je peux intervenir avant de fixer un rendez-vous.',
     price: 'Sur devis',
     category: 'Mobiles',
     intent: 'repair',
@@ -119,7 +128,7 @@ const services: Service[] = [
   {
     title: 'Installation de caméras',
     description:
-      'Installation et configuration de caméras de surveillance connectées, notamment les modèles solaires Tapo, selon votre logement et vos besoins.',
+      'Je vous aide à choisir, installer et configurer vos caméras de surveillance pour votre maison ou votre local professionnel.',
     price: 'Sur devis',
     category: 'Cameras',
     intent: 'install',
@@ -153,6 +162,10 @@ const services: Service[] = [
 ];
 
 const detailPaths: Record<string, string> = {
+  Ordinateurs: '/vente-ordinateurs',
+  Cameras: '/installation-cameras',
+  Donnees: '/recuperation-donnees',
+  Maintenance: '/entretien-optimisation',
   Reparation: '/depannage-informatique',
   Assemblage: '/montage-pc',
   Formation: '/cours-informatique',
@@ -160,6 +173,7 @@ const detailPaths: Record<string, string> = {
 };
 
 const serviceIcons = {
+  Ordinateurs: ComputerDesktopIcon,
   Reparation: WrenchScrewdriverIcon,
   Assemblage: ComputerDesktopIcon,
   Upgrade: ArrowTrendingUpIcon,
@@ -177,37 +191,68 @@ const serviceIcons = {
 };
 
 const serviceGroups: { id: Service['intent']; title: string; shortcut: string }[] = [
-  { id: 'repair', title: 'Réparer et entretenir', shortcut: 'Dépannage' },
-  { id: 'improve', title: 'Créer et améliorer son PC', shortcut: 'Montage et améliorations' },
-  { id: 'install', title: 'Installer et sauvegarder', shortcut: 'Installation' },
+  { id: 'repair', title: 'Réparer et entretenir', shortcut: 'Dépannage et assistance' },
+  { id: 'improve', title: 'Acheter, monter ou améliorer son PC', shortcut: 'Achat et montage' },
+  {
+    id: 'install',
+    title: 'Installations et données',
+    shortcut: 'Caméras, installation et données',
+  },
   {
     id: 'learn',
-    title: 'Apprendre et monter son PC ensemble',
+    title: 'Cours et accompagnement',
     shortcut: 'Cours et montage accompagné',
   },
 ];
 
 export const Services = () => (
   <section className="page-surface px-4 py-8 sm:py-10 md:py-12">
+    <script type="application/ld+json">
+      {JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'LocalBusiness',
+        '@id': businessId,
+        hasOfferCatalog: {
+          '@type': 'OfferCatalog',
+          name: 'Services et tarifs',
+          itemListElement: services.map(({ title, category, description }) => ({
+            '@type': 'Offer',
+            itemOffered: {
+              '@type': 'Service',
+              name: title,
+              description,
+              provider: { '@id': businessId },
+              url: 'https://moncoinpc.fr' + (detailPaths[category] ?? '/services#' + category),
+            },
+          })),
+        },
+      })}
+    </script>
     <div className="mx-auto max-w-6xl">
       <div className="mx-auto mb-8 max-w-3xl text-center">
-        <h1 className="text-4xl font-bold text-dark sm:text-5xl">Mes services</h1>
+        <h1 className="text-4xl font-bold text-dark sm:text-5xl">Services et tarifs</h1>
         <p className="mx-auto mt-3 max-w-2xl text-base leading-relaxed text-subtle sm:text-lg">
-          Dépannage, montage de PC et cours informatiques. Un tarif validé avant chaque prestation.
+          Dépannage, vente et montage de PC, caméras et cours informatiques. Le tarif est confirmé
+          avant votre accord.
         </p>
         <p className="mt-2 text-base leading-relaxed text-subtle">
-          Pour une réparation, diagnostic gratuit si vous faites réaliser la prestation ensuite.
+          <Link
+            className="inline-flex min-h-11 items-center underline underline-offset-4 font-medium text-dark"
+            to="#pricing-title"
+          >
+            Diagnostic offert si vous me confiez la réparation. Voir les conditions.
+          </Link>
         </p>
       </div>
       <nav
         aria-label="Accès rapide aux services"
-        className="mb-8 flex flex-wrap justify-center gap-x-5 gap-y-1 border-y border-dark/10 py-2 text-sm sm:gap-x-7 sm:text-base"
+        className="mb-6 grid grid-cols-2 gap-x-3 gap-y-1 border-y border-dark/10 py-2 text-sm sm:text-base lg:mb-8 lg:flex lg:justify-center lg:gap-x-7"
       >
         {serviceGroups.map((group) => (
           <Link
             key={group.id}
             to={`#services-${group.id}`}
-            className="inline-flex min-h-11 items-center rounded-md py-2 font-semibold text-dark underline decoration-primary decoration-2 underline-offset-4 transition-colors hover:text-subtle"
+            className="inline-flex min-h-11 items-center justify-center rounded-md py-2 text-center text-balance font-semibold text-dark underline decoration-primary decoration-2 underline-offset-4 transition-colors hover:text-subtle"
           >
             {group.shortcut}
           </Link>
@@ -216,7 +261,11 @@ export const Services = () => (
       <div className="space-y-10 sm:space-y-12">
         {serviceGroups.map((group) => (
           <section key={group.id} aria-labelledby={`services-${group.id}`}>
-            <h2 id={`services-${group.id}`} className="mb-5 text-2xl font-semibold text-dark">
+            <h2
+              tabIndex={-1}
+              id={`services-${group.id}`}
+              className="mb-5 text-2xl font-semibold text-dark"
+            >
               {group.title}
             </h2>
             <div
@@ -229,6 +278,8 @@ export const Services = () => (
                   return (
                     <article
                       key={service.category}
+                      id={service.category}
+                      tabIndex={-1}
                       className="flex flex-col rounded-2xl bg-surface p-5 sm:p-6 shadow-[0_8px_24px_rgba(23,36,44,0.08)]"
                     >
                       <div className="flex items-center gap-3">
@@ -282,7 +333,7 @@ export const Services = () => (
         ))}
       </div>
       <section className="mt-8 max-w-3xl" aria-labelledby="pricing-title">
-        <h2 id="pricing-title" className="mb-3 text-xl font-semibold text-dark">
+        <h2 tabIndex={-1} id="pricing-title" className="mb-3 text-xl font-semibold text-dark">
           Des tarifs annoncés à l’avance
         </h2>
         <PricingTerms />

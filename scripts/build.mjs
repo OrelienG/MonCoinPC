@@ -14,6 +14,7 @@ const escape = (value = '') =>
     /[&<>"']/g,
     (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char],
   );
+const urls = [];
 for (const route of prerenderRoutes) {
   const { html, metadata } = render(route);
   let page = template.replace('<div id="root"></div>', () => `<div id="root">${html}</div>`);
@@ -33,6 +34,8 @@ for (const route of prerenderRoutes) {
   ]
     .filter(([, , value]) => value)
     .map(([attr, name, value]) => `<meta ${attr}="${name}" content="${escape(value)}" />`);
+  if (metadata.canonical && !metadata.noIndex)
+    urls.push('<url><loc>' + escape(metadata.canonical) + '</loc></url>');
   if (metadata.canonical)
     tags.push(`<link rel="canonical" href="${escape(metadata.canonical)}" />`);
   if (metadata.noIndex) tags.push('<meta name="robots" content="noindex" />');
@@ -47,3 +50,14 @@ for (const route of prerenderRoutes) {
   await writeFile(file, page);
   console.log(`Prerendered ${route}`);
 }
+// A build date is not a reliable last modification date for each page.
+await writeFile(
+  'dist/sitemap.xml',
+  [
+    '<?xml version="1.0" encoding="UTF-8"?>',
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+    ...urls,
+    '</urlset>',
+    '',
+  ].join('\n'),
+);

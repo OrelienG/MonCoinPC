@@ -1,10 +1,11 @@
+import { facebookUrl, googleBusinessUrl } from '../content/business';
 import { Link } from 'react-router-dom';
 import { servicePages } from '../content/servicePages';
 
 export const Footer = () => {
   return (
     <footer className="border-t border-white/5 bg-dark py-5 text-sm text-white/60 md:py-6">
-      <div className="mx-auto grid max-w-7xl gap-5 px-4 text-center md:grid-cols-[1fr_auto_1fr] md:items-center md:gap-7 md:text-left">
+      <div className="mx-auto grid max-w-7xl gap-5 px-4 text-center lg:grid-cols-[1fr_auto_1fr] lg:items-center lg:gap-7 lg:text-left">
         <div>
           <p className="text-base font-semibold tracking-tight">
             <span className="text-brand">Mon </span>
@@ -14,9 +15,23 @@ export const Footer = () => {
           <p className="mt-1 text-xs text-white/60">
             Entreprise créée en avril 2025 · plus de 10 ans de pratique
           </p>
+          <div className="flex flex-wrap justify-center gap-x-4 lg:justify-start">
+            <a
+              href={googleBusinessUrl}
+              className="inline-flex min-h-11 items-center underline underline-offset-4"
+            >
+              Fiche Google
+            </a>
+            <a
+              href={facebookUrl}
+              className="inline-flex min-h-11 items-center underline underline-offset-4"
+            >
+              Facebook
+            </a>
+          </div>
         </div>
 
-        <nav className="flex flex-wrap justify-center gap-x-6 gap-y-3">
+        <nav aria-label="Pied de page" className="flex flex-wrap justify-center gap-x-6 gap-y-3">
           <Link to="/" className="inline-flex min-h-11 items-center transition hover:text-brand">
             Accueil
           </Link>
@@ -40,7 +55,7 @@ export const Footer = () => {
           </Link>
         </nav>
 
-        <div className="text-xs md:text-right">
+        <div className="text-xs lg:text-right">
           <a
             href="tel:+33666397517"
             data-conversion="phone_click"
@@ -54,7 +69,7 @@ export const Footer = () => {
       </div>
       <nav
         aria-label="Prestations en détail"
-        className="mx-auto mt-4 flex max-w-7xl flex-wrap justify-center gap-x-6 gap-y-1 border-t border-white/10 px-4 pt-3"
+        className="mx-auto mt-4 flex max-w-5xl flex-wrap justify-center gap-x-6 gap-y-1 border-t border-white/10 px-4 pt-3"
       >
         {servicePages.map((page) => (
           <Link
