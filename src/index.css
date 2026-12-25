@@ -1,4 +1,5 @@
 @import 'tailwindcss';
+@import './home.css';
 
 @theme {
   --color-primary: #f56b2a;
@@ -9,7 +10,7 @@
   --color-light: #f5f5f2;
   --color-surface: #ffffff;
   --color-text: #26333a;
-  --color-subtle: #5f6b72;
+  --color-subtle: #536169;
 
   --font-sans: 'Outfit', sans-serif;
 }
@@ -22,6 +23,7 @@
   }
 
   body {
+    overflow-wrap: anywhere;
     background: var(--color-light);
     padding-bottom: calc(3.5rem + max(0.5rem, env(safe-area-inset-bottom)));
   }
@@ -95,15 +97,8 @@
   }
 }
 @layer components {
-  .hero-surface {
-    background:
-      radial-gradient(ellipse at 12% 18%, rgba(245, 107, 42, 0.045), transparent 58%),
-      linear-gradient(115deg, #fafaf9, #f2f6f7);
-  }
   .page-surface {
-    background:
-      radial-gradient(ellipse at 95% 0%, rgba(245, 107, 42, 0.06), transparent 48%),
-      linear-gradient(135deg, #eef2f4, #f7f7f4 70%);
+    background: var(--color-light);
   }
   .skip-link {
     position: fixed;
@@ -118,32 +113,6 @@
   }
   .skip-link:focus {
     transform: translateY(0);
-  }
-  .hero-caption {
-    position: absolute;
-    inset: auto 0 0;
-    background: linear-gradient(transparent, rgba(23, 36, 44, 0.96) 45%);
-    padding-top: 3rem;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.75rem;
-    align-items: center;
-    justify-content: space-between;
-    padding: 3rem 1.25rem 1.25rem;
-    color: white;
-  }
-  .hero-caption strong {
-    display: block;
-    font-size: 0.95rem;
-  }
-  .hero-caption p {
-    font-size: 0.8rem;
-    color: #cbd3d7;
-    margin-top: 0.25rem;
-  }
-  .hero-caption > span {
-    color: var(--color-primary);
-    font-size: 0.8rem;
   }
 }
 
@@ -164,5 +133,144 @@
   }
   html {
     scroll-padding-top: 1rem;
+  }
+}
+
+.site-header > div,
+.site-header nav,
+.site-header > div > div {
+  flex-wrap: wrap;
+}
+.site-header > div {
+  row-gap: 6px;
+}
+
+.site-header > div > a span {
+  line-height: 1.2;
+}
+.site-header nav a {
+  min-height: 44px;
+}
+.page-surface :is(a, button, h1, h2, h3, p, summary, label) {
+  line-height: 1.5;
+  max-width: 100%;
+}
+.page-surface :is(h1, h2, h3) {
+  line-height: 1.2;
+  hyphens: auto;
+}
+
+.page-surface :is(label, summary, .text-sm) {
+  font-size: 1rem;
+}
+[aria-label='Contact rapide'] a {
+  line-height: 1.2;
+}
+.page-surface article > div:first-child {
+  flex-wrap: wrap;
+}
+.page-surface article h3 {
+  flex: 1 1 10rem;
+}
+.page-surface:has(#devis) h1 {
+  text-wrap: pretty;
+  hyphens: manual;
+  max-width: 10em;
+}
+.page-surface :is(input, textarea, select) {
+  font-size: max(1rem, 16px);
+}
+@media (max-width: 540px) {
+  .page-surface:has(#devis) h1 {
+    font-size: clamp(1.7rem, 8.5vw, 2.25rem);
+  }
+}
+
+/* Keep the fixed controls from consuming the viewport with large browser fonts. */
+.site-header {
+  padding: 8px 16px;
+}
+.site-header > div > a {
+  gap: 12px;
+  min-width: 0;
+  max-width: calc(100% - 48px);
+}
+.site-header > div > a img {
+  width: clamp(48px, 8vw, 64px);
+  height: clamp(48px, 8vw, 64px);
+}
+.site-header > div > a > span {
+  font-size: clamp(20px, min(1.5rem, 6.5vw), 28px);
+}
+.site-header > div > button {
+  width: 44px;
+  height: 44px;
+  flex: none;
+}
+.site-header > div > button svg {
+  width: 26px;
+  height: 26px;
+}
+.site-header > div > div {
+  gap: 10px;
+}
+.site-header > div > div > div {
+  gap: 10px;
+  padding-right: 12px;
+}
+.site-header > div > div a {
+  min-height: 44px;
+  font-size: min(1rem, 21px);
+}
+.site-header nav a {
+  padding: 8px 14px;
+}
+.site-header nav {
+  gap: 5px;
+}
+nav[aria-label='Contact rapide'] {
+  padding: 8px 8px max(8px, env(safe-area-inset-bottom));
+}
+nav[aria-label='Contact rapide'] a {
+  min-height: 48px;
+  gap: 4px;
+  font-size: min(0.875rem, 5.5vw, 22px);
+}
+nav[aria-label='Contact rapide'] svg {
+  width: 20px;
+  height: 20px;
+}
+@media (max-width: 767px) {
+  .site-header > div > a img {
+    width: 56px;
+    height: 56px;
+  }
+  .site-header > div > a > span {
+    font-size: clamp(20px, min(1.25rem, 6.5vw), 26px);
+  }
+  #mobile-navigation {
+    max-height: calc(100dvh - 164px);
+    padding: 4px 0;
+    margin-top: 8px;
+  }
+}
+@media (min-width: 768px) and (max-width: 1050px) {
+  .site-header > div > div a {
+    font-size: min(1rem, 2.4vw);
+  }
+  .site-header nav a {
+    padding: 8px 10px;
+  }
+  .site-header > div > div a svg {
+    width: 18px;
+    height: 18px;
+  }
+  .site-header > div > a > span {
+    font-size: min(1.5rem, 24px);
+  }
+}
+@media (max-height: 448px) {
+  #mobile-navigation {
+    max-height: none;
   }
 }

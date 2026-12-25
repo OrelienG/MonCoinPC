@@ -1,3 +1,9 @@
+import {
+  ArrowRightIcon,
+  WrenchScrewdriverIcon,
+  CpuChipIcon,
+  AcademicCapIcon,
+} from '@heroicons/react/24/outline';
 import { businessId } from '../content/business';
 import { Hero } from '../components/Hero';
 import { TrustSection } from '../components/TrustSection';
@@ -6,29 +12,76 @@ import { GoogleReviews } from '../components/GoogleReviews';
 import { useGoogleReviews } from '../hooks/useGoogleReviews';
 import { ServiceArea } from '../components/ServiceArea';
 
+const choices = [
+  [
+    WrenchScrewdriverIcon,
+    'Réparer mon PC',
+    'Il ralentit, chauffe ou ne démarre plus ? Je cherche la cause et vous explique la solution.',
+    'À partir de 30 €',
+    '/depannage-informatique',
+  ],
+  [
+    CpuChipIcon,
+    'Monter mon PC',
+    'Je choisis les composants avec vous. Je monte votre PC ou je vous accompagne pas à pas.',
+    'Assemblage dès 90 €',
+    '/montage-pc',
+  ],
+  [
+    AcademicCapIcon,
+    'Apprendre à mon rythme',
+    'Gérer vos photos, envoyer un e-mail, utiliser une imprimante… On pratique ensemble sur votre matériel.',
+    'Cours sur devis',
+    '/cours-informatique',
+  ],
+] as const;
 const steps = [
-  {
-    number: '1',
-    title: 'Vous décrivez le problème',
-    description: 'Quelques détails sur la panne, la machine et vos disponibilités suffisent.',
-  },
-  {
-    number: '2',
-    title: 'Je pose un diagnostic clair',
-    description: 'Vous connaissez la solution proposée et son coût avant toute intervention.',
-  },
-  {
-    number: '3',
-    title: 'Nous vérifions le résultat',
-    description:
-      'Après la réparation, je teste votre ordinateur et vous explique ce qui a été fait.',
-  },
+  [
+    'Vous décrivez le problème',
+    'Un écran noir, un PC qui rame ? Dites-moi ce que vous voyez, par téléphone ou par message.',
+  ],
+  [
+    'Je pose un diagnostic',
+    'Je vous explique la cause, la réparation proposée et son prix. Vous décidez si on continue.',
+  ],
+  [
+    'On vérifie ensemble',
+    'Je teste votre PC avec vous et je vous montre ce qui a changé. Vous pouvez me poser vos questions.',
+  ],
 ];
-
+function Process() {
+  return (
+    <section className="process" aria-labelledby="process-title">
+      <div className="wrap">
+        <h2 id="process-title">Comment se passe un dépannage&nbsp;?</h2>
+        <ol>
+          {steps.map(([title, copy], i) => (
+            <li key={title}>
+              <span aria-hidden="true">{i + 1}</span>
+              <div>
+                <h3>{title}</h3>
+                <p>{copy}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+        <Link
+          to="/#diagnostic"
+          onClick={() => {
+            const panel = document.querySelector<HTMLDetailsElement>('#diagnostic');
+            if (panel) panel.open = true;
+          }}
+        >
+          Quel est le prix du diagnostic&nbsp;?
+        </Link>
+      </div>
+    </section>
+  );
+}
 export const Home = () => {
   const reviewsData = useGoogleReviews();
   return (
-    <>
+    <div className="home">
       <script type="application/ld+json">
         {JSON.stringify({
           '@context': 'https://schema.org',
@@ -40,95 +93,70 @@ export const Home = () => {
         })}
       </script>
       <Hero reviewsData={reviewsData} />
-      <section
-        className="relative overflow-hidden bg-dark px-4 py-14 text-white md:py-20"
-        aria-labelledby="process-title"
-      >
-        <div className="mx-auto max-w-6xl">
-          <h2
-            id="process-title"
-            className="mx-auto mb-12 max-w-3xl text-center text-2xl font-bold tracking-[-0.025em] text-white sm:text-3xl md:text-4xl"
-          >
-            Comment se passe un dépannage ?
-          </h2>
-          <div className="relative grid gap-0 md:grid-cols-3 md:gap-8">
-            <div
-              className="absolute left-[16.66%] right-[16.66%] top-6 hidden h-px bg-gradient-to-r from-primary/20 via-primary to-primary/20 md:block"
-              aria-hidden="true"
-            />
-            {steps.map(({ number, title, description }) => (
-              <article
-                key={number}
-                className="relative grid grid-cols-[3rem_1fr] gap-4 border-b border-white/10 py-6 last:border-b-0 md:block md:border-0 md:px-5 md:py-0 md:text-center"
-              >
-                <span className="relative z-10 flex h-12 w-12 items-center justify-center rounded-full border-4 border-dark bg-brand font-bold text-dark shadow-[0_0_0_1px_rgba(245,107,42,0.35),0_8px_20px_rgba(245,107,42,0.2)] md:mx-auto md:mb-6">
-                  {number}
-                </span>
+      <section className="paths" id="choix" tabIndex={-1}>
+        <div className="wrap">
+          <h2 className="text-center">De quoi avez-vous besoin&nbsp;?</h2>
+          <div className="choices">
+            {choices.map(([Icon, name, detail, price, href]) => (
+              <Link key={href} to={href}>
+                <Icon />
+                <h3>{name}</h3>
+                <p>{detail}</p>
                 <div>
-                  <h3 className="mb-2 text-lg font-semibold text-white">{title}</h3>
-                  <p className="text-sm leading-relaxed text-white/75">{description}</p>
+                  {price}
+                  <ArrowRightIcon />
                 </div>
-              </article>
+              </Link>
             ))}
           </div>
-        </div>
-      </section>
-      <GoogleReviews reviewsData={reviewsData} />
-      <TrustSection />
 
-      <section
-        className="border-y border-dark/8 bg-light px-4 py-12 md:py-16"
-        id="secteur"
-        tabIndex={-1}
-        aria-labelledby="area-title"
-      >
-        <div className="mx-auto grid max-w-6xl grid-cols-[repeat(auto-fit,minmax(min(100%,25rem),1fr))] items-center gap-10 md:gap-16">
-          <div>
-            <h2
-              id="area-title"
-              className="max-w-2xl text-3xl font-bold leading-tight tracking-[-0.025em] text-dark md:text-4xl"
-            >
-              Dépannage informatique près de chez vous et à distance
-            </h2>
-            <div className="mt-4 max-w-2xl">
-              <ServiceArea expanded />
-            </div>
-            <p className="mt-3 leading-relaxed text-subtle">
-              Je travaille sur rendez-vous, sans boutique physique. Pour les réparations, nous
-              pouvons aussi convenir d’un dépôt et d’un retrait du matériel.
-            </p>
-          </div>
-          <div className="rounded-2xl bg-surface p-7 text-dark shadow-[0_8px_24px_rgba(23,36,44,0.06)] sm:p-8">
-            <p className="text-xl font-semibold">Vous habitez un peu plus loin ?</p>
-            <p className="mt-3 text-sm leading-relaxed text-subtle">
-              Les communes citées sont des exemples. Appelez-moi pour me parler de votre besoin.
-              Nous verrons ensemble si je peux me déplacer.
-            </p>
-            <a
-              href="tel:+33666397517"
-              data-conversion="phone_click"
-              className="mt-6 inline-flex min-h-12 items-center justify-center rounded-full bg-brand px-6 py-3 font-semibold text-dark shadow-[0_10px_24px_rgba(245,107,42,0.24)] transition hover:-translate-y-0.5 hover:bg-[#ff8247]"
-            >
-              Appeler le 06 66 39 75 17
-            </a>
-            <div className="mt-5 border-t border-dark/10 pt-4">
-              <h3 className="font-semibold">Préparer votre projet</h3>
-              {[
-                ['/vente-ordinateurs', 'Choisir un PC neuf ou reconditionné'],
-                ['/installation-cameras', 'Installer des caméras de surveillance'],
-              ].map(([to, label]) => (
-                <Link
-                  key={to}
-                  to={to}
-                  className="flex min-h-11 items-center py-2 font-medium underline decoration-primary underline-offset-4"
-                >
-                  {label}
-                </Link>
-              ))}
-            </div>
+          <div className="more">
+            <Link to="/vente-ordinateurs">
+              Choisir un PC neuf ou reconditionné <ArrowRightIcon />
+            </Link>
+            <Link to="/services">
+              Tous les services et tarifs <ArrowRightIcon />
+            </Link>
           </div>
         </div>
       </section>
-    </>
+      <Process />
+      <div id="avis" tabIndex={-1}>
+        <GoogleReviews reviewsData={reviewsData} />
+      </div>
+      <TrustSection />
+      <section tabIndex={-1} id="secteur" className="paths">
+        <div className="wrap split">
+          <div>
+            <h2>J’interviens chez vous ou à distance</h2>
+            <Link className="cta" to="/contact">
+              Me contacter <ArrowRightIcon />
+            </Link>
+            <div>
+              <Link
+                className="mt-3 inline-flex min-h-11 items-center underline decoration-brand underline-offset-4"
+                to="/installation-cameras"
+              >
+                Installer des caméras de surveillance
+              </Link>
+            </div>
+          </div>
+          <div>
+            <ServiceArea expanded />
+            <p className="mt-3">
+              Je travaille sur rendez-vous, sans boutique physique. Pour une réparation, nous
+              pouvons convenir du dépôt et du retrait de votre matériel.
+            </p>
+            <p className="mt-3">
+              Vous habitez plus loin&nbsp;?{' '}
+              <a className="underline" data-conversion="phone_click" href="tel:+33666397517">
+                Appelez-moi au 06 66 39 75 17
+              </a>{' '}
+              pour vérifier si je peux me déplacer.
+            </p>
+          </div>
+        </div>
+      </section>
+    </div>
   );
 };
