@@ -1,3 +1,4 @@
+import type { ServiceCategory } from './categories';
 export type ServicePageContent = {
   path: string;
   navLabel: string;
@@ -5,7 +6,7 @@ export type ServicePageContent = {
   metaTitle: string;
   metaDescription: string;
   intro: string;
-  category: string;
+  category: ServiceCategory;
   action: string;
   summary: string;
   related: string[];

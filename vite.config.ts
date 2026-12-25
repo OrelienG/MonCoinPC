@@ -2,14 +2,7 @@ import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import { readFile, stat } from 'node:fs/promises';
 import { resolve, sep } from 'node:path';
-import { servicePages } from './src/content/servicePages';
-
-const publicRoutes = [
-  '/services',
-  '/contact',
-  '/legal-notice',
-  ...servicePages.map((page) => page.path),
-];
+import { publicRoutes } from './src/content/routes';
 
 export default defineConfig({
   plugins: [

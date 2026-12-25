@@ -1,3 +1,4 @@
+import { categories, getCategory, type Category } from '../content/categories';
 import { useEffect, useRef, useState, ChangeEvent, FormEvent } from 'react';
 import { useForm } from '@formspree/react';
 import { CheckCircleIcon, EnvelopeIcon, PhoneIcon } from '@heroicons/react/24/outline';
@@ -11,71 +12,8 @@ type FormData = {
   email: string;
   phone: string;
   message: string;
-  category: string;
+  category: Category;
 };
-
-const categories = [
-  { value: 'Autre', label: 'Je ne sais pas — conseillez-moi' },
-  { value: 'Reparation', label: 'Réparation PC' },
-  { value: 'Assistance', label: 'Assistance informatique à distance' },
-  { value: 'Ordinateurs', label: 'Achat de PC neuf ou reconditionné' },
-  { value: 'Assemblage', label: 'Assemblage sur mesure' },
-  { value: 'MontageAccompagne', label: 'Montage de PC accompagné' },
-  { value: 'Formation', label: 'Cours et accompagnement informatique' },
-  { value: 'Upgrade', label: 'Amélioration du PC' },
-  { value: 'Maintenance', label: 'Maintenance et nettoyage' },
-  { value: 'Installation', label: 'Installation ou migration de Windows ou Linux' },
-  { value: 'Composants', label: 'Vente et installation de composants' },
-  { value: 'Peripheriques', label: 'Imprimantes et accessoires' },
-  { value: 'Donnees', label: 'Récupération et sauvegarde de données' },
-  { value: 'Consoles', label: 'Entretien de console' },
-  { value: 'Mobiles', label: 'Téléphone ou tablette' },
-  { value: 'Electronique', label: 'Réparation électronique simple' },
-  { value: 'Cameras', label: 'Installation de caméras' },
-];
-
-const messageExamples: Record<string, string> = {
-  Autre: 'Ex. : indiquez votre appareil et ce que vous souhaitez réparer, installer ou améliorer.',
-  Assistance:
-    'Ex. : je ne peux plus envoyer d’e-mails depuis mon PC de travail. Internet fonctionne. Le message affiché est…',
-  Reparation: 'Ex. : mon PC s’allume mais l’écran reste noir depuis ce matin.',
-  Ordinateurs:
-    'Ex. : je cherche un portable pour travailler et faire des visioconférences. Mon budget est de…',
-  Assemblage: 'Ex. : je souhaite un PC pour jouer et travailler. Mon budget est de…',
-  MontageAccompagne:
-    'Ex. : je souhaite monter mon premier PC avec vous, chez moi. J’ai déjà les composants / j’ai besoin de conseils pour les choisir.',
-  Formation:
-    'Ex. : je voudrais apprendre à utiliser mes e-mails ou mieux comprendre mon PC. Je préfère un cours à domicile / à distance.',
-  Upgrade: 'Ex. : mon PC est lent au démarrage. Je voudrais le rendre plus rapide.',
-  Maintenance: 'Ex. : mon ordinateur chauffe et le ventilateur est devenu bruyant.',
-  Installation: 'Ex. : je souhaite réinstaller Windows sur mon PC. J’ai des fichiers à conserver.',
-  Composants: 'Ex. : je cherche un disque plus rapide, compatible avec mon ordinateur.',
-  Peripheriques: 'Ex. : je voudrais connecter mon imprimante au Wi-Fi et à mon ordinateur.',
-  Donnees: 'Ex. : mon disque externe ne s’affiche plus. Je voudrais récupérer mes photos.',
-  Consoles: 'Ex. : ma console chauffe et fait beaucoup de bruit. Son modèle est…',
-  Mobiles: 'Ex. : indiquez le modèle du téléphone ou de la tablette et le problème rencontré.',
-  Electronique: 'Ex. : indiquez le type d’appareil, son modèle et la panne constatée.',
-  Cameras:
-    'Ex. : je souhaite installer deux caméras extérieures. Le Wi-Fi est disponible près de l’entrée.',
-};
-
-const categoryDetails: Record<string, string> = {
-  Assistance:
-    'Précisez le logiciel concerné et ce qui vous bloque. Ne transmettez aucun mot de passe ni document confidentiel.',
-  Assemblage:
-    'Précisez votre budget total, les jeux ou logiciels utilisés et le matériel que vous possédez déjà.',
-  Donnees:
-    'Précisez le support concerné et les fichiers à retrouver ou à transférer. N’envoyez pas vos fichiers personnels.',
-  Ordinateurs:
-    'Sur commande et sur rendez-vous. Indiquez vos usages, votre budget et si vous préférez du neuf ou du reconditionné.',
-  Formation:
-    'Cours individuels chez vous ou à distance. Indiquez ce que vous souhaitez apprendre et votre niveau ; nous définissons le contenu et le tarif ensemble.',
-  MontageAccompagne:
-    'Montage ensemble chez vous. Précisez votre projet et si vous avez déjà les composants ; nous convenons du déroulement et du tarif avant la séance. Pièces en supplément.',
-};
-
-const getInitialCategory = (category: string | null) =>
-  categories.some((item) => item.value === category) ? (category ?? 'Autre') : 'Autre';
 
 export const Contact = () => {
   const [searchParams] = useSearchParams();
@@ -94,14 +32,18 @@ export const Contact = () => {
   useEffect(() => {
     setFormData((current) => ({
       ...current,
-      category: getInitialCategory(searchParams.get('category')),
+      category: getCategory(searchParams.get('category')),
     }));
   }, [searchParams]);
 
   const handleChange = (
     e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>,
   ) => {
-    setFormData({ ...formData, [e.target.name]: e.target.value });
+    const { name, value } = e.target;
+    setFormData((current) => ({
+      ...current,
+      [name]: name === 'category' ? getCategory(value) : value,
+    }));
     if (validationError && (e.target.name === 'email' || e.target.name === 'phone')) {
       setValidationError(null);
     }
@@ -135,7 +77,7 @@ export const Contact = () => {
     }
   };
 
-  const selectedCategory = categories.find((item) => item.value === formData.category)?.label;
+  const selectedCategory = categories[formData.category];
   const submissionFailed = state.errors && Object.keys(state.errors).length > 0;
 
   useEffect(() => {
@@ -232,14 +174,12 @@ export const Contact = () => {
                   Indiquez votre nom, un moyen de vous répondre et votre demande. Pour un
                   déplacement, pensez à préciser votre commune.
                 </p>
-                {selectedCategory && formData.category !== 'Autre' && (
+                {formData.category !== 'Autre' && (
                   <p className="mt-5 rounded-xl bg-primary-soft px-4 py-3 text-sm text-dark">
-                    Votre choix : <strong>{selectedCategory}</strong>. Vous pouvez le modifier
+                    Votre choix : <strong>{selectedCategory.label}</strong>. Vous pouvez le modifier
                     ci-dessous.
-                    {categoryDetails[formData.category] && (
-                      <span className="mt-2 block leading-relaxed">
-                        {categoryDetails[formData.category]}
-                      </span>
+                    {'detail' in selectedCategory && (
+                      <span className="mt-2 block leading-relaxed">{selectedCategory.detail}</span>
                     )}
                   </p>
                 )}
@@ -343,8 +283,8 @@ export const Contact = () => {
                       onChange={handleChange}
                       className="mt-2 min-h-12 w-full rounded-xl border border-subtle bg-surface px-4 py-3 transition focus:border-dark focus:outline-2 focus:outline-offset-2 focus:outline-dark"
                     >
-                      {categories.map((category) => (
-                        <option key={category.value} value={category.value}>
+                      {Object.entries(categories).map(([value, category]) => (
+                        <option key={value} value={value}>
                           {category.label}
                         </option>
                       ))}
@@ -366,7 +306,7 @@ export const Contact = () => {
                       required
                       rows={6}
                       className="mt-2 w-full rounded-xl border border-subtle px-4 py-3 transition focus:border-dark focus:outline-2 focus:outline-offset-2 focus:outline-dark"
-                      placeholder={messageExamples[formData.category] ?? messageExamples.Autre}
+                      placeholder={selectedCategory.example}
                       maxLength={2000}
                     ></textarea>
                   </div>

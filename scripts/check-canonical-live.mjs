@@ -1,20 +1,9 @@
 // Run after uploading dist to OVH. Read-only requests; no form submissions.
+import { routes } from './expected-routes.mjs';
 import assert from 'node:assert/strict';
 
 const origin = 'https://moncoinpc.fr';
-const routes = [
-  '',
-  'services',
-  'contact',
-  'legal-notice',
-  'depannage-informatique',
-  'cours-informatique',
-  'montage-pc',
-  'vente-ordinateurs',
-  'installation-cameras',
-  'recuperation-donnees',
-  'entretien-optimisation',
-];
+
 const request = (url) => fetch(url, { redirect: 'manual', signal: AbortSignal.timeout(15000) });
 for (const route of routes) {
   const canonical = `${origin}/${route}`;

@@ -2,13 +2,14 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { chromium } from 'playwright-core';
 import { preview } from 'vite';
+import { routes } from './expected-routes.mjs';
 
 const sitemap = await readFile('dist/sitemap.xml', 'utf8');
 const paths = Array.from(
   sitemap.matchAll(/<loc>(.*?)<\/loc>/g),
   (match) => new URL(match[1]).pathname,
 );
-assert.equal(paths.length, 11);
+assert.deepEqual([...paths].sort(), routes.map((route) => '/' + route).sort());
 const viewports = [
   [320, 568],
   [390, 844],
@@ -99,11 +100,23 @@ async function check(browser, origin, width, height) {
     .locator('article[id]')
     .evaluateAll((cards) => cards.map((card) => card.id));
   assert.equal(services.length, 15);
+  assert.equal(new Set(services).size, services.length);
   for (const id of services) {
     await click('article#' + id + ' a[data-conversion="service_quote_click"]');
     await page.waitForFunction((value) => document.querySelector('#category')?.value === value, id);
     await page.goBack();
     await page.locator('#Reparation').waitFor();
+  }
+  await page.goto(origin + '/contact?category=inconnue#devis');
+  assert.equal(await page.inputValue('#category'), 'Autre');
+  const options = await page
+    .locator('#category option')
+    .evaluateAll((items) => items.map((item) => item.value));
+  assert.deepEqual(options.sort(), [...services, 'Autre', 'Assistance'].sort());
+  for (const value of options) {
+    await page.selectOption('#category', value);
+    assert.equal(await page.inputValue('#category'), value);
+    assert.match(await page.getAttribute('#message', 'placeholder'), /^Ex\./);
   }
   await page.goto(origin + '/contact?category=Assemblage#devis');
   await page.waitForFunction(() => document.querySelector('#category')?.value === 'Assemblage');

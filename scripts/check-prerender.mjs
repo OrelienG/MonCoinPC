@@ -1,3 +1,4 @@
+import { detailCategories, detailRoutes, routes } from './expected-routes.mjs';
 import assert from 'node:assert/strict';
 import { readFile, readdir } from 'node:fs/promises';
 
@@ -25,16 +26,7 @@ for (const [file, width, height] of [
   assert.equal(image.readUInt32BE(16), width);
   assert.equal(image.readUInt32BE(20), height);
 }
-const detailRoutes = [
-  'depannage-informatique',
-  'cours-informatique',
-  'montage-pc',
-  'vente-ordinateurs',
-  'installation-cameras',
-  'recuperation-donnees',
-  'entretien-optimisation',
-];
-const routes = ['', 'services', 'contact', 'legal-notice', ...detailRoutes];
+
 const descriptions = new Set();
 const htaccess = await readFile('dist/.htaccess', 'utf8');
 const privateRule = htaccess.match(/^RewriteRule (\S+) - \[F,L,NC\]$/m);
@@ -153,15 +145,7 @@ for (const route of routes) {
   if (detailRoutes.includes(route)) {
     assert.equal((html.match(/<details\b/g) ?? []).length, 3, `FAQ: ${route}`);
     assert.ok(html.includes('40 minutes de route'));
-    const category = {
-      'depannage-informatique': 'Reparation',
-      'cours-informatique': 'Formation',
-      'montage-pc': 'Assemblage',
-      'vente-ordinateurs': 'Ordinateurs',
-      'installation-cameras': 'Cameras',
-      'recuperation-donnees': 'Donnees',
-      'entretien-optimisation': 'Maintenance',
-    }[route];
+    const category = detailCategories[route];
     assert.ok(html.includes(`/contact?category=${category}#devis`));
     assert.ok(html.includes('aria-label="Fil d’Ariane"'));
     const [service, trail] = secondary['@graph'];
