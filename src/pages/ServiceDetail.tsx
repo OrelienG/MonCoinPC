@@ -13,6 +13,7 @@ export const ServiceDetail = ({ page }: { page: ServicePageContent }) => (
         '@graph': [
           {
             '@type': 'Service',
+            serviceType: page.navLabel,
             name: page.title,
             url: 'https://moncoinpc.fr' + page.path,
             description: page.intro,
@@ -21,7 +22,7 @@ export const ServiceDetail = ({ page }: { page: ServicePageContent }) => (
             ...(page.remote && {
               availableChannel: {
                 '@type': 'ServiceChannel',
-                serviceUrl: 'https://moncoinpc.fr/contact',
+                serviceUrl: `https://moncoinpc.fr/contact?category=${page.category === 'Formation' ? 'Formation' : 'Assistance'}#devis`,
                 servicePhone: {
                   '@type': 'ContactPoint',
                   telephone: '+33666397517',
@@ -78,7 +79,17 @@ export const ServiceDetail = ({ page }: { page: ServicePageContent }) => (
             {page.title}
           </h1>
           <p className="mt-5 text-lg leading-8 text-subtle">{page.intro}</p>
-          <p className="mt-4 font-semibold leading-relaxed text-dark">{page.summary}</p>
+          <p className="mt-4 font-semibold leading-relaxed text-dark">
+            {page.summary}
+            {page.path === '/montage-pc' && (
+              <Link
+                to="#montage-accompagne"
+                className="block w-fit min-h-11 rounded-md py-2 underline decoration-primary decoration-2 underline-offset-4"
+              >
+                Montage accompagné chez vous sur devis
+              </Link>
+            )}
+          </p>
           <Link
             to={`/contact?category=${page.category}#devis`}
             data-conversion="service_quote_click"
@@ -130,8 +141,9 @@ export const ServiceDetail = ({ page }: { page: ServicePageContent }) => (
                   Vous préférez apprendre en montant votre PC ?
                 </h2>
                 <p className="mt-3 leading-7 text-subtle">
-                  Choisissez le montage accompagné pour participer avec mon aide, à votre domicile.
-                  Le prix de la séance est défini sur devis ; les pièces sont en supplément.
+                  Chez vous, je vous guide pour installer les composants, brancher les câbles et
+                  vérifier le premier démarrage. Nous convenons du prix de la séance sur devis. Les
+                  pièces et les licences éventuelles sont en supplément.
                 </p>
                 <Link
                   to="/contact?category=MontageAccompagne#devis"
