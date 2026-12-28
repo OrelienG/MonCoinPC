@@ -6,6 +6,7 @@ import { PricingTerms } from '../components/PricingTerms';
 import { ServiceArea } from '../components/ServiceArea';
 import {
   WrenchScrewdriverIcon,
+  ChevronDownIcon,
   ComputerDesktopIcon,
   ArrowTrendingUpIcon,
   SparklesIcon,
@@ -70,29 +71,35 @@ export const Services = () => (
     <div className="mx-auto max-w-6xl">
       <div className="mx-auto mb-4 max-w-3xl text-center sm:mb-6">
         <h1 className="text-4xl font-bold text-dark sm:text-5xl">Services et tarifs</h1>
-        <p className="mx-auto mt-3 max-w-2xl text-base leading-relaxed text-subtle sm:text-lg">
-          Réparation dès 30&nbsp;€, montage de PC dès 90&nbsp;€, hors pièces et licences.
+        <p className="mx-auto mt-3 max-w-2xl text-balance text-base leading-relaxed text-subtle sm:text-lg">
+          Réparation dès 30&nbsp;€ et montage dès 90&nbsp;€, hors pièces et licences.
         </p>
-        <p className="mt-2 text-base leading-relaxed text-subtle">
+        <p className="mt-2 text-balance text-base leading-relaxed text-subtle">
+          Diagnostic offert si vous me confiez la réparation.{' '}
           <Link
-            className="inline-flex min-h-11 items-center underline underline-offset-4 font-medium text-dark"
+            className="inline-block py-1 font-medium text-dark underline underline-offset-4 hover:decoration-primary"
             to="#pricing-title"
           >
-            Diagnostic offert si vous me confiez la réparation. Voir les conditions.
+            Voir les conditions
           </Link>
         </p>
       </div>
       <nav
         aria-label="Accès rapide aux services"
-        className="mb-6 grid grid-cols-2 gap-x-3 gap-y-1 border-y border-dark/10 py-2 text-sm sm:text-base lg:mb-8 lg:flex lg:justify-center lg:gap-x-7"
+        className="mb-6 grid grid-cols-2 gap-x-2 gap-y-1 border-y border-dark/10 py-1 md:flex md:justify-center md:gap-x-4 lg:mb-8 lg:gap-x-7"
       >
         {serviceGroups.map((group) => (
           <Link
             key={group.id}
             to={`#services-${group.id}`}
-            className="inline-flex min-h-11 items-center justify-center rounded-md py-2 text-center text-balance font-semibold text-dark underline decoration-primary decoration-2 underline-offset-4 transition-colors hover:text-subtle"
+            className="inline-flex min-h-11 items-center justify-center gap-1 rounded-md py-2 text-center text-balance font-semibold text-dark transition-colors hover:bg-primary-soft"
           >
             {group.shortcut}
+            <ChevronDownIcon
+              className="size-4 shrink-0 text-primary"
+              strokeWidth={2.5}
+              aria-hidden="true"
+            />
           </Link>
         ))}
       </nav>
@@ -120,11 +127,11 @@ export const Services = () => (
                       tabIndex={-1}
                       className="flex flex-col rounded-2xl bg-surface p-5 sm:p-6 shadow-[0_8px_24px_rgba(23,36,44,0.08)]"
                     >
-                      <div className="flex items-center gap-3">
+                      <div className="flex items-start gap-3">
                         <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary-soft text-primary">
                           <Icon className="h-5 w-5" aria-hidden="true" />
                         </span>
-                        <div>
+                        <div className="min-w-0 [overflow-wrap:anywhere]">
                           <h3 className="text-xl font-semibold leading-snug text-dark">
                             {service.title}
                           </h3>

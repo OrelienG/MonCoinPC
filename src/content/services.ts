@@ -139,16 +139,16 @@ export const services = catalog.map((service) => ({
 }));
 
 export const serviceGroups: { id: Service['intent']; title: string; shortcut: string }[] = [
-  { id: 'repair', title: 'Réparer et entretenir', shortcut: 'Dépannage et assistance' },
+  { id: 'repair', title: 'Réparer et entretenir', shortcut: 'Dépannage' },
   { id: 'improve', title: 'Acheter, monter ou améliorer son PC', shortcut: 'Achat et montage' },
   {
     id: 'install',
     title: 'Installations et données',
-    shortcut: 'Caméras, installation et données',
+    shortcut: 'Installations et données',
   },
   {
     id: 'learn',
     title: 'Cours et accompagnement',
-    shortcut: 'Cours et montage accompagné',
+    shortcut: 'Cours pratiques',
   },
 ];

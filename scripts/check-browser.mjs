@@ -54,7 +54,7 @@ async function check(browser, origin, width, height) {
   let reviewsAvailable = true;
   let submissions = 0;
   // Only serve the local build. Never call Google, analytics or a real recipient.
-  await page.route('**/*', (route) => {
+  await page.context().route('**/*', (route) => {
     const request = route.request();
     const url = new URL(request.url());
     if (url.origin === 'https://formspree.io') {
@@ -190,6 +190,14 @@ async function check(browser, origin, width, height) {
   await page.waitForFunction(() => document.querySelector('#category')?.value === 'Assemblage');
   await page.fill('#name', 'Test local');
   await page.fill('#message', 'Demande simulée pour le montage de mon PC.');
+  const [notice] = await Promise.all([
+    page.waitForEvent('popup'),
+    click('form a[href="/legal-notice"]'),
+  ]);
+  await notice.waitForURL(origin + '/legal-notice');
+  await notice.close();
+  assert.equal(await page.inputValue('#message'), 'Demande simulée pour le montage de mon PC.');
+  assert.equal(await page.inputValue('#category'), 'Assemblage');
   await click('form button[type=submit]');
   await page.locator('#email:focus').waitFor();
   assert.equal(submissions, 0);

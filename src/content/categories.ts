@@ -1,6 +1,7 @@
 export const categories = {
   Autre: {
     label: 'Je ne sais pas — conseillez-moi',
+    shortLabel: 'Je ne sais pas encore',
     example:
       'Ex. : indiquez votre appareil et ce que vous souhaitez réparer, installer ou améliorer.',
   },
@@ -10,6 +11,7 @@ export const categories = {
   },
   Assistance: {
     label: 'Assistance informatique à distance',
+    shortLabel: 'Assistance à distance',
     example:
       'Ex. : je ne peux plus envoyer d’e-mails depuis mon PC de travail. Internet fonctionne. Le message affiché est…',
     detail:
@@ -17,6 +19,7 @@ export const categories = {
   },
   Ordinateurs: {
     label: 'Achat de PC neuf ou reconditionné',
+    shortLabel: 'Achat de PC',
     example:
       'Ex. : je cherche un portable pour travailler et faire des visioconférences. Mon budget est de…',
     detail:
@@ -30,6 +33,7 @@ export const categories = {
   },
   MontageAccompagne: {
     label: 'Montage de PC accompagné',
+    shortLabel: 'Montage accompagné',
     example:
       'Ex. : je souhaite monter mon premier PC avec vous, chez moi. J’ai déjà les composants / j’ai besoin de conseils pour les choisir.',
     detail:
@@ -37,6 +41,7 @@ export const categories = {
   },
   Formation: {
     label: 'Cours et accompagnement informatique',
+    shortLabel: 'Cours informatiques',
     example:
       'Ex. : je voudrais apprendre à utiliser mes e-mails ou mieux comprendre mon PC. Je préfère un cours à domicile / à distance.',
     detail:
@@ -52,18 +57,22 @@ export const categories = {
   },
   Installation: {
     label: 'Installation ou migration de Windows ou Linux',
+    shortLabel: 'Windows ou Linux',
     example: 'Ex. : je souhaite réinstaller Windows sur mon PC. J’ai des fichiers à conserver.',
   },
   Composants: {
     label: 'Vente et installation de composants',
+    shortLabel: 'Composants PC',
     example: 'Ex. : je cherche un disque plus rapide, compatible avec mon ordinateur.',
   },
   Peripheriques: {
     label: 'Imprimantes et accessoires',
+    shortLabel: 'Imprimante et accessoires',
     example: 'Ex. : je voudrais connecter mon imprimante au Wi-Fi et à mon ordinateur.',
   },
   Donnees: {
     label: 'Récupération et sauvegarde de données',
+    shortLabel: 'Récupération et sauvegarde',
     example: 'Ex. : mon disque externe ne s’affiche plus. Je voudrais récupérer mes photos.',
     detail:
       'Précisez le support concerné et les fichiers à retrouver ou à transférer. N’envoyez pas vos fichiers personnels.',
@@ -78,6 +87,7 @@ export const categories = {
   },
   Electronique: {
     label: 'Réparation électronique simple',
+    shortLabel: 'Réparation électronique',
     example: 'Ex. : indiquez le type d’appareil, son modèle et la panne constatée.',
   },
   Cameras: {
