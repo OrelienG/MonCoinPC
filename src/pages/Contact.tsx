@@ -24,6 +24,8 @@ export const Contact = () => {
   const [searchParams] = useSearchParams();
   const [state, handleSubmit] = useForm('mjkylbaq');
   const successHeading = useRef<HTMLHeadingElement>(null);
+  const started = useRef(false);
+  const submittedCategory = useRef<Category>('Autre');
   const [validationError, setValidationError] = useState<string | null>(null);
   const [submissionError, setSubmissionError] = useState<string | null>(null);
   const [formData, setFormData] = useState<FormData>({
@@ -45,6 +47,10 @@ export const Contact = () => {
     e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>,
   ) => {
     const { name, value } = e.target;
+    if (!started.current) {
+      started.current = true;
+      trackConversion('form_start', name === 'category' ? getCategory(value) : formData.category);
+    }
     setFormData((current) => ({
       ...current,
       [name]: name === 'category' ? getCategory(value) : value,
@@ -73,6 +79,7 @@ export const Contact = () => {
       return;
     }
     setValidationError(null);
+    submittedCategory.current = formData.category;
     try {
       await handleSubmit(e);
     } catch {
@@ -88,7 +95,7 @@ export const Contact = () => {
   useEffect(() => {
     if (state.succeeded) {
       successHeading.current?.focus();
-      trackConversion('form_success');
+      trackConversion('form_success', submittedCategory.current);
     }
   }, [state.succeeded]);
 

@@ -57,9 +57,20 @@ Il utilise des réponses simulées, sans appel Google ni configuration privée.
 ## Compteurs de conversion
 
 `public/api/conversions.php` compte uniquement des événements agrégés : clics
-téléphone, e-mail, devis, avis et formulaires acceptés. Aucun cookie ou identifiant
+téléphone, e-mail, devis, avis et formulaires commencés ou acceptés. Aucun cookie ou identifiant
 de visiteur n’est utilisé. Ces compteurs ne mesurent ni les visiteurs uniques,
 ni les appels aboutis, ni les ventes.
+
+`totals` et `days` restent compatibles avec les anciens compteurs. Les nouvelles
+ventilations quotidiennes utilisent les dates UTC. `byPage[date][chemin]` compte
+les actions sur la page affichée avant navigation. `byCategory[date][catégorie]`
+compte les clics de devis avec prestation présélectionnée, les premières saisies
+(`form_start`, une par ouverture du formulaire modifié) et les envois acceptés
+(`form_success`, catégorie au moment de l’envoi). Un changement de catégorie peut
+donc répartir ces deux événements entre deux prestations. Aucune URL complète ni
+donnée libre n’est conservée. Les jours antérieurs à la mise en ligne ne sont pas
+ventilés. Comparer les volumes sur la même période sans en déduire un parcours
+individuel ni un taux exact d’abandon.
 
 Sur l’hébergement PHP :
 

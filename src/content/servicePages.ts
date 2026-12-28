@@ -107,14 +107,14 @@ export const servicePages: ServicePageContent[] = [
   {
     path: '/cours-informatique',
     navLabel: 'Cours informatiques',
-    title: 'Cours informatiques à domicile ou à distance',
-    metaTitle: 'Cours informatiques à domicile près de Guignicourt | Mon Coin PC',
+    title: 'Cours particuliers d’informatique',
+    metaTitle: 'Cours particuliers d’informatique près de Guignicourt | Mon Coin PC',
     metaDescription:
-      'Apprenez à utiliser votre ordinateur à votre rythme. Cours individuels chez vous près de Guignicourt et de Corbeny ou à distance partout en France.',
+      'Cours d’informatique à domicile autour de Guignicourt et Corbeny ou à distance partout en France. Apprenez sur votre PC, à votre rythme, même si vous débutez.',
     intro:
       'Vous voulez retrouver vos photos, envoyer une pièce jointe ou connecter une imprimante ? Je vous guide sur votre ordinateur, chez vous à Guignicourt (Villeneuve-sur-Aisne), à Corbeny et dans les environs, ou à distance partout en France.',
     category: 'Formation',
-    summary: 'Cours individuels sur devis, tarif convenu avant la séance.',
+    summary: 'À domicile ou à distance, sur devis. Tarif convenu avant la séance.',
     related: ['Assemblage', 'Reparation'],
     action: 'Demander un cours',
     price: 'Sur devis',

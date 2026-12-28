@@ -89,12 +89,14 @@ export const LegalNotice = () => {
             <p>
               Mon Coin PC n’utilise aucun outil publicitaire et ne dépose aucun cookie de mesure
               d’audience. Un outil interne comptabilise uniquement, sous forme agrégée, les clics
-              vers le téléphone, l’e-mail, les demandes de devis, les avis Google et les formulaires
-              envoyés. Aucun identifiant de visiteur, adresse IP, parcours individuel, contenu de
-              formulaire ou information sur l’appareil n’est enregistré dans ces statistiques. Les
-              compteurs journaliers sont conservés pendant 90 jours afin d’améliorer l’ergonomie du
-              site. Le service tiers chargé du formulaire peut toutefois traiter les données
-              techniques strictement nécessaires à son fonctionnement et à la prévention des abus.
+              vers le téléphone, l’e-mail, les devis et les avis Google ainsi que les formulaires
+              commencés et envoyés. Les totaux sont ventilés par page et, pour les devis, par
+              catégorie de prestation. Aucun identifiant de visiteur, adresse IP, parcours
+              individuel, texte saisi, coordonnée ou information sur l’appareil n’est enregistré
+              dans ces statistiques. Les compteurs journaliers sont conservés pendant 90 jours afin
+              d’améliorer l’ergonomie du site. Le service tiers chargé du formulaire peut toutefois
+              traiter les données techniques strictement nécessaires à son fonctionnement et à la
+              prévention des abus.
             </p>
           </div>
         </div>
