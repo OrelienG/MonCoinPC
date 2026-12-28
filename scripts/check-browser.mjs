@@ -88,6 +88,28 @@ async function check(browser, origin, width, height) {
     const label = width + 'px ' + path;
     assert.equal(response.status(), path === '/missing-test-page' ? 404 : 200, label);
     assert.equal(await page.locator('h1').count(), 1, label);
+    if (path === '/services') {
+      const shortcuts = await page
+        .locator('nav[aria-label="Accès rapide aux services"] a')
+        .evaluateAll((links) =>
+          links.map((link) => {
+            // Measure the last painted line, not the width of the flex item.
+            const icon = link.querySelector('svg');
+            const text = document.createRange();
+            text.setStart(link, 0);
+            text.setEndBefore(icon);
+            const line = Array.from(text.getClientRects()).at(-1);
+            const arrow = icon.getBoundingClientRect();
+            return (
+              line &&
+              Math.abs(arrow.left - line.right) <= 8 &&
+              Math.abs(arrow.top + arrow.height / 2 - line.top - line.height / 2) <= 4
+            );
+          }),
+        );
+      assert.equal(shortcuts.length, 4);
+      assert.ok(shortcuts.every(Boolean), label + ' detached shortcut chevron');
+    }
     if (path === '/') {
       if (width > 760) {
         const cards = await page.locator('.choices a').evaluateAll((links) =>

@@ -88,20 +88,28 @@ export const Services = () => (
         aria-label="Accès rapide aux services"
         className="mb-6 grid grid-cols-2 gap-x-2 gap-y-1 border-y border-dark/10 py-1 md:flex md:justify-center md:gap-x-4 lg:mb-8 lg:gap-x-7"
       >
-        {serviceGroups.map((group) => (
-          <Link
-            key={group.id}
-            to={`#services-${group.id}`}
-            className="inline-flex min-h-11 items-center justify-center gap-1 rounded-md py-2 text-center text-balance font-semibold text-dark transition-colors hover:bg-primary-soft"
-          >
-            {group.shortcut}
-            <ChevronDownIcon
-              className="size-4 shrink-0 text-primary"
-              strokeWidth={2.5}
-              aria-hidden="true"
-            />
-          </Link>
-        ))}
+        {serviceGroups.map((group) => {
+          const lastWord = group.shortcut.lastIndexOf(' ') + 1;
+          return (
+            <Link
+              key={group.id}
+              to={`#services-${group.id}`}
+              className="flex min-h-11 items-center justify-center rounded-md py-2 text-center text-balance font-semibold text-dark transition-colors hover:bg-primary-soft"
+            >
+              <span>
+                {group.shortcut.slice(0, lastWord)}
+                <span className="inline-block max-w-full">
+                  {group.shortcut.slice(lastWord)}
+                  <ChevronDownIcon
+                    className="ml-1 inline-block size-4 align-middle text-primary"
+                    strokeWidth={2.5}
+                    aria-hidden="true"
+                  />
+                </span>
+              </span>
+            </Link>
+          );
+        })}
       </nav>
       <div className="space-y-10 sm:space-y-12">
         {serviceGroups.map((group) => (
