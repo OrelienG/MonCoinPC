@@ -103,7 +103,7 @@ export const Header = () => {
                   to={path}
                   className={`
                   relative after:absolute after:-inset-y-1 after:inset-x-0 inline-flex items-center justify-center py-2 px-4
-                  text-sm font-medium
+                  text-base font-medium
                   transition-all duration-200
                   rounded-full
                   ${
@@ -125,13 +125,14 @@ export const Header = () => {
           ref={menuButton}
           type="button"
           aria-controls={menuOpen ? 'mobile-navigation' : undefined}
-          className="flex h-11 w-11 items-center justify-center rounded-full transition active:bg-white/10 md:hidden"
+          className="flex h-11 items-center gap-1 font-semibold justify-center rounded-full transition active:bg-white/10 md:hidden"
           onClick={() => {
             setMenuOpen((current) => !current);
           }}
           aria-label={menuOpen ? 'Fermer le menu' : 'Ouvrir le menu'}
           aria-expanded={menuOpen}
         >
+          <span>Menu</span>
           <svg
             aria-hidden="true"
             className="w-6 h-6"
@@ -165,7 +166,7 @@ export const Header = () => {
                 to={path}
                 className={`
                   flex items-center py-3 px-4
-                  text-sm font-medium
+                  text-base font-medium
                   transition-all duration-200
                   rounded-full
                   ${

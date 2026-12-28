@@ -93,22 +93,24 @@ async function check(browser, origin, width, height) {
         .locator('nav[aria-label="Accès rapide aux services"] a')
         .evaluateAll((links) =>
           links.map((link) => {
-            // Measure the last painted line, not the width of the flex item.
-            const icon = link.querySelector('svg');
-            const text = document.createRange();
-            text.setStart(link, 0);
-            text.setEndBefore(icon);
-            const line = Array.from(text.getClientRects()).at(-1);
-            const arrow = icon.getBoundingClientRect();
+            const row = link.getBoundingClientRect();
+            const nav = link.parentElement.getBoundingClientRect();
+            const text = link.querySelector('span').getBoundingClientRect();
+            const arrow = link.querySelector('svg').getBoundingClientRect();
+            const aligned =
+              globalThis.innerWidth < 640
+                ? row.width === nav.width && row.right - arrow.right <= 8
+                : arrow.left - text.right <= 8;
             return (
-              line &&
-              Math.abs(arrow.left - line.right) <= 8 &&
-              Math.abs(arrow.top + arrow.height / 2 - line.top - line.height / 2) <= 4
+              aligned &&
+              row.height >= 44 &&
+              arrow.left >= text.right &&
+              Math.abs(arrow.top + arrow.height / 2 - text.top - text.height / 2) <= 4
             );
           }),
         );
       assert.equal(shortcuts.length, 4);
-      assert.ok(shortcuts.every(Boolean), label + ' detached shortcut chevron');
+      assert.ok(shortcuts.every(Boolean), label + ' misaligned service shortcut');
     }
     if (path === '/') {
       if (width > 760) {
@@ -192,6 +194,21 @@ async function check(browser, origin, width, height) {
     await click('button[aria-label="Ouvrir le menu"]');
     await page.keyboard.press('Escape');
     await page.locator('#mobile-navigation').waitFor({ state: 'hidden' });
+  }
+  await page.goto(origin + '/services');
+  const targets = await page
+    .locator('nav[aria-label="Accès rapide aux services"] a')
+    .evaluateAll((links) => links.map((link) => link.hash));
+  assert.equal(new Set(targets).size, 4);
+  for (const hash of targets) {
+    await click('a[href$="' + hash + '"]');
+    await page.waitForFunction(
+      (target) =>
+        globalThis.location.hash === target &&
+        document.activeElement === document.querySelector(target),
+      hash,
+      { timeout: 3000 },
+    );
   }
   await page.goto(origin + '/services');
   const services = await page
