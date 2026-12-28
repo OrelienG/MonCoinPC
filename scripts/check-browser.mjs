@@ -85,6 +85,17 @@ async function check(browser, origin, width, height) {
     assert.equal(response.status(), path === '/missing-test-page' ? 404 : 200, label);
     assert.equal(await page.locator('h1').count(), 1, label);
     if (path === '/') {
+      if (width > 760) {
+        const cards = await page.locator('.choices a').evaluateAll((links) =>
+          links.map((link) => {
+            const price = link.querySelector('div').getBoundingClientRect();
+            const description = link.querySelector('p').getBoundingClientRect();
+            return price.width >= link.clientWidth * 0.7 && price.top >= description.bottom - 1;
+          }),
+        );
+        assert.equal(cards.length, 3);
+        assert.ok(cards.every(Boolean), label + ' compressed home cards');
+      }
       assert.equal(
         await page.locator('.actions a[href="/services"]').innerText(),
         'Voir les tarifs',

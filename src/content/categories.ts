@@ -53,6 +53,7 @@ export const categories = {
   },
   Maintenance: {
     label: 'Maintenance et nettoyage',
+    shortLabel: 'Entretien du PC',
     example: 'Ex. : mon ordinateur chauffe et le ventilateur est devenu bruyant.',
   },
   Installation: {
@@ -67,12 +68,12 @@ export const categories = {
   },
   Peripheriques: {
     label: 'Imprimantes et accessoires',
-    shortLabel: 'Imprimante et accessoires',
+    shortLabel: 'Imprimante, accessoires',
     example: 'Ex. : je voudrais connecter mon imprimante au Wi-Fi et à mon ordinateur.',
   },
   Donnees: {
     label: 'Récupération et sauvegarde de données',
-    shortLabel: 'Récupération et sauvegarde',
+    shortLabel: 'Données et sauvegarde',
     example: 'Ex. : mon disque externe ne s’affiche plus. Je voudrais récupérer mes photos.',
     detail:
       'Précisez le support concerné et les fichiers à retrouver ou à transférer. N’envoyez pas vos fichiers personnels.',

@@ -1,7 +1,12 @@
 import { categories, getCategory, type Category } from '../content/categories';
 import { useEffect, useRef, useState, ChangeEvent, FormEvent } from 'react';
 import { useForm } from '@formspree/react';
-import { CheckCircleIcon, EnvelopeIcon, PhoneIcon } from '@heroicons/react/24/outline';
+import {
+  CheckCircleIcon,
+  ChevronDownIcon,
+  EnvelopeIcon,
+  PhoneIcon,
+} from '@heroicons/react/24/outline';
 import { Link, useSearchParams } from 'react-router-dom';
 import { trackConversion } from '../lib/conversions';
 import { PricingTerms } from '../components/PricingTerms';
@@ -182,24 +187,31 @@ export const Contact = () => {
                   onSubmit={handleFormSubmit}
                   className="mt-4 space-y-5"
                 >
-                  <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,14.5rem),1fr))] gap-5">
+                  <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,15rem),1fr))] gap-5">
                     <div className="min-w-0">
                       <label htmlFor="category" className="block text-sm font-medium text-dark">
                         Votre besoin
                       </label>
-                      <select
-                        id="category"
-                        name="category"
-                        value={formData.category}
-                        onChange={handleChange}
-                        className="mt-2 min-h-12 w-full rounded-xl border border-subtle bg-surface px-2 py-3 transition focus:border-dark focus:outline-2 focus:outline-offset-2 focus:outline-dark"
-                      >
-                        {Object.entries(categories).map(([value, category]) => (
-                          <option key={value} value={value}>
-                            {'shortLabel' in category ? category.shortLabel : category.label}
-                          </option>
-                        ))}
-                      </select>
+                      <div className="relative mt-2">
+                        <select
+                          id="category"
+                          name="category"
+                          value={formData.category}
+                          onChange={handleChange}
+                          className="block min-h-12 w-full appearance-none rounded-xl border border-subtle bg-surface py-3 pl-4 pr-10 transition focus:border-dark focus:outline-2 focus:outline-offset-2 focus:outline-dark forced-colors:appearance-auto"
+                        >
+                          {Object.entries(categories).map(([value, category]) => (
+                            <option key={value} value={value}>
+                              {'shortLabel' in category ? category.shortLabel : category.label}
+                            </option>
+                          ))}
+                        </select>
+                        <ChevronDownIcon
+                          aria-hidden="true"
+                          strokeWidth={2}
+                          className="pointer-events-none absolute right-3.5 top-1/2 size-4 -translate-y-1/2 text-dark forced-colors:hidden"
+                        />
+                      </div>
                     </div>
                     <div>
                       <label htmlFor="name" className="block text-sm font-medium text-dark">
