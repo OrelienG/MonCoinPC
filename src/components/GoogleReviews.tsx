@@ -82,7 +82,7 @@ export const GoogleReviews = ({ reviewsData }: { reviewsData: ReviewsResponse | 
             )}
             <span className="grid min-w-0 gap-1 text-left">
               {typeof rating === 'number' && <StarRating rating={rating} />}
-              <span className="block text-sm leading-snug text-subtle">
+              <span className="block text-base leading-snug text-subtle">
                 {typeof reviewCount === 'number'
                   ? `${reviewCount} avis sur Google`
                   : 'Consulter les avis Google'}
@@ -118,7 +118,7 @@ export const GoogleReviews = ({ reviewsData }: { reviewsData: ReviewsResponse | 
                         {validRating(currentReview?.rating) && (
                           <StarRating rating={currentReview.rating} />
                         )}
-                        <span className="text-sm text-subtle">
+                        <span className="text-base text-subtle">
                           {currentVisitDate
                             ? `Visité en ${currentVisitDate}`
                             : currentReview?.relativePublishTimeDescription}
@@ -145,7 +145,7 @@ export const GoogleReviews = ({ reviewsData }: { reviewsData: ReviewsResponse | 
                   href={currentReview?.googleMapsUri ?? reviewsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-dark underline decoration-dark/25 hover:decoration-primary"
+                  className="inline-flex min-h-11 items-center gap-1.5 text-base font-semibold text-dark underline decoration-dark/25 hover:decoration-primary"
                 >
                   Voir cet avis sur Google
                   <ArrowTopRightOnSquareIcon className="h-4 w-4" aria-hidden="true" />
@@ -160,7 +160,7 @@ export const GoogleReviews = ({ reviewsData }: { reviewsData: ReviewsResponse | 
                     >
                       <ChevronLeftIcon className="h-5 w-5" aria-hidden />
                     </button>
-                    <span aria-hidden="true" className="min-w-10 text-center text-sm text-subtle">
+                    <span aria-hidden="true" className="min-w-10 text-center text-base text-subtle">
                       {activeReview + 1} / {reviews.length}
                     </span>
                     <button
@@ -204,7 +204,7 @@ export const GoogleReviews = ({ reviewsData }: { reviewsData: ReviewsResponse | 
           <div className="mt-8 flex flex-col items-center justify-between gap-5 rounded-2xl border border-dark/8 bg-light px-6 py-6 text-center md:flex-row md:px-8 md:text-left">
             <div>
               <p className="font-semibold text-dark">Les retours de mes clients</p>
-              <p className="mt-1 text-sm text-subtle">
+              <p className="mt-1 text-base text-subtle">
                 Retrouvez les avis directement sur la fiche Google de Mon Coin PC.
               </p>
             </div>
@@ -221,7 +221,7 @@ export const GoogleReviews = ({ reviewsData }: { reviewsData: ReviewsResponse | 
           </div>
         )}
 
-        <p className="mt-4 text-center text-xs text-subtle">
+        <p className="mt-4 text-center text-sm text-subtle">
           {isDevelopmentPreview
             ? 'Le contenu de démonstration sera remplacé par les avis renvoyés par Google après la mise en ligne.'
             : 'Avis affichés par pertinence selon Google. Les avis ne sont pas vérifiés par Google.'}

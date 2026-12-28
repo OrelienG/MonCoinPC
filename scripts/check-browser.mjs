@@ -88,6 +88,30 @@ async function check(browser, origin, width, height) {
     const label = width + 'px ' + path;
     assert.equal(response.status(), path === '/missing-test-page' ? 404 : 200, label);
     assert.equal(await page.locator('h1').count(), 1, label);
+    if (path === '/services') {
+      const shortcuts = await page
+        .locator('nav[aria-label="Accès rapide aux services"] a')
+        .evaluateAll((links) =>
+          links.map((link) => {
+            const row = link.getBoundingClientRect();
+            const nav = link.parentElement.getBoundingClientRect();
+            const text = link.querySelector('span').getBoundingClientRect();
+            const arrow = link.querySelector('svg').getBoundingClientRect();
+            const aligned =
+              globalThis.innerWidth < 640
+                ? row.width === nav.width && row.right - arrow.right <= 8
+                : arrow.left - text.right <= 8;
+            return (
+              aligned &&
+              row.height >= 44 &&
+              arrow.left >= text.right &&
+              Math.abs(arrow.top + arrow.height / 2 - text.top - text.height / 2) <= 4
+            );
+          }),
+        );
+      assert.equal(shortcuts.length, 4);
+      assert.ok(shortcuts.every(Boolean), label + ' misaligned service shortcut');
+    }
     if (path === '/') {
       if (width > 760) {
         const cards = await page.locator('.choices a').evaluateAll((links) =>
@@ -170,6 +194,21 @@ async function check(browser, origin, width, height) {
     await click('button[aria-label="Ouvrir le menu"]');
     await page.keyboard.press('Escape');
     await page.locator('#mobile-navigation').waitFor({ state: 'hidden' });
+  }
+  await page.goto(origin + '/services');
+  const targets = await page
+    .locator('nav[aria-label="Accès rapide aux services"] a')
+    .evaluateAll((links) => links.map((link) => link.hash));
+  assert.equal(new Set(targets).size, 4);
+  for (const hash of targets) {
+    await click('a[href$="' + hash + '"]');
+    await page.waitForFunction(
+      (target) =>
+        globalThis.location.hash === target &&
+        document.activeElement === document.querySelector(target),
+      hash,
+      { timeout: 3000 },
+    );
   }
   await page.goto(origin + '/services');
   const services = await page

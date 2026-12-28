@@ -196,7 +196,7 @@
   font-size: clamp(20px, min(1.5rem, 6.5vw), 28px);
 }
 .site-header > div > button {
-  width: 44px;
+  font-size: min(1rem, 18px);
   height: 44px;
   flex: none;
 }
@@ -228,7 +228,7 @@
   line-height: 1.2;
   min-height: 48px;
   gap: 4px;
-  font-size: min(0.875rem, 5.5vw, 22px);
+  font-size: min(1rem, 5.5vw, 22px);
 }
 .mobile-contact svg {
   width: 20px;

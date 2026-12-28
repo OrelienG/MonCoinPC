@@ -6,7 +6,7 @@ import { PricingTerms } from '../components/PricingTerms';
 import { ServiceArea } from '../components/ServiceArea';
 import {
   WrenchScrewdriverIcon,
-  ChevronDownIcon,
+  ArrowDownIcon,
   ComputerDesktopIcon,
   ArrowTrendingUpIcon,
   SparklesIcon,
@@ -77,7 +77,7 @@ export const Services = () => (
         <p className="mt-2 text-balance text-base leading-relaxed text-subtle">
           Diagnostic offert si vous me confiez la réparation.{' '}
           <Link
-            className="inline-block py-1 font-medium text-dark underline underline-offset-4 hover:decoration-primary"
+            className="inline-flex min-h-11 items-center font-medium text-dark underline underline-offset-4 hover:decoration-primary"
             to="#pricing-title"
           >
             Voir les conditions
@@ -86,17 +86,17 @@ export const Services = () => (
       </div>
       <nav
         aria-label="Accès rapide aux services"
-        className="mb-6 grid grid-cols-2 gap-x-2 gap-y-1 border-y border-dark/10 py-1 md:flex md:justify-center md:gap-x-4 lg:mb-8 lg:gap-x-7"
+        className="mb-6 grid border-y border-dark/10 sm:grid-cols-2 sm:gap-x-4 sm:py-1 lg:mb-8 lg:flex lg:flex-wrap lg:justify-center lg:gap-x-7"
       >
         {serviceGroups.map((group) => (
           <Link
             key={group.id}
             to={`#services-${group.id}`}
-            className="inline-flex min-h-11 items-center justify-center gap-1 rounded-md py-2 text-center text-balance font-semibold text-dark transition-colors hover:bg-primary-soft"
+            className="flex min-h-12 items-center justify-between gap-2 border-b border-dark/10 px-1 py-2 font-semibold text-dark transition-colors last:border-b-0 hover:bg-primary-soft sm:min-h-11 sm:justify-center sm:border-0 sm:px-0"
           >
-            {group.shortcut}
-            <ChevronDownIcon
-              className="size-4 shrink-0 text-primary"
+            <span>{group.shortcut}</span>
+            <ArrowDownIcon
+              className="size-5 shrink-0 text-primary sm:size-4"
               strokeWidth={2.5}
               aria-hidden="true"
             />
