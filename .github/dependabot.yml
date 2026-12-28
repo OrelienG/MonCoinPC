@@ -8,6 +8,13 @@ updates:
       compatible:
         update-types: [minor, patch]
     open-pull-requests-limit: 3
+    ignore:
+      # Match the Node runtime in CI. Review major upgrades together.
+      - dependency-name: '@types/node'
+        update-types: ['version-update:semver-major']
+      # eslint-plugin-react 7 currently requires ESLint <= 9.
+      - dependency-name: eslint
+        update-types: ['version-update:semver-major']
   - package-ecosystem: github-actions
     directory: /
     schedule:

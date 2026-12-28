@@ -1,12 +1,14 @@
 # Mon Coin PC
 
+[![Validation du site](https://github.com/OrelienG/MonCoinPC/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/OrelienG/MonCoinPC/actions/workflows/ci.yml)
+
 Site de [Mon Coin PC](https://moncoinpc.fr/) pour consulter les prestations, les tarifs
 et demander un devis. React 19, TypeScript, Vite et Tailwind CSS génèrent onze pages
 prérendues et une page 404. OVH héberge les fichiers statiques et deux API PHP.
 
 ## Démarrer en local
 
-Installer Node.js 22 ou plus et npm, puis lancer depuis la racine du dépôt ce qui suit.
+Installer Node.js 22.12 ou plus et npm, puis lancer ces commandes depuis la racine du dépôt.
 
 ```sh
 npm ci
@@ -34,8 +36,15 @@ Pour les tests complets, installer PHP CLI 8.3 ou ultérieur et Chrome.
 Les variables facultatives `PHP_BIN` et `CHROME_BIN` acceptent un chemin absolu
 vers les exécutables, par exemple pour utiliser Brave.
 
-**Publication manuelle** — lancer `npm run validate`, puis transférer le contenu de
-`dist/` par FTP selon le [guide OVH](docs/OVH.md). Préserver les fichiers privés du serveur.
+**Publication manuelle** — télécharger l’archive `dist` de la dernière exécution réussie
+sur `main`, disponible sept jours dans GitHub Actions. Extraire le ZIP puis transférer
+son contenu par FTP selon le [guide OVH](docs/OVH.md). Préserver les fichiers privés du serveur.
+Pour reconstruire localement, lancer `npm run validate`.
+
+`npm run test:assets` contrôle les fichiers livrables et le poids cumulé après gzip
+(130 Kio de JavaScript et 11 Kio de CSS). Les tests navigateur incluent axe sur les
+onze pages et la 404 à 390 et 1440 px. Un contrôle manuel reste utile pour le clavier,
+la lisibilité et la navigation au lecteur d’écran.
 
 [GitHub Actions](.github/workflows/ci.yml) contrôle les pull requests, les push sur
 `main` et les exécutions manuelles. Le workflow vérifie les dépendances, la syntaxe PHP

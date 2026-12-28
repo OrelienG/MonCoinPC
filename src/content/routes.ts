@@ -1,4 +1,4 @@
-import { servicePages } from './servicePages';
+import { servicePages } from './servicePages.ts';
 export const publicRoutes = [
   '/services',
   '/contact',
