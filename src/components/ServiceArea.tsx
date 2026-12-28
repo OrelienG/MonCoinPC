@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { serviceAreas } from '../content/business';
 
 export const ServiceArea = ({
   remote = true,
@@ -15,14 +16,25 @@ export const ServiceArea = ({
     {expanded ? (
       <>
         <p>
-          J’interviens par exemple à Corbeny, Pontavert, Berry-au-Bac, Cormicy et Guignicourt
-          (Villeneuve-sur-Aisne), ainsi qu’à Beaurieux, Craonne, Concevreux, Aguilcourt et Œuilly
-          (02160).
+          J’interviens notamment à Corbeny, Pontavert, Guignicourt et Cormicy. Vers Reims ou Laon,
+          le déplacement dépend de votre adresse et du temps de trajet.
         </p>
-        <p>
-          Vous êtes du côté de Reims, Laon, Soissons, Fismes, Rethel, Saint-Erme-Outre-et-Ramecourt
-          ou Sissonne ? Le déplacement dépend du trajet et du type d’intervention.
-        </p>
+        <details>
+          <summary className="w-fit min-h-11 cursor-pointer rounded-md py-2 font-medium text-dark underline underline-offset-4">
+            Voir des exemples de communes desservies
+          </summary>
+          {Object.entries(serviceAreas).map(([department, towns]) => (
+            <p className="mt-2" key={department}>
+              <strong className="text-dark">{department}</strong> —{' '}
+              {towns
+                .map((town) =>
+                  town === 'Villeneuve-sur-Aisne' ? 'Villeneuve-sur-Aisne (Guignicourt)' : town,
+                )
+                .join(', ')}
+              .
+            </p>
+          ))}
+        </details>
       </>
     ) : (
       <Link

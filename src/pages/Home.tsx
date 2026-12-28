@@ -144,11 +144,11 @@ export const Home = () => {
           <div>
             <ServiceArea expanded />
             <p className="mt-3">
-              Je travaille sur rendez-vous, sans boutique physique. Pour une réparation, nous
-              pouvons convenir du dépôt et du retrait de votre matériel.
+              Pour déposer ou récupérer votre matériel à La Ville-aux-Bois-lès-Pontavert,
+              contactez-moi avant de venir. L’accueil se fait uniquement sur rendez-vous.
             </p>
             <p className="mt-3">
-              Vous habitez plus loin&nbsp;?{' '}
+              Vous habitez plus loin ou votre commune n’est pas citée&nbsp;?{' '}
               <a className="underline" data-conversion="phone_click" href="tel:+33666397517">
                 Appelez-moi au 06 66 39 75 17
               </a>{' '}
