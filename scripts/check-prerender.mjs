@@ -67,6 +67,8 @@ assert.equal((sitemap.match(/<loc>/g) ?? []).length, routes.length);
 for (const route of routes) {
   const html = await readFile(`dist/${route ? `${route}/` : ''}index.html`, 'utf8');
   assert.equal((html.match(/<h1\b/g) ?? []).length, 1, `H1: ${route}`);
+  assert.match(html, /<\/main>\s*<div data-nosnippet="">\s*<footer\b/, route);
+  assert.ok(!html.match(/<main\b[^>]*data-nosnippet/), route);
   assert.equal((html.match(/rel="canonical"/g) ?? []).length, 1);
   assert.ok(html.includes(`href="https://moncoinpc.fr/${route}"`));
   assert.ok(!html.includes('name="robots" content="noindex"'));

@@ -133,12 +133,22 @@ export const Home = () => {
               Me contacter <ArrowRightIcon />
             </Link>
             <div>
-              <Link
-                className="mt-3 inline-flex min-h-11 items-center underline decoration-brand underline-offset-4"
-                to="/installation-cameras"
-              >
-                Installer des caméras de surveillance
-              </Link>
+              <nav aria-label="Interventions à domicile" className="mt-3 flex flex-col items-start">
+                {[
+                  ['/depannage-informatique', 'Dépannage informatique à domicile'],
+                  ['/cours-informatique', 'Cours individuels sur votre ordinateur'],
+                  ['/montage-pc#montage-accompagne', 'Monter votre PC ensemble'],
+                  ['/installation-cameras', 'Installer des caméras de surveillance'],
+                ].map(([to, label]) => (
+                  <Link
+                    key={to}
+                    className="inline-flex min-h-11 items-center underline decoration-brand underline-offset-4"
+                    to={to}
+                  >
+                    {label}
+                  </Link>
+                ))}
+              </nav>
             </div>
           </div>
           <div>

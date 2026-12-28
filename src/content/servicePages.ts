@@ -29,11 +29,11 @@ export const servicePages: ServicePageContent[] = [
     path: '/depannage-informatique',
     navLabel: 'Dépannage informatique',
     title: 'Dépannage informatique et réparation de PC',
-    metaTitle: 'Réparation PC à domicile près de Corbeny | Mon Coin PC',
+    metaTitle: 'Réparation PC à domicile autour de Corbeny et Guignicourt | Mon Coin PC',
     metaDescription:
-      'PC fixe ou portable en panne ? Dépannage à domicile près de Corbeny et de Guignicourt ou sur dépôt. Je vous explique le diagnostic et le prix avant réparation.',
+      'Dépannage informatique à domicile à Guignicourt (Villeneuve-sur-Aisne) et autour de Corbeny. Diagnostic offert si vous me confiez la réparation.',
     intro:
-      'Votre PC fixe ou portable ne démarre plus ou affiche un écran noir ? Je me déplace sur rendez-vous, notamment à Corbeny, à Pontavert et à Guignicourt (Villeneuve-sur-Aisne). Vous pouvez aussi me confier votre PC en dépôt sur rendez-vous.',
+      'Votre PC fixe ou portable ne démarre plus ? Je me déplace à domicile sur rendez-vous, notamment à Corbeny, Pontavert et Guignicourt (Villeneuve-sur-Aisne). Vous pouvez aussi déposer votre PC à La Ville-aux-Bois-lès-Pontavert après avoir convenu d’un créneau.',
     category: 'Reparation',
     summary:
       'Réparation à partir de 30 €, hors pièces et licences. Si vous me confiez la réparation, le diagnostic est offert.',
@@ -98,9 +98,9 @@ export const servicePages: ServicePageContent[] = [
           'Non. Les prix couvrent la prestation ; les pièces et licences éventuellement nécessaires sont ajoutées au devis et annoncées avant votre accord.',
       },
       {
-        question: 'Puis-je faire réparer mon ordinateur à distance ?',
+        question: 'Dépannage à domicile, dépôt ou assistance à distance ?',
         answer:
-          'Cela dépend du problème. Une assistance à distance est possible pour les difficultés logicielles compatibles, avec une connexion Internet fonctionnelle. Une panne matérielle nécessite généralement un examen sur place ou un dépôt sur rendez-vous.',
+          'Si le problème concerne votre imprimante ou votre connexion à la maison, un essai sur place est souvent utile. Pour un PC qui ne démarre plus, nous pouvons organiser un dépôt. Si Internet fonctionne et que seul un logiciel pose problème, je vérifie avec vous si une aide à distance suffit.',
       },
     ],
   },
@@ -112,7 +112,7 @@ export const servicePages: ServicePageContent[] = [
     metaDescription:
       'Apprenez à utiliser votre ordinateur à votre rythme. Cours individuels chez vous près de Guignicourt et de Corbeny ou à distance partout en France.',
     intro:
-      'Retrouver vos photos, envoyer une pièce jointe ou connecter une imprimante ? Vous pratiquez sur votre ordinateur, à votre rythme. Je vous guide chez vous autour de Guignicourt et de Corbeny ou à distance partout en France.',
+      'Vous voulez retrouver vos photos, envoyer une pièce jointe ou connecter une imprimante ? Je vous guide sur votre ordinateur, chez vous à Guignicourt (Villeneuve-sur-Aisne), à Corbeny et dans les environs, ou à distance partout en France.',
     category: 'Formation',
     summary: 'Cours individuels sur devis, tarif convenu avant la séance.',
     related: ['Assemblage', 'Reparation'],
@@ -123,8 +123,8 @@ export const servicePages: ServicePageContent[] = [
     remote: true,
     sections: [
       {
-        title: 'Une formation adaptée à vos usages',
-        text: 'On part de ce que vous voulez réussir à faire, sans programme imposé ni jargon inutile. Vous pratiquez et posez vos questions ; je vous guide pour comprendre les gestes plutôt que les faire à votre place.',
+        title: 'Comment se passe un premier cours ?',
+        text: 'Prenons un exemple. Vous voulez envoyer une photo par e-mail. Ensemble, on retrouve la photo, on la joint au message et on vérifie l’envoi. Puis vous recommencez avec une autre photo, à votre rythme. Voici d’autres sujets possibles.',
         bullets: [
           'Prendre en main son ordinateur et retrouver ses réglages utiles.',
           'Organiser ses fichiers et ses photos, transférer des documents ou préparer une sauvegarde.',
@@ -177,9 +177,9 @@ export const servicePages: ServicePageContent[] = [
     title: 'Montage de PC sur mesure ou accompagné',
     metaTitle: 'Montage PC sur mesure ou accompagné dans l’Aisne | Mon Coin PC',
     metaDescription:
-      'PC gamer ou de bureau près de Corbeny ? Je monte votre PC dès 90 € hors pièces et licences, ou je vous apprends à le monter chez vous sur devis.',
+      'Montage de PC gamer ou de bureau près de Guignicourt et de Corbeny dès 90 € hors pièces et licences. Montage accompagné à domicile sur devis.',
     intro:
-      'Vous voulez faire monter un PC gamer, équiper votre bureau ou apprendre à assembler votre ordinateur ? Je monte votre PC pour vous ou je vous accompagne chez vous, du choix des composants au premier démarrage.',
+      'Vous cherchez un PC pour jouer ou travailler ? Je choisis les composants avec vous et je monte votre PC. Si vous préférez apprendre à l’assembler, je vous guide chez vous, notamment à Guignicourt, Berry-au-Bac et Cormicy.',
     category: 'Assemblage',
     summary: 'Assemblage à partir de 90 €, hors pièces et licences.',
     related: ['Ordinateurs', 'Maintenance'],
