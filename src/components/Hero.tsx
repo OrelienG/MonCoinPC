@@ -48,14 +48,15 @@ export const Hero = ({ reviewsData }: { reviewsData: ReviewsResponse | null }) =
           Votre PC, réparé. <span>Votre besoin, compris.</span>
         </h1>
         <p>
-          Dépannage, montage et vente de PC sur commande. Cours et assistance chez vous ou à
+          <strong className="font-semibold text-dark">Réparation de PC dès 30&nbsp;€</strong>, hors
+          pièces et licences. Montage et vente sur commande. Cours et assistance chez vous ou à
           distance.
         </p>
         <div className="actions">
           <Link className="cta" data-conversion="quote_click" to="/contact#devis">
             Demander un devis <ArrowRightIcon />
           </Link>
-          <Link to="/#choix">Voir les tarifs</Link>
+          <Link to="/services">Voir les tarifs</Link>
         </div>
         {rating !== undefined && reviewCount !== undefined ? (
           <Link className="rating" to="/#avis">

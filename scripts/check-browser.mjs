@@ -84,6 +84,30 @@ async function check(browser, origin, width, height) {
     const label = width + 'px ' + path;
     assert.equal(response.status(), path === '/missing-test-page' ? 404 : 200, label);
     assert.equal(await page.locator('h1').count(), 1, label);
+    if (path === '/') {
+      assert.equal(
+        await page.locator('.actions a[href="/services"]').innerText(),
+        'Voir les tarifs',
+      );
+    }
+    if (path !== '/legal-notice' && path !== '/missing-test-page') {
+      const target =
+        {
+          '/': '.intro .cta',
+          '/services': 'main h1 + p',
+          '/contact': 'main a[href^="tel:"]',
+        }[path] ?? 'main header a[data-conversion="service_quote_click"]';
+      const visible = await page
+        .locator(target)
+        .first()
+        .evaluate((element) => {
+          const rect = element.getBoundingClientRect();
+          const bar = document.querySelector('.mobile-contact');
+          const bottom = bar?.getBoundingClientRect().top || globalThis.innerHeight;
+          return rect.height > 0 && rect.top >= 0 && rect.bottom <= bottom;
+        });
+      assert.ok(visible, label + ' initial viewport: ' + target);
+    }
     if (width === 390 || width === 1440) {
       if (path === '/') await page.locator('.rating[href="/#avis"]').waitFor();
       await checkAccessibility(page, label);
