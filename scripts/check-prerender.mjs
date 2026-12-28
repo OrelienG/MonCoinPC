@@ -80,6 +80,9 @@ for (const route of routes) {
   );
   assert.equal(schema.url, 'https://moncoinpc.fr');
   assert.equal(schema.foundingDate, '2025-04');
+  assert.equal(schema.openingHours, undefined, route);
+  assert.equal(schema.openingHoursSpecification, undefined, route);
+  if (!route || route === 'contact') assert.ok(html.includes('uniquement sur rendez-vous'), route);
   const logo = new URL(schema.logo);
   assert.equal(logo.origin, 'https://moncoinpc.fr');
   assert.ok((await readFile('dist' + logo.pathname)).length > 0);
@@ -133,6 +136,12 @@ for (const route of routes) {
 
   assert.ok(sitemap.includes('<loc>https://moncoinpc.fr/' + route + '</loc>'));
   assert.ok(schema.areaServed.some((place) => place.name === 'Corbeny'));
+  const towns = schema.areaServed.map((place) => place.name);
+  assert.equal(new Set(towns).size, 20, route);
+  if (!route) {
+    const area = html.match(/<section[^>]*id="secteur"[^>]*>[\s\S]*?<\/section>/)?.[0];
+    for (const town of towns) assert.ok(area?.includes(town), town);
+  }
   assert.ok(schema.sameAs.some((url) => url.includes('facebook.com/')));
   assert.ok(html.includes('href="tel:+33666397517"'));
   for (const [, category] of html.matchAll(/href="\/contact\?category=(\w+)#devis"/g))
@@ -202,6 +211,7 @@ for (const route of routes) {
     }
   }
   if (route === 'contact') {
+    assert.ok(html.includes('je vous rappelle'));
     for (const category of ['Formation', 'MontageAccompagne']) {
       assert.ok(html.includes(`value="${category}"`));
     }

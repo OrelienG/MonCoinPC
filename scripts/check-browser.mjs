@@ -108,6 +108,21 @@ async function check(browser, origin, width, height) {
   await click('#diagnostic summary');
   await click('.process a');
   assert.ok(await page.locator('#diagnostic').evaluate((el) => el.open));
+  await click('#secteur details summary');
+  const towns = page.locator('#secteur details');
+  assert.ok(
+    await towns.evaluate((element) => {
+      const summary = element.querySelector('summary');
+      return (
+        globalThis.getComputedStyle(summary).color ===
+        globalThis.getComputedStyle(document.querySelector('#secteur h2')).color
+      );
+    }),
+    'Service area label should use the same dark text as its heading',
+  );
+  assert.match(await towns.innerText(), /Villeneuve-sur-Aisne \(Guignicourt\)/);
+  assert.match(await towns.innerText(), /Reims/);
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   reviewsAvailable = false;
   await page.reload();
   await page.locator('.rating[href^="https://"]').waitFor();

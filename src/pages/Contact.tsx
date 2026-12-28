@@ -96,8 +96,8 @@ export const Contact = () => {
               Comment puis-je vous aider ?
             </h1>
             <p className="mt-5 max-w-lg text-lg leading-relaxed text-subtle">
-              Pas besoin de connaître les termes techniques. Dites-moi simplement ce qui se passe ou
-              ce que vous souhaitez faire.
+              Décrivez votre besoin en quelques mots. Pour une intervention ou un dépôt de matériel,
+              nous fixons ensemble un rendez-vous avant tout déplacement.
             </p>
 
             <div className="mt-5 grid gap-3">
@@ -110,9 +110,13 @@ export const Contact = () => {
                   <PhoneIcon className="h-6 w-6" aria-hidden="true" />
                 </span>
                 <span>
-                  <span className="block text-sm text-subtle">Appelez-moi directement</span>
+                  <span className="block text-sm text-subtle">Appelez-moi</span>
                   <span className="mt-1 block text-lg font-semibold group-hover:underline">
                     06 66 39 75 17
+                  </span>
+                  <span className="mt-1 block text-sm leading-relaxed text-subtle">
+                    En général, du lundi au samedi de 10 h à 20 h et le dimanche de 10 h à 18 h. Si
+                    je suis en intervention, je vous rappelle.
                   </span>
                 </span>
               </a>
@@ -341,10 +345,10 @@ export const Contact = () => {
             )}
           </div>
           <div className="max-w-lg rounded-2xl bg-primary-soft px-5 py-4 text-base leading-relaxed text-dark lg:col-start-1 lg:row-start-2">
-            <strong className="font-semibold text-dark">Prestations sur rendez-vous.</strong> Pour
-            les réparations, dépôt à La Ville-aux-Bois-lès-Pontavert ou intervention à domicile
-            selon le besoin. Les cours ont lieu chez vous ou à distance ; le montage accompagné se
-            déroule chez vous.
+            <strong className="font-semibold text-dark">Accueil uniquement sur rendez-vous.</strong>{' '}
+            Pour une réparation, vous pouvez déposer votre matériel à La
+            Ville-aux-Bois-lès-Pontavert ou demander une intervention à domicile. Les cours ont lieu
+            chez vous ou à distance. Le montage accompagné se déroule chez vous.
             <div className="mt-4 border-t border-dark/10 pt-4">
               <ServiceArea />
             </div>
@@ -352,9 +356,6 @@ export const Contact = () => {
               <h2 className="mb-2 text-lg font-semibold text-dark">Tarifs et diagnostic</h2>
               <PricingTerms />
             </div>
-            <p className="mt-3 border-t border-dark/10 pt-3 text-sm font-medium text-subtle">
-              Disponibilités : lundi–samedi 10h–20h · dimanche 10h–18h
-            </p>
           </div>
         </div>
       </section>

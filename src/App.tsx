@@ -42,7 +42,6 @@ export const App = () => {
       addressCountry: 'FR',
     },
     areaServed: localArea,
-    openingHours: ['Mo-Sa 10:00-20:00', 'Su 10:00-18:00'],
     priceRange: '€€',
     sameAs: [googleBusinessUrl, facebookUrl],
     contactPoint: {
