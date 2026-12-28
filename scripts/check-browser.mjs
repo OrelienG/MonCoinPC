@@ -53,6 +53,7 @@ async function check(browser, origin, width, height) {
   page.on('pageerror', (error) => errors.push(error.message));
   let reviewsAvailable = true;
   let submissions = 0;
+  const conversions = [];
   // Only serve the local build. Never call Google, analytics or a real recipient.
   await page.context().route('**/*', (route) => {
     const request = route.request();
@@ -74,7 +75,10 @@ async function check(browser, origin, width, height) {
       return reviewsAvailable
         ? route.fulfill({ json: fixture })
         : route.fulfill({ status: 503, json: {} });
-    if (url.pathname === '/api/conversions.php') return route.fulfill({ status: 204 });
+    if (url.pathname === '/api/conversions.php') {
+      conversions.push(request.postDataJSON());
+      return route.fulfill({ status: 204 });
+    }
     return request.method() === 'GET' ? route.continue() : route.abort();
   });
   const click = (selector) =>
@@ -199,6 +203,11 @@ async function check(browser, origin, width, height) {
   }
   await page.goto(origin + '/contact?category=Assemblage#devis');
   await page.waitForFunction(() => document.querySelector('#category')?.value === 'Assemblage');
+  assert.deepEqual(
+    conversions.filter((item) => item.event === 'form_success'),
+    [],
+  );
+  const firstFormEvent = conversions.length;
   await page.fill('#name', 'Test local');
   await page.fill('#message', 'Demande simulée pour le montage de mon PC.');
   const [notice] = await Promise.all([
@@ -213,8 +222,29 @@ async function check(browser, origin, width, height) {
   await page.locator('#email:focus').waitFor();
   assert.equal(submissions, 0);
   await page.fill('#email', 'test@example.invalid');
+  const accepted = page.waitForRequest(
+    (request) =>
+      request.url() === origin + '/api/conversions.php' &&
+      request.postDataJSON().event === 'form_success',
+  );
   await click('form button[type=submit]');
   await page.locator('#devis [role=status]').waitFor();
+  assert.deepEqual((await accepted).postDataJSON(), {
+    event: 'form_success',
+    page: '/contact',
+    category: 'Assemblage',
+  });
+  assert.deepEqual(
+    conversions.slice(firstFormEvent).filter((item) => item.event === 'form_start'),
+    [{ event: 'form_start', page: '/contact', category: 'Assemblage' }],
+  );
+  assert.deepEqual(
+    conversions
+      .filter((item) => item.event === 'service_quote_click' && item.page === '/services')
+      .map((item) => item.category)
+      .sort(),
+    [...services].sort(),
+  );
   assert.equal(submissions, 1);
   assert.deepEqual(errors, []);
   await page.close();

@@ -35,11 +35,11 @@ try {
     return response.text();
   }
   const read = async () => JSON.parse(await request(200, {}, '?key=local-test'));
-  const post = (event, status = 204, site = 'same-origin') =>
+  const post = (event, status = 204, site = 'same-origin', dimensions = {}) =>
     request(status, {
       method: 'POST',
       headers: { 'Sec-Fetch-Site': site },
-      body: JSON.stringify({ event }),
+      body: JSON.stringify({ event, ...dimensions }),
     });
   await request(404);
   await request(404, {}, '?key=incorrect');
@@ -53,6 +53,7 @@ try {
       version: 1,
       totals: { phone_click: 2 },
       days: { '2000-01-01': { phone_click: 2 } },
+      byPage: { '2000-01-01': { '/': { phone_click: 2 } } },
     }),
   );
   const events = [
@@ -60,12 +61,13 @@ try {
     'email_click',
     'quote_click',
     'service_quote_click',
+    'form_start',
     'form_success',
     'google_reviews_click',
   ];
   const start = new Date().toISOString().slice(0, 10);
   for (const event of events) await post(event);
-  await post('form_success');
+  await post('form_success', 204, 'same-origin', { page: '/contact', category: 'Formation' });
   const data = await read();
   const end = new Date().toISOString().slice(0, 10);
   assert.deepEqual(data, JSON.parse(await readFile(stats, 'utf8')));
@@ -78,9 +80,18 @@ try {
       Object.values(data.days).reduce((sum, day) => sum + (day[event] ?? 0), 0),
       expected[event],
     );
-  console.log(
-    'Conversions PHP vérifiées en local : accès, validation, 6 événements, cumuls et rétention.',
-  );
+  assert.deepEqual(Object.values(data.byPage), [{ '/contact': { form_success: 1 } }]);
+  assert.deepEqual(Object.values(data.byCategory), [{ Formation: { form_success: 1 } }]);
+  await post('form_start', 204, 'same-origin', {
+    page: '/contact?test=private',
+    category: 'private',
+    name: 'private',
+  });
+  const filtered = await read();
+  assert.deepEqual(filtered.byPage, data.byPage);
+  assert.deepEqual(filtered.byCategory, data.byCategory);
+  assert.ok(!JSON.stringify(filtered).includes('private'));
+  console.log('Conversions PHP vérifiées : compatibilité, filtrage, 7 événements et rétention.');
 } finally {
   if (server?.pid && server.exitCode === null && server.signalCode === null) {
     const closed = once(server, 'close');

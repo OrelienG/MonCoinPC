@@ -10,8 +10,20 @@ $allowedEvents = [
     'email_click',
     'quote_click',
     'service_quote_click',
+    'form_start',
     'form_success',
     'google_reviews_click',
+];
+
+$allowedPages = [
+    '/', '/services', '/contact', '/legal-notice', '/depannage-informatique',
+    '/cours-informatique', '/montage-pc', '/vente-ordinateurs', '/installation-cameras',
+    '/recuperation-donnees', '/entretien-optimisation',
+];
+$allowedCategories = [
+    'Autre', 'Reparation', 'Assistance', 'Ordinateurs', 'Assemblage', 'MontageAccompagne',
+    'Formation', 'Upgrade', 'Maintenance', 'Installation', 'Composants', 'Peripheriques',
+    'Donnees', 'Consoles', 'Mobiles', 'Electronique', 'Cameras',
 ];
 
 $publicDirectory = dirname(__DIR__);
@@ -79,12 +91,27 @@ $day = gmdate('Y-m-d');
 $stats['totals'][$event] = (int) ($stats['totals'][$event] ?? 0) + 1;
 $stats['days'][$day][$event] = (int) ($stats['days'][$day][$event] ?? 0) + 1;
 
+// Separate daily aggregates. Never persist URLs with parameters or free-form values.
+$page = $payload['page'] ?? null;
+if (in_array($page, $allowedPages, true)) {
+    $stats['byPage'][$day][$page][$event] = (int) ($stats['byPage'][$day][$page][$event] ?? 0) + 1;
+}
+$category = $payload['category'] ?? null;
+if (in_array($event, ['quote_click', 'service_quote_click', 'form_start', 'form_success'], true)
+    && in_array($category, $allowedCategories, true)) {
+    $stats['byCategory'][$day][$category][$event] = (int) ($stats['byCategory'][$day][$category][$event] ?? 0) + 1;
+}
+
 $minimumDay = gmdate('Y-m-d', time() - (90 * 86400));
-$stats['days'] = array_filter(
-    $stats['days'],
-    static fn(string $storedDay): bool => $storedDay >= $minimumDay,
-    ARRAY_FILTER_USE_KEY
-);
+foreach (['days', 'byPage', 'byCategory'] as $group) {
+    if (isset($stats[$group])) {
+        $stats[$group] = array_filter(
+            $stats[$group],
+            static fn(string $storedDay): bool => $storedDay >= $minimumDay,
+            ARRAY_FILTER_USE_KEY
+        );
+    }
+}
 
 $encoded = json_encode($stats, JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT);
 if (!is_string($encoded)) {
