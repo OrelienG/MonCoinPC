@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { chromium } from 'playwright-core';
+import axe from 'axe-core';
 import { preview } from 'vite';
 import { routes } from './expected-routes.mjs';
 
@@ -21,6 +22,23 @@ const fixture = {
   reviewCount: 13,
   reviews: Array.from({ length: 5 }, (_, i) => ({ rating: 5, text: { text: 'Test ' + i } })),
 };
+
+const violations = new Set();
+async function checkAccessibility(page, label) {
+  await page.addScriptTag({ content: axe.source });
+  const issues = await page.evaluate(async () => {
+    const result = await globalThis.axe.run({
+      runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'] },
+      resultTypes: ['violations'],
+    });
+    return result.violations.flatMap((rule) =>
+      rule.nodes.map((node) =>
+        [rule.id, node.target.join(' '), node.failureSummary, rule.helpUrl].join(' '),
+      ),
+    );
+  });
+  for (const issue of issues) violations.add(label + ' ' + issue);
+}
 
 async function check(browser, origin, width, height) {
   const mobile = width < 768;
@@ -66,6 +84,10 @@ async function check(browser, origin, width, height) {
     const label = width + 'px ' + path;
     assert.equal(response.status(), path === '/missing-test-page' ? 404 : 200, label);
     assert.equal(await page.locator('h1').count(), 1, label);
+    if (width === 390 || width === 1440) {
+      if (path === '/') await page.locator('.rating[href="/#avis"]').waitFor();
+      await checkAccessibility(page, label);
+    }
     assert.ok(
       await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
       label + ' overflow',
@@ -142,6 +164,8 @@ try {
   );
   try {
     for (const [width, height] of viewports) await check(browser, origin, width, height);
+    assert.equal(violations.size, 0, [...violations].join('\n'));
+    console.log('axe: mobile and desktop pages checked.');
   } finally {
     await browser.close();
   }

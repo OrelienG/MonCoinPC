@@ -43,6 +43,10 @@
   display: block;
   color: var(--color-brand);
 }
+/* One green channel step keeps large text above 3:1 on white. */
+.home h1 span {
+  color: #f56a2a;
+}
 .home :is(.pitch, .split) p {
   font-size: clamp(18px, 1.43vw, 21px);
   line-height: 1.55;

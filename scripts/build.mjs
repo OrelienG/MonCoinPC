@@ -6,10 +6,10 @@ import { pathToFileURL } from 'node:url';
 // Keep third-party code cacheable across content-only releases.
 await build({
   build: {
-    rollupOptions: {
+    rolldownOptions: {
       output: {
-        manualChunks(id) {
-          if (id.includes('/node_modules/')) return 'vendor';
+        codeSplitting: {
+          groups: [{ name: 'vendor', test: /[\\/]node_modules[\\/]/ }],
         },
       },
     },

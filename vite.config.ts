@@ -2,7 +2,7 @@ import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import { readFile, stat } from 'node:fs/promises';
 import { resolve, sep } from 'node:path';
-import { publicRoutes } from './src/content/routes';
+import { publicRoutes } from './src/content/routes.ts';
 
 export default defineConfig({
   plugins: [

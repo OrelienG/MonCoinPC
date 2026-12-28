@@ -5,8 +5,12 @@ redirige HTTP et `www` vers cette origine en conservant chemins et paramètres.
 Les variantes `index.html` et les barres finales des routes connues sont normalisées
 directement vers la même destination, avant les réécritures internes.
 
-1. Construire avec `npm run validate` et déployer **tout le contenu de `dist/`** à la
-   racine du site, y compris le fichier caché `.htaccess` et les sous-dossiers.
+1. Dans [GitHub Actions](https://github.com/OrelienG/MonCoinPC/actions/workflows/ci.yml),
+   choisir l’exécution réussie du commit souhaité sur `main`. Télécharger l’artefact
+   `dist` sous sept jours et extraire le ZIP. Vérifier la présence de `.htaccess`,
+   `index.html`, `assets/` et `api/` à la racine. Si l’archive a expiré, relancer le
+   workflow sur `main` ou construire localement avec `npm run validate`.
+   Transférer tous les fichiers extraits, y compris le fichier caché `.htaccess`.
 2. Le serveur doit exécuter PHP avec cURL, autoriser `mod_rewrite`,
    `Options -MultiViews`, `DirectorySlash` et `ErrorDocument` dans `.htaccess`.
    Les API livrées nécessitent PHP.
