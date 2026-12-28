@@ -86,7 +86,7 @@ export const App = () => {
               <>
                 <PageMeta
                   title="Services et tarifs informatiques dans l’Aisne | Mon Coin PC"
-                  description="Comparez les tarifs de dépannage, entretien et montage de PC. Vente sur commande, installation de caméras et cours sur devis dans l’Aisne."
+                  description="Près de Corbeny et de Guignicourt, réparation PC dès 30 €, nettoyage dès 50 € et assemblage dès 90 €. Pièces et licences en supplément. Cours sur devis."
                   canonical="https://moncoinpc.fr/services"
                 />
                 <Services />
@@ -134,8 +134,10 @@ export const App = () => {
           />
         </Routes>
       </main>
-      <Footer />
-      <MobileContactBar />
+      <div data-nosnippet="">
+        <Footer />
+        <MobileContactBar />
+      </div>
     </div>
   );
 };
