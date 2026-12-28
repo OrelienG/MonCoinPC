@@ -172,20 +172,7 @@ export const Contact = () => {
               </div>
             ) : (
               <>
-                <h2 className="text-2xl font-semibold text-dark">Décrivez votre besoin</h2>
-                <p className="mt-2 text-sm leading-relaxed text-subtle">
-                  Indiquez votre nom, un moyen de vous répondre et votre demande. Pour un
-                  déplacement, pensez à préciser votre commune.
-                </p>
-                {formData.category !== 'Autre' && (
-                  <p className="mt-5 rounded-xl bg-primary-soft px-4 py-3 text-sm text-dark">
-                    Votre choix : <strong>{selectedCategory.label}</strong>. Vous pouvez le modifier
-                    ci-dessous.
-                    {'detail' in selectedCategory && (
-                      <span className="mt-2 block leading-relaxed">{selectedCategory.detail}</span>
-                    )}
-                  </p>
-                )}
+                <h2 className="text-2xl font-semibold text-dark">Demander un devis</h2>
 
                 <form
                   aria-label="Demande de devis"
@@ -193,22 +180,42 @@ export const Contact = () => {
                   action="https://formspree.io/f/mjkylbaq"
                   method="post"
                   onSubmit={handleFormSubmit}
-                  className="mt-6 space-y-5"
+                  className="mt-4 space-y-5"
                 >
-                  <div>
-                    <label htmlFor="name" className="block text-sm font-medium text-dark">
-                      Nom <span className="font-normal text-subtle">(obligatoire)</span>
-                    </label>
-                    <input
-                      type="text"
-                      id="name"
-                      name="name"
-                      value={formData.name}
-                      onChange={handleChange}
-                      required
-                      autoComplete="name"
-                      className="mt-2 min-h-12 w-full rounded-xl border border-subtle px-4 py-3 transition focus:border-dark focus:outline-2 focus:outline-offset-2 focus:outline-dark"
-                    />
+                  <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,14.5rem),1fr))] gap-5">
+                    <div className="min-w-0">
+                      <label htmlFor="category" className="block text-sm font-medium text-dark">
+                        Votre besoin
+                      </label>
+                      <select
+                        id="category"
+                        name="category"
+                        value={formData.category}
+                        onChange={handleChange}
+                        className="mt-2 min-h-12 w-full rounded-xl border border-subtle bg-surface px-2 py-3 transition focus:border-dark focus:outline-2 focus:outline-offset-2 focus:outline-dark"
+                      >
+                        {Object.entries(categories).map(([value, category]) => (
+                          <option key={value} value={value}>
+                            {'shortLabel' in category ? category.shortLabel : category.label}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+                    <div>
+                      <label htmlFor="name" className="block text-sm font-medium text-dark">
+                        Nom <span className="font-normal text-subtle">(obligatoire)</span>
+                      </label>
+                      <input
+                        type="text"
+                        id="name"
+                        name="name"
+                        value={formData.name}
+                        onChange={handleChange}
+                        required
+                        autoComplete="name"
+                        className="mt-2 min-h-12 w-full rounded-xl border border-subtle px-4 py-3 transition focus:border-dark focus:outline-2 focus:outline-offset-2 focus:outline-dark"
+                      />
+                    </div>
                   </div>
 
                   <fieldset className="min-w-0 space-y-4">
@@ -276,29 +283,15 @@ export const Contact = () => {
                   </fieldset>
 
                   <div>
-                    <label htmlFor="category" className="block text-sm font-medium text-dark">
-                      Votre besoin
-                    </label>
-                    <select
-                      id="category"
-                      name="category"
-                      value={formData.category}
-                      onChange={handleChange}
-                      className="mt-2 min-h-12 w-full rounded-xl border border-subtle bg-surface px-4 py-3 transition focus:border-dark focus:outline-2 focus:outline-offset-2 focus:outline-dark"
-                    >
-                      {Object.entries(categories).map(([value, category]) => (
-                        <option key={value} value={value}>
-                          {category.label}
-                        </option>
-                      ))}
-                    </select>
-                  </div>
-
-                  <div>
                     <label htmlFor="message" className="block text-sm font-medium text-dark">
                       Votre demande <span className="font-normal text-subtle">(obligatoire)</span>
                     </label>
+                    <p id="message-hint" className="mt-2 text-sm leading-relaxed text-subtle">
+                      {'detail' in selectedCategory && selectedCategory.detail + ' '}
+                      Pour un déplacement, précisez votre commune.
+                    </p>
                     <textarea
+                      aria-describedby="message-hint"
                       onFocus={({ currentTarget }) =>
                         currentTarget.scrollIntoView({ block: 'nearest', behavior: 'instant' })
                       }
@@ -324,8 +317,13 @@ export const Contact = () => {
                   <p className="text-sm leading-relaxed text-subtle">
                     Les informations envoyées servent uniquement à répondre à votre demande. Elles
                     sont transmises via Formspree. Consultez les{' '}
-                    <Link to="/legal-notice" className="text-dark underline underline-offset-2">
-                      informations sur vos données
+                    <Link
+                      to="/legal-notice"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-dark underline underline-offset-2"
+                    >
+                      informations sur vos données (nouvel onglet)
                     </Link>
                     .
                   </p>
@@ -344,7 +342,7 @@ export const Contact = () => {
             )}
           </div>
           <div className="max-w-lg rounded-2xl bg-primary-soft px-5 py-4 text-base leading-relaxed text-dark lg:col-start-1 lg:row-start-2">
-            <strong className="font-semibold text-dark">Accueil uniquement sur rendez-vous.</strong>{' '}
+            <h2 className="mb-2 text-lg font-semibold text-dark">Lieu de l’intervention</h2>
             Pour une réparation, vous pouvez déposer votre matériel à La
             Ville-aux-Bois-lès-Pontavert ou demander une intervention à domicile. Les cours ont lieu
             chez vous ou à distance. Le montage accompagné se déroule chez vous.

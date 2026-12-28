@@ -165,12 +165,6 @@
   font-size: 1rem;
 }
 
-.page-surface article > div:first-child {
-  flex-wrap: wrap;
-}
-.page-surface article h3 {
-  flex: 1 1 10rem;
-}
 .page-surface:has(#devis) h1 {
   text-wrap: pretty;
   hyphens: manual;
