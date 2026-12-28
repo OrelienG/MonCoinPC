@@ -52,11 +52,11 @@ export const ServiceDetail = ({ page }: { page: ServicePageContent }) => (
       description={page.metaDescription}
       canonical={`https://moncoinpc.fr${page.path}`}
     />
-    <section className="page-surface px-4 pb-12 pt-5 sm:px-6 md:pb-16">
+    <section className="page-surface px-4 pb-12 pt-2 sm:px-6 sm:pt-5 md:pb-16">
       <div className="mx-auto max-w-6xl">
         <nav
           aria-label="Fil d’Ariane"
-          className="mb-6 flex flex-wrap items-center gap-x-2 text-sm text-subtle"
+          className="mb-3 flex flex-wrap items-center gap-x-2 text-sm text-subtle sm:mb-6"
         >
           <Link
             to="/"
@@ -78,8 +78,7 @@ export const ServiceDetail = ({ page }: { page: ServicePageContent }) => (
           <h1 className="text-3xl font-bold leading-tight tracking-tight text-dark sm:text-5xl">
             {page.title}
           </h1>
-          <p className="mt-5 text-lg leading-8 text-subtle">{page.intro}</p>
-          <p className="mt-4 font-semibold leading-relaxed text-dark">
+          <p className="mt-3 font-semibold leading-relaxed text-dark">
             {page.summary}
             {page.path === '/montage-pc' && (
               <Link
@@ -90,20 +89,23 @@ export const ServiceDetail = ({ page }: { page: ServicePageContent }) => (
               </Link>
             )}
           </p>
-          <Link
-            to={`/contact?category=${page.category}#devis`}
-            data-conversion="service_quote_click"
-            className="mt-6 inline-flex min-h-12 items-center justify-center rounded-full bg-brand px-6 py-3 text-center font-semibold text-dark transition-colors hover:bg-primary-hover"
-          >
-            {page.action}
-          </Link>{' '}
-          <a
-            href="tel:+33666397517"
-            data-conversion="phone_click"
-            className="inline-flex min-h-12 items-center px-3 font-semibold text-dark underline underline-offset-4"
-          >
-            Appeler le 06 66 39 75 17
-          </a>
+          <div className="mt-4 flex flex-wrap items-center gap-x-3">
+            <Link
+              to={`/contact?category=${page.category}#devis`}
+              data-conversion="service_quote_click"
+              className="inline-flex min-h-12 items-center justify-center rounded-full bg-brand px-5 py-3 text-center font-semibold text-dark transition-colors hover:bg-primary-hover"
+            >
+              {page.action}
+            </Link>
+            <a
+              href="tel:+33666397517"
+              data-conversion="phone_click"
+              className="inline-flex min-h-12 items-center font-semibold text-dark underline underline-offset-4"
+            >
+              Appeler le 06 66 39 75 17
+            </a>
+          </div>
+          <p className="mt-5 text-lg leading-8 text-subtle">{page.intro}</p>
         </header>
         <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,1.4fr)_minmax(16rem,0.6fr)] lg:gap-12">
           <div className="min-w-0 space-y-9">

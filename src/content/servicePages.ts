@@ -116,7 +116,7 @@ export const servicePages: ServicePageContent[] = [
     category: 'Formation',
     summary: 'Cours individuels sur devis, tarif convenu avant la séance.',
     related: ['Assemblage', 'Reparation'],
-    action: 'Parler de ce que je veux apprendre',
+    action: 'Demander un cours',
     price: 'Sur devis',
     priceNote:
       'Le sujet, le déroulement, la durée et le tarif sont convenus ensemble avant le rendez-vous, selon votre besoin et votre niveau.',
@@ -183,7 +183,7 @@ export const servicePages: ServicePageContent[] = [
     category: 'Assemblage',
     summary: 'Assemblage à partir de 90 €, hors pièces et licences.',
     related: ['Ordinateurs', 'Maintenance'],
-    action: 'Demander un assemblage sur mesure',
+    action: 'Demander un devis de montage',
     price: 'À partir de 90 €',
     priceNote:
       'Pour l’assemblage réalisé pour vous, hors composants et licences éventuelles. Le montage accompagné est sur devis.',
@@ -246,7 +246,7 @@ export const servicePages: ServicePageContent[] = [
     intro:
       'Vous cherchez un ordinateur portable reconditionné pour les cours ou un PC neuf pour votre activité ? Sur rendez-vous, je recherche le matériel adapté à vos logiciels, à vos habitudes et à votre budget.',
     action: 'Décrire le PC que je cherche',
-    summary: 'Vente sur commande uniquement, sans boutique physique.',
+    summary: 'Sur devis et sur commande uniquement, sans boutique physique.',
     price: 'Sur devis',
     priceNote:
       'Précisez si le budget doit aussi couvrir un écran, des logiciels ou le transfert de vos documents. Nous distinguons le prix du matériel et les services souhaités.',
@@ -318,8 +318,7 @@ export const servicePages: ServicePageContent[] = [
     intro:
       'Pour une maison ou un local professionnel, commençons par la zone à voir. Je vous aide à choisir l’emplacement et à configurer vos caméras connectées sur place.',
     action: 'Décrire mon installation',
-    summary:
-      'Nous vérifions les contraintes de votre logement ou de vos locaux avant de choisir le matériel.',
+    summary: 'Installation sur devis après étude de votre logement ou de vos locaux.',
     price: 'Sur devis',
     priceNote:
       'Le nombre de caméras, leur accessibilité, la connexion et le matériel déjà disponible permettent de préciser le devis.',
@@ -388,7 +387,7 @@ export const servicePages: ServicePageContent[] = [
       'Vos photos ont disparu ou votre PC ne démarre plus ? Évitez d’installer un logiciel de récupération ou de copier de nouveaux fichiers sur le disque concerné. Contactez-moi pour faire le point.',
     action: 'Expliquer ce qui est arrivé',
     summary:
-      'Les possibilités de récupération dépendent de l’état du support. Aucun résultat ne peut être garanti.',
+      'À partir de 40 €, hors pièces et licences. La récupération dépend de l’état du support et ne peut être garantie.',
     price: 'À partir de 40 €',
     priceNote:
       'Tarif de départ du service données et sauvegarde. Le coût de la tentative de récupération est à préciser avant votre accord, selon le problème et le support.',

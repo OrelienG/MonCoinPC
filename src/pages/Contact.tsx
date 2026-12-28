@@ -89,15 +89,14 @@ export const Contact = () => {
 
   return (
     <>
-      <section className="page-surface relative overflow-hidden px-4 py-10 sm:px-6 md:py-16">
+      <section className="page-surface relative overflow-hidden px-4 py-6 sm:px-6 md:py-12">
         <div className="relative mx-auto grid max-w-6xl items-start gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:grid-rows-[auto_1fr] lg:gap-x-12">
           <div>
             <h1 className="text-4xl font-bold leading-tight text-dark sm:text-5xl">
-              Comment puis-je vous aider ?
+              Contact et devis
             </h1>
-            <p className="mt-5 max-w-lg text-lg leading-relaxed text-subtle">
-              Décrivez votre besoin en quelques mots. Pour une intervention ou un dépôt de matériel,
-              nous fixons ensemble un rendez-vous avant tout déplacement.
+            <p className="mt-3 max-w-lg text-lg leading-relaxed text-subtle">
+              Interventions et dépôts de matériel uniquement sur rendez-vous.
             </p>
 
             <div className="mt-5 grid gap-3">

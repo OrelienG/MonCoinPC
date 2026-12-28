@@ -45,7 +45,7 @@ const serviceIcons = {
 } satisfies Record<ServiceCategory, typeof UserGroupIcon>;
 
 export const Services = () => (
-  <section className="page-surface px-4 py-8 sm:py-10 md:py-12">
+  <section className="page-surface px-4 py-5 sm:py-8 md:py-10">
     <script type="application/ld+json">
       {JSON.stringify({
         '@context': 'https://schema.org',
@@ -68,11 +68,10 @@ export const Services = () => (
       })}
     </script>
     <div className="mx-auto max-w-6xl">
-      <div className="mx-auto mb-8 max-w-3xl text-center">
+      <div className="mx-auto mb-4 max-w-3xl text-center sm:mb-6">
         <h1 className="text-4xl font-bold text-dark sm:text-5xl">Services et tarifs</h1>
         <p className="mx-auto mt-3 max-w-2xl text-base leading-relaxed text-subtle sm:text-lg">
-          Dépannage, vente et montage de PC, caméras et cours informatiques. Le tarif est confirmé
-          avant votre accord.
+          Réparation dès 30&nbsp;€, montage de PC dès 90&nbsp;€, hors pièces et licences.
         </p>
         <p className="mt-2 text-base leading-relaxed text-subtle">
           <Link
@@ -125,22 +124,16 @@ export const Services = () => (
                         <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary-soft text-primary">
                           <Icon className="h-5 w-5" aria-hidden="true" />
                         </span>
-                        <h3 className="text-xl font-semibold leading-snug text-dark">
-                          {service.title}
-                        </h3>
+                        <div>
+                          <h3 className="text-xl font-semibold leading-snug text-dark">
+                            {service.title}
+                          </h3>
+                          <p className="mt-1 font-medium text-dark">{service.price}</p>
+                        </div>
                       </div>
                       <p className="mt-4 flex-1 text-base leading-relaxed text-subtle">
                         {service.description}
                       </p>
-                      {detailPaths[service.category] && (
-                        <Link
-                          to={detailPaths[service.category]}
-                          aria-label={`En savoir plus : ${service.title}`}
-                          className="mt-2 inline-flex min-h-11 items-center self-start rounded-md text-sm font-medium text-dark underline underline-offset-4 hover:decoration-primary"
-                        >
-                          En savoir plus
-                        </Link>
-                      )}
                       {service.preparation && (
                         <details className="mt-3 text-sm text-subtle">
                           <summary className="min-h-11 cursor-pointer rounded-md py-3 font-semibold text-dark underline decoration-dark/25 underline-offset-4 hover:decoration-primary">
@@ -154,12 +147,20 @@ export const Services = () => (
                         </details>
                       )}
                       <div className="mt-4 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 border-t border-dark/8 pt-3">
-                        <p className="text-lg font-semibold text-dark">{service.price}</p>
+                        {detailPaths[service.category] && (
+                          <Link
+                            to={detailPaths[service.category]}
+                            aria-label={`En savoir plus : ${service.title}`}
+                            className="inline-flex min-h-11 items-center rounded-md font-medium text-dark underline underline-offset-4 hover:decoration-primary"
+                          >
+                            En savoir plus
+                          </Link>
+                        )}
                         <Link
                           to={`/contact?category=${service.category}#devis`}
                           data-conversion="service_quote_click"
                           aria-label={`Demander un devis pour ${service.title}`}
-                          className="inline-flex min-h-11 items-center justify-center rounded-md px-1 py-2 text-base font-semibold text-dark underline decoration-primary decoration-2 underline-offset-4 transition-colors hover:bg-primary-soft"
+                          className="ml-auto inline-flex min-h-11 items-center justify-center rounded-md py-2 text-base font-semibold text-dark underline decoration-primary decoration-2 underline-offset-4 transition-colors hover:bg-primary-soft"
                         >
                           Demander un devis
                         </Link>
