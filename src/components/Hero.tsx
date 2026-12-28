@@ -45,7 +45,7 @@ export const Hero = ({ reviewsData }: { reviewsData: ReviewsResponse | null }) =
           Corbeny, Guignicourt et alentours
         </Link>
         <h1>
-          Votre PC, réparé. <span>Votre besoin, compris.</span>
+          Votre informatique. <span>Votre besoin, compris.</span>
         </h1>
         <p>
           <strong className="font-semibold text-dark">Réparation de PC dès 30&nbsp;€</strong>, hors

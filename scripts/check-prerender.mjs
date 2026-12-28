@@ -149,7 +149,7 @@ for (const route of routes) {
   for (const [, category] of html.matchAll(/href="\/contact\?category=(\w+)#devis"/g))
     assert.ok(contact.includes('value="' + category + '"'), category);
   if (!route)
-    assert.ok(html.replace(/<[^>]+>/g, '').includes('Votre PC, réparé. Votre besoin, compris.'));
+    assert.ok(html.replace(/<[^>]+>/g, '').includes('Votre informatique. Votre besoin, compris.'));
   for (const related of detailRoutes) {
     assert.ok(html.includes(`href="/${related}"`), `Internal link: ${route} -> ${related}`);
   }
