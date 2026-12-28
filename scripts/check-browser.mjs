@@ -129,6 +129,13 @@ async function check(browser, origin, width, height) {
     await page.goBack();
     await page.locator('#Reparation').waitFor();
   }
+  await page.goto(origin + '/montage-pc');
+  await click('header a[href$="#montage-accompagne"]');
+  await page.waitForURL('**/montage-pc#montage-accompagne');
+  await click('#montage-accompagne a[data-conversion]');
+  await page.waitForFunction(
+    () => document.querySelector('#category')?.value === 'MontageAccompagne',
+  );
   await page.goto(origin + '/contact?category=inconnue#devis');
   assert.equal(await page.inputValue('#category'), 'Autre');
   const options = await page

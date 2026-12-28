@@ -1,14 +1,46 @@
-# Mon Coin PC
+<p align="center">
+  <a href="https://moncoinpc.fr/"><img src="src/assets/optimized/logo-192.webp" width="104" alt="Logo Mon Coin PC"></a>
+</p>
 
-[![Validation du site](https://github.com/OrelienG/MonCoinPC/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/OrelienG/MonCoinPC/actions/workflows/ci.yml)
+<h1 align="center">Mon Coin PC</h1>
 
-Site de [Mon Coin PC](https://moncoinpc.fr/) pour consulter les prestations, les tarifs
-et demander un devis. React 19, TypeScript, Vite et Tailwind CSS génèrent onze pages
-prérendues et une page 404. OVH héberge les fichiers statiques et deux API PHP.
+<p align="center">
+  <strong>Votre PC, réparé. Votre besoin, compris.</strong><br>
+  Dépannage, montage sur mesure et cours informatiques autour de Corbeny et Guignicourt.<br>
+  Assistance logicielle et cours à distance partout en France.
+</p>
+
+<p align="center">
+  <a href="https://github.com/OrelienG/MonCoinPC/actions/workflows/ci.yml"><img src="https://github.com/OrelienG/MonCoinPC/actions/workflows/ci.yml/badge.svg?branch=main" alt="Validation de la branche principale"></a>
+  <img src="https://img.shields.io/badge/React-19-17242c?logo=react" alt="React 19">
+  <img src="https://img.shields.io/badge/TypeScript-strict-17242c?logo=typescript" alt="TypeScript strict">
+  <img src="https://img.shields.io/badge/Vite-8-f56b2a?logo=vite&amp;logoColor=white" alt="Vite 8">
+</p>
+
+<p align="center">
+  <a href="https://moncoinpc.fr/"><strong>Voir le site</strong></a> ·
+  <a href="https://moncoinpc.fr/services">Services et tarifs</a> ·
+  <a href="https://moncoinpc.fr/contact">Demander un devis</a>
+</p>
+
+|                  [Accueil sur ordinateur](docs/images/accueil.jpg)                   |                          [Sur mobile](docs/images/mobile.jpg)                          |
+| :----------------------------------------------------------------------------------: | :------------------------------------------------------------------------------------: |
+| ![Accueil sur ordinateur avec accès au devis et aux tarifs](docs/images/accueil.jpg) | ![Accueil mobile avec les raccourcis Appeler, E-mail et Devis](docs/images/mobile.jpg) |
+
+## Du problème au devis
+
+Un PC qui ne démarre plus, un premier ordinateur à monter ou des photos à sauvegarder ?
+Les visiteurs peuvent partir de leur besoin, consulter le tarif et retrouver la prestation
+déjà sélectionnée dans leur demande de devis.
+
+Le site présente **15 prestations** et **7 guides détaillés**. Vite génère les 11 pages
+publiques et la page 404 en HTML. React prend ensuite en charge la navigation et les
+interactions. Tailwind CSS gère les styles. Deux API PHP sur OVH servent les avis
+Google et enregistrent les conversions agrégées.
 
 ## Démarrer en local
 
-Installer Node.js 22.12 ou plus et npm, puis lancer ces commandes depuis la racine du dépôt.
+Avec Node.js 22.12 ou plus et npm, lancer depuis la racine du dépôt les commandes suivantes.
 
 ```sh
 npm ci
@@ -16,48 +48,56 @@ npm run dev
 ```
 
 Ouvrir l’adresse affichée par Vite, généralement [localhost:5173](http://localhost:5173).
-Aucune clé privée n’est nécessaire. Vite ne lance pas PHP. En développement,
-les avis de démonstration sont signalés. Un envoi manuel du formulaire peut
-contacter Formspree. Les tests automatisés simulent les services externes.
+Aucune clé privée n’est nécessaire. Vite n’exécute pas PHP et les avis de démonstration
+sont signalés en développement.
+
+> [!IMPORTANT]
+> Un envoi manuel du formulaire peut contacter Formspree, même en local.
+> Pour tester le parcours sans envoyer de message, utiliser `npm run ci`.
 
 ## Vérifier et publier
 
-| Commande                               | Utilisation                                                                      |
-| -------------------------------------- | -------------------------------------------------------------------------------- |
-| `npm run validate`                     | Types, lint, format, liens de documentation, build, SEO et structure du HTML     |
-| `npm run preview`                      | Aperçu du dernier build avec les routes et la 404. Les API locales répondent 503 |
-| `npm run ci`                           | Validation complète avec tests PHP et navigateur                                 |
-| `npm run test:php`                     | Avis simulés et compteurs de conversion isolés                                   |
-| `npm run test:browser`                 | Après build, contrôle des pages et des devis sur quatre formats                  |
-| `npm run test:docs`                    | Liens locaux Markdown et commandes npm documentées                               |
-| `npm run format` et `npm run lint:fix` | Correction des fichiers sources et de configuration                              |
+| Objectif                                                      | Commande           |
+| ------------------------------------------------------------- | ------------------ |
+| Vérifier le code, la documentation, le SEO et générer `dist/` | `npm run validate` |
+| Prévisualiser le dernier build                                | `npm run preview`  |
+| Lancer la validation complète avec PHP et le navigateur       | `npm run ci`       |
 
-Pour les tests complets, installer PHP CLI 8.3 ou ultérieur et Chrome.
-Les variables facultatives `PHP_BIN` et `CHROME_BIN` acceptent un chemin absolu
-vers les exécutables, par exemple pour utiliser Brave.
+**Publication sur OVH** — télécharger l’archive `dist` de la dernière [validation réussie sur main](https://github.com/OrelienG/MonCoinPC/actions/workflows/ci.yml?query=branch%3Amain+is%3Asuccess)
+sous sept jours, ou utiliser le dossier `dist/` généré localement.
+Suivre le [guide de transfert FTP](docs/OVH.md) pour préserver les fichiers privés du serveur.
 
-**Publication manuelle** — télécharger l’archive `dist` de la dernière exécution réussie
-sur `main`, disponible sept jours dans GitHub Actions. Extraire le ZIP puis transférer
-son contenu par FTP selon le [guide OVH](docs/OVH.md). Préserver les fichiers privés du serveur.
-Pour reconstruire localement, lancer `npm run validate`.
+<details>
+<summary><strong>Tests spécialisés et configuration de la CI</strong></summary>
 
-`npm run test:assets` contrôle les fichiers livrables et le poids cumulé après gzip
-(130 Kio de JavaScript et 11 Kio de CSS). Les tests navigateur incluent axe sur les
-onze pages et la 404 à 390 et 1440 px. Un contrôle manuel reste utile pour le clavier,
-la lisibilité et la navigation au lecteur d’écran.
+Les tests complets nécessitent PHP CLI 8.3 ou ultérieur et Chrome. Les variables
+`PHP_BIN` et `CHROME_BIN` permettent de préciser les chemins des exécutables,
+par exemple pour utiliser Brave.
+
+| Commande                               | Contrôles                                                                    |
+| -------------------------------------- | ---------------------------------------------------------------------------- |
+| `npm run test:browser`                 | Après build, navigation et devis sur quatre formats, axe à 390 et 1440 px    |
+| `npm run test:php`                     | Avis simulés et compteurs de conversion isolés                               |
+| `npm run test:assets`                  | Fichiers livrables et budgets gzip de 130 Kio de JavaScript et 11 Kio de CSS |
+| `npm run test:docs`                    | Liens Markdown locaux et commandes npm documentées                           |
+| `npm run format` et `npm run lint:fix` | Correction des sources et de la configuration                                |
+
+La prévisualisation renvoie un statut 503 sur les API PHP. Les tests navigateur
+simulent les services externes. Vérifier également au clavier et au lecteur d’écran.
 
 [GitHub Actions](.github/workflows/ci.yml) contrôle les pull requests, les push sur
-`main` et les exécutions manuelles. Le workflow vérifie les dépendances, la syntaxe PHP
-et le résultat de `npm run ci`. Il ne déploie rien.
-[Dependabot](.github/dependabot.yml) propose des mises à jour hebdomadaires de npm
-et des actions GitHub, sans fusion automatique configurée dans le dépôt.
+`main` et les exécutions manuelles. Le contrôle `verify` est obligatoire sur `main`.
+Le workflow vérifie les dépendances, la syntaxe PHP et le résultat de `npm run ci`.
+Le déploiement reste manuel. [Dependabot](.github/dependabot.yml) propose des mises
+à jour hebdomadaires de npm et des actions GitHub.
 
-## Documentation
+</details>
 
-- [Architecture et modification de l’offre](docs/ARCHITECTURE.md)
-- [Formspree, avis Google, configuration privée et conversions](docs/INTEGRATIONS.md)
-- [Déploiement OVH, redirections et contrôles après publication](docs/OVH.md)
-- [Contexte métier](PRODUCT.md) et [licence MIT](LICENSE)
+## Guides du projet
 
-Les [vérifications historiques](docs/archives/VERIFICATION.md) et l’[audit SEO 2027](docs/archives/SEO_AUDIT_2027.md)
-décrivent les versions examinées à l’époque. Pour les procédures actuelles, utiliser les guides ci-dessus.
+- [Modifier les prestations, les tarifs et les pages](docs/ARCHITECTURE.md)
+- [Configurer Formspree, les avis Google et les statistiques](docs/INTEGRATIONS.md)
+- [Déployer sur OVH et contrôler les redirections](docs/OVH.md)
+- [Comprendre le métier et la zone d’intervention](PRODUCT.md)
+
+[Historique des vérifications](docs/archives/VERIFICATION.md) · [Audit SEO 2027](docs/archives/SEO_AUDIT_2027.md) · [Licence MIT](LICENSE)

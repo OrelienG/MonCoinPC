@@ -154,6 +154,15 @@ for (const route of routes) {
     assert.ok(mobileNav?.includes('/contact?category=' + category + '#devis'), route);
     assert.equal(service.url, 'https://moncoinpc.fr/' + route);
     assert.equal(service.provider['@id'], schema['@id']);
+    assert.deepEqual(service.areaServed, schema.areaServed);
+    assert.ok(html.includes(service.serviceType));
+    const remoteCategory = { Formation: 'Formation', Reparation: 'Assistance' }[category];
+    if (remoteCategory) {
+      assert.equal(service.availableChannel.servicePhone.areaServed.name, 'France');
+      const target = '/contact?category=' + remoteCategory + '#devis';
+      assert.equal(service.availableChannel.serviceUrl, 'https://moncoinpc.fr' + target);
+      assert.ok(html.includes('href="' + target + '"'));
+    } else assert.equal(service.availableChannel, undefined);
     assert.equal(trail['@type'], 'BreadcrumbList');
     assert.equal(trail.itemListElement.at(-1).item, service.url);
     assert.equal(

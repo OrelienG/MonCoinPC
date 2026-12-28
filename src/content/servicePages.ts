@@ -9,7 +9,7 @@ export type ServicePageContent = {
   category: ServiceCategory;
   action: string;
   summary: string;
-  related: string[];
+  related: ServiceCategory[];
   price: string;
   priceNote: string;
   remote: boolean;
@@ -29,11 +29,11 @@ export const servicePages: ServicePageContent[] = [
     path: '/depannage-informatique',
     navLabel: 'Dépannage informatique',
     title: 'Dépannage informatique et réparation de PC',
-    metaTitle: 'Réparation de PC fixes et portables dans l’Aisne | Mon Coin PC',
+    metaTitle: 'Réparation PC à domicile près de Corbeny | Mon Coin PC',
     metaDescription:
-      'PC lent, panne ou surchauffe ? Dépannage informatique autour de La Ville-aux-Bois-lès-Pontavert et aide à distance. Diagnostic et tarif expliqués avant réparation.',
+      'PC fixe ou portable en panne ? Dépannage à domicile près de Corbeny et de Guignicourt ou sur dépôt. Je vous explique le diagnostic et le prix avant réparation.',
     intro:
-      'Votre PC fixe ou portable ne démarre plus ou affiche un écran noir ? Je recherche la cause de la panne à domicile ou en dépôt sur rendez-vous. Certains problèmes logiciels peuvent se régler à distance.',
+      'Votre PC fixe ou portable ne démarre plus ou affiche un écran noir ? Je me déplace sur rendez-vous, notamment à Corbeny, à Pontavert et à Guignicourt (Villeneuve-sur-Aisne). Vous pouvez aussi me confier votre PC en dépôt sur rendez-vous.',
     category: 'Reparation',
     summary:
       'Réparation à partir de 30 €, hors pièces et licences. Si vous me confiez la réparation, le diagnostic est offert.',
@@ -108,11 +108,11 @@ export const servicePages: ServicePageContent[] = [
     path: '/cours-informatique',
     navLabel: 'Cours informatiques',
     title: 'Cours informatiques à domicile ou à distance',
-    metaTitle: 'Cours informatiques à domicile et à distance | Mon Coin PC',
+    metaTitle: 'Cours informatiques à domicile près de Guignicourt | Mon Coin PC',
     metaDescription:
-      'Cours informatiques individuels pour débuter ou progresser. À domicile autour de La Ville-aux-Bois-lès-Pontavert ou à distance partout en France. Sur devis.',
+      'Apprenez à utiliser votre ordinateur à votre rythme. Cours individuels chez vous près de Guignicourt et de Corbeny ou à distance partout en France.',
     intro:
-      'Apprenez à utiliser votre ordinateur et à comprendre votre matériel, à votre rythme. Des cours individuels chez vous ou à distance, pour débuter ou progresser sur les sujets qui vous intéressent.',
+      'Retrouver vos photos, envoyer une pièce jointe ou connecter une imprimante ? Vous pratiquez sur votre ordinateur, à votre rythme. Je vous guide chez vous autour de Guignicourt et de Corbeny ou à distance partout en France.',
     category: 'Formation',
     summary: 'Cours individuels sur devis, tarif convenu avant la séance.',
     related: ['Assemblage', 'Reparation'],
@@ -175,13 +175,13 @@ export const servicePages: ServicePageContent[] = [
     path: '/montage-pc',
     navLabel: 'Montage de PC',
     title: 'Montage de PC sur mesure ou accompagné',
-    metaTitle: 'Montage PC sur mesure et gaming dans l’Aisne | Mon Coin PC',
+    metaTitle: 'Montage PC sur mesure ou accompagné dans l’Aisne | Mon Coin PC',
     metaDescription:
-      'Un PC adapté à vos usages et à votre budget : assemblage sur mesure ou montage avec vous à domicile. Conseils sur les composants et devis avec Mon Coin PC.',
+      'PC gamer ou de bureau près de Corbeny ? Je monte votre PC dès 90 € hors pièces et licences, ou je vous apprends à le monter chez vous sur devis.',
     intro:
       'Vous voulez faire monter un PC gamer, équiper votre bureau ou apprendre à assembler votre ordinateur ? Je monte votre PC pour vous ou je vous accompagne chez vous, du choix des composants au premier démarrage.',
     category: 'Assemblage',
-    summary: 'Assemblage à partir de 90 €, hors pièces et licences. Montage accompagné sur devis.',
+    summary: 'Assemblage à partir de 90 €, hors pièces et licences.',
     related: ['Ordinateurs', 'Maintenance'],
     action: 'Demander un assemblage sur mesure',
     price: 'À partir de 90 €',
@@ -254,6 +254,10 @@ export const servicePages: ServicePageContent[] = [
     sections: [
       {
         title: 'Neuf ou reconditionné, comment choisir ?',
+        link: {
+          to: '/cours-informatique',
+          label: 'Être accompagné pour prendre en main mon nouveau PC',
+        },
         text: 'Pour les démarches en ligne et la bureautique, un modèle reconditionné peut suffire. Pour du montage vidéo ou des jeux, partons du nom des logiciels et des jeux utilisés. Leurs exigences comptent davantage que la seule mention « PC puissant ».',
       },
       {
@@ -308,7 +312,7 @@ export const servicePages: ServicePageContent[] = [
     related: ['Formation', 'Reparation'],
     navLabel: 'Caméras de surveillance',
     title: 'Installation et configuration de caméras de surveillance',
-    metaTitle: 'Installation de caméras dans l’Aisne | Mon Coin PC',
+    metaTitle: 'Installation de caméras de surveillance dans l’Aisne | Mon Coin PC',
     metaDescription:
       'Vous souhaitez surveiller une entrée ou un local près de Guignicourt ? Installation, connexion et réglage de vos caméras sur rendez-vous.',
     intro:
@@ -377,7 +381,7 @@ export const servicePages: ServicePageContent[] = [
     related: ['Reparation', 'Ordinateurs'],
     navLabel: 'Récupération de données',
     title: 'Récupération de données, transfert et sauvegarde',
-    metaTitle: 'Récupération de données dans l’Aisne | Mon Coin PC',
+    metaTitle: 'Récupération de données près de Pontavert | Mon Coin PC',
     metaDescription:
       'Fichiers effacés, PC en panne ou changement d’ordinateur ? Je vérifie les possibilités de récupération et de transfert près de Pontavert.',
     intro:
@@ -446,7 +450,7 @@ export const servicePages: ServicePageContent[] = [
     related: ['Reparation', 'Assemblage'],
     navLabel: 'Entretien et optimisation',
     title: 'Nettoyage et optimisation de PC fixes et portables',
-    metaTitle: 'Entretien et optimisation de PC dans l’Aisne | Mon Coin PC',
+    metaTitle: 'Nettoyage et optimisation PC près de Corbeny | Mon Coin PC',
     metaDescription:
       'PC lent ou bruyant, ventilateur qui tourne en continu ? Nettoyage, contrôle du refroidissement et optimisation du démarrage sur rendez-vous dans l’Aisne.',
     intro:
@@ -460,6 +464,10 @@ export const servicePages: ServicePageContent[] = [
     sections: [
       {
         title: 'Quand le ventilateur devient bruyant',
+        link: {
+          to: '/depannage-informatique',
+          label: 'Mon PC ne démarre plus : voir le dépannage',
+        },
         text: 'Un ventilateur qui accélère pendant un jeu peut simplement suivre la charge du PC. S’il reste bruyant au repos, indiquez depuis quand et dans quelles conditions. Je vérifie la ventilation et l’encrassement avant de proposer un dépoussiérage ou un remplacement de pâte thermique.',
       },
       {
