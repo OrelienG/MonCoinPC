@@ -64,15 +64,19 @@ export const ServiceDetail = ({ page }: { page: ServicePageContent }) => (
           >
             Accueil
           </Link>
-          <ChevronRightIcon className="h-4 w-4" aria-hidden="true" />
-          <Link
-            to="/services"
-            className="inline-flex min-h-11 items-center rounded-md underline underline-offset-4"
-          >
-            Services
-          </Link>
-          <ChevronRightIcon className="h-4 w-4" aria-hidden="true" />
-          <span aria-current="page">{page.navLabel}</span>
+          <span className="inline-flex items-center gap-2">
+            <ChevronRightIcon className="size-4 shrink-0" aria-hidden="true" />
+            <Link
+              to="/services"
+              className="inline-flex min-h-11 items-center rounded-md underline underline-offset-4"
+            >
+              Services
+            </Link>
+          </span>
+          <span aria-current="page" className="inline-flex items-center gap-2">
+            <ChevronRightIcon className="size-4 shrink-0" aria-hidden="true" />
+            {page.navLabel}
+          </span>
         </nav>
         <header className="mb-8 max-w-3xl">
           <h1 className="text-3xl font-bold leading-tight tracking-tight text-dark sm:text-5xl">

@@ -69,7 +69,7 @@ export const Footer = () => {
       </div>
       <nav
         aria-label="Prestations en détail"
-        className="mx-auto mt-4 flex max-w-5xl flex-wrap justify-center gap-x-6 gap-y-1 border-t border-white/10 px-4 pt-3"
+        className="mx-auto mt-4 flex max-w-4xl flex-wrap justify-center gap-x-6 gap-y-1 border-t border-white/10 px-4 pt-3"
       >
         {servicePages.map((page) => (
           <Link

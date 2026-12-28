@@ -17,14 +17,14 @@ const choices = [
     WrenchScrewdriverIcon,
     'Réparer mon PC',
     'Il ralentit, chauffe ou ne démarre plus ? Je cherche la cause et vous explique la solution.',
-    'À partir de 30 €',
+    'À partir de 30\u00a0€',
     '/depannage-informatique',
   ],
   [
     CpuChipIcon,
     'Monter mon PC',
     'Je choisis les composants avec vous. Je monte votre PC ou je vous accompagne pas à pas.',
-    'Assemblage dès 90 €',
+    'Assemblage dès 90\u00a0€',
     '/montage-pc',
   ],
   [
